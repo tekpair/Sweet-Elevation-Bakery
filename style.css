@@ -45,9 +45,9 @@ nav {
 nav a { padding: .45em 1em .52em; border-radius: 40px; }
 nav a:hover { color: #625488; }
 .actions { display: flex; justify-self: end; }
-.actions a { display: grid; place-items: center; width: max(40px, 3.5vw); height: 44px; }
+.actions a, .cart-open { display: grid; place-items: center; width: max(40px, 3.5vw); height: 44px; }
 .actions svg { width: max(20px, 1.7vw); }
-.actions a:hover { color: #625488; }
+.actions a:hover, .cart-open:hover { color: #625488; }
 
 /* Keep the heading, cake and waves aligned as the stage scales. */
 .hero {
@@ -198,7 +198,7 @@ li img {
   margin: 0 auto .55em;
   background: radial-gradient(circle closest-side, #fff8efbf 99%, transparent 100%);
 }
-button {
+.carousel button {
   display: grid;
   place-items: center;
   padding: 0;
@@ -210,8 +210,8 @@ button {
   color: var(--cream);
   cursor: pointer;
 }
-button:hover { background: #625488; }
-button svg { width: 52%; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+.carousel button:hover { background: #625488; }
+.carousel button svg { width: 52%; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
 footer {
   --footer-color: #534b91;
   background: var(--footer-color);
@@ -395,3 +395,174 @@ footer :focus-visible { outline-color: var(--peach); }
 @media (max-width: 359px) {
   #products { grid-template-columns: 1fr; width: 85%; }
 }
+
+/* Cake customization */
+.cake-link { display: block; border-radius: 24px; }
+.cake-link:focus-visible { outline-offset: -3px; }
+.cake-page, .cake-cart {
+  width: min(90%, 890px);
+  background: var(--cream);
+  color: var(--navy);
+  border-radius: clamp(22px, 2.4vw, 38px);
+  box-shadow: 0 5px 18px #64341d0a;
+}
+.cake-page {
+  margin: clamp(22px, 2.4vw, 44px) auto clamp(52px, 6vw, 100px);
+  padding: 24px clamp(22px, 5vw, 68px) clamp(30px, 4vw, 54px);
+}
+.cake-heading { text-align: center; margin-bottom: 26px; }
+.cake-heading img { display: block; margin: auto; width: clamp(120px, 12vw, 162px); height: auto; }
+.cake-heading h1, .cake-cart h2 {
+  font: 400 clamp(36px, 4vw, 52px)/1.1 "Spicy Rice", Georgia, serif;
+  color: var(--navy);
+  text-transform: none;
+  transform: none;
+  letter-spacing: normal;
+  text-shadow: none;
+  margin: 0;
+}
+.cake-heading p, .optional, .cart-message {
+  color: #625b78;
+  font-size: 15px;
+  font-weight: 400;
+}
+.cake-heading p { margin: 8px 0 0; }
+.required, #cake-error, #photo-status { color: #9d3654; }
+#cake-form, .cake-fields { display: grid; gap: 24px; }
+.cake-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#cake-form label { min-width: 0; font-weight: 600; font-size: 17px; }
+#cake-form input:not([type="file"]), #cake-form select, #cake-form textarea, .drop-zone {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+  padding: 13px 16px;
+  font: 400 16px/1.4 "Segoe UI", Arial, sans-serif;
+  color: var(--navy);
+  background: white;
+  border: 1px solid #cbc4df;
+  border-radius: 16px;
+}
+#cake-form textarea { resize: vertical; min-height: 78px; }
+#cake-form select { cursor: pointer; }
+#cake-form select:disabled {
+  background: #f0edf6;
+  color: #6b6481;
+  opacity: 1;
+  cursor: default;
+}
+#cake-form ::placeholder, #cake-form select:enabled:invalid { color: #706982; }
+#cake-form option { color: var(--navy); }
+#cake-form .drop-zone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 25px 12px;
+  text-align: center;
+  border: 2px dashed #afa6cf;
+  color: #534b91;
+  background: #f7f4fc;
+  font-size: 16px;
+  font-weight: 400;
+}
+.drop-zone input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.drop-zone svg { width: 30px; }
+#cake-form .drop-zone:is(:hover, :focus-within, .dragging) {
+  border-color: #534b91;
+  background: #ece7fa;
+}
+.photo-list { display: flex; gap: 14px; flex-wrap: wrap; }
+.photo-list:not(:empty), #photo-status:not(:empty), #cake-error:not(:empty) { margin-top: 14px; }
+.photo-list div { position: relative; }
+.photo-list img { display: block; width: 86px; height: 86px; object-fit: cover; border-radius: 13px; }
+.photo-list button, .cart-heading button {
+  border: 0;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  background: #ebe7f7;
+  color: var(--navy);
+  font-size: 24px;
+  cursor: pointer;
+}
+.photo-list button {
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  width: 28px;
+  height: 28px;
+  font-size: 20px;
+  background: var(--navy);
+  color: white;
+}
+.add-cake {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(100%, 320px);
+  margin: 8px auto 0;
+  border: none;
+  border-radius: 48px;
+  background: var(--navy);
+  color: var(--cream);
+  padding: 17px;
+  font: 600 18px "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+}
+.add-cake svg { width: 22px; }
+.add-cake:hover, .photo-list button:hover, .cart-heading button:hover { background: #625488; color: white; }
+.add-cake:disabled { opacity: .6; cursor: wait; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cake-link:hover img, .cake-heading img:hover { animation: pop .68s ease-in-out; }
+}
+@media (max-width: 660px) {
+  .cake-fields { grid-template-columns: minmax(0, 1fr); }
+  #cake-form, .cake-fields { gap: 19px; }
+  .cake-page { width: 92%; padding: 18px 16px 28px; }
+}
+
+/* Cart shared by the landing page, catalog and cake form. */
+.cart-open {
+  position: relative;
+  background: none;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.cart-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-radius: 14px;
+  background: var(--navy);
+  color: white;
+  padding: 2px 5px;
+  font: 600 12px/1.2 "Segoe UI", sans-serif;
+}
+.cake-cart {
+  width: min(92%, 540px);
+  max-height: 85vh;
+  border: 0;
+  padding: clamp(20px, 4vw, 34px);
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.cake-cart::backdrop { background: #0d0b4270; }
+.cart-heading { display: flex; align-items: center; justify-content: space-between; }
+.cake-cart h2 { font-size: 34px; }
+.cart-items details { border-top: 1px solid #d8d1e9; padding: 16px 0; }
+.cart-items summary { font-size: 18px; font-weight: 600; cursor: pointer; }
+.cart-items dt { margin-top: 10px; font-weight: 600; }
+.cart-items dd { margin: 3px 0; white-space: pre-wrap; color: #4a4564; }
+.cart-items button {
+  border: none;
+  margin: 16px 0 0;
+  background: none;
+  padding: 6px 0;
+  font: inherit;
+  cursor: pointer;
+  color: #9d3654;
+}
+.store-link { display: inline-block; margin-top: 12px; color: #534b91; font-weight: 600; }

@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#b6afe0">
   <link rel="preload" href="assets/landing/spicy-rice.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="cart.js" defer></script>
 </head>
 <body>
   <header>
@@ -25,12 +26,13 @@
       <a href="https://maps.google.com/?q=356+Troy+Schenectady+Rd+Latham+NY+12110" aria-label="Find our bakery in Latham" title="Get directions">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a8 8 0 0 0-8 8c0 5.4 8 14 8 14s8-8.6 8-14a8 8 0 0 0-8-8m0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg>
       </a>
-      <a href="https://sweetelevationbakery.com/store/" aria-label="Shop the bakery store" title="Bakery store">
+      <button class="cart-open" type="button" aria-label="Open cart" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M1 3h3l3 13h13M5 6h17l-2.6 7H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
           <path d="M5 6h17l-2.6 7H6.5Z"/><circle cx="8" cy="20" r="2"/><circle cx="19" cy="20" r="2"/>
         </svg>
-      </a>
+        <span class="cart-count" hidden></span>
+      </button>
     </div>
   </header>
   <main>
@@ -63,7 +65,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
       </button>
       <ul id="items" tabindex="0" aria-label="Products">
-        <li><img src="assets/products/cakes.svg" width="600" height="600" alt="">Cakes</li>
+        <li><a class="cake-link" href="cakes.html"><img src="assets/products/cakes.svg" width="600" height="600" alt="">Cakes</a></li>
         <li><img src="assets/products/cupcakes.svg" width="600" height="600" alt="">Cupcakes</li>
         <li><img src="assets/products/mini-cakes.svg" width="600" height="600" alt="">Mini Cupcakes</li>
         <li><img src="assets/products/cookies.svg" width="600" height="600" alt="">Cookies</li>
