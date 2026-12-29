@@ -31,7 +31,7 @@ header {
   background: linear-gradient(180deg, #fff7f473, #fff7f444);
   border-bottom: 2px solid #fff9f78f;
 }
-.brand { width: max(126px, 12vw); }
+.brand { width: clamp(106px, 8.1vw, 140px); }
 .brand img { display: block; width: 100%; height: auto; }
 nav {
   display: flex;
@@ -43,7 +43,7 @@ nav {
   letter-spacing: .015em;
 }
 nav a { padding: .45em 1em .52em; border-radius: 40px; }
-nav a:hover { background: var(--peach); text-decoration: none; }
+nav a:hover { text-decoration-thickness: 1px; }
 .actions { display: flex; justify-self: end; }
 .actions a { display: grid; place-items: center; width: max(40px, 3.5vw); height: 44px; }
 .actions svg { width: max(20px, 1.7vw); }
