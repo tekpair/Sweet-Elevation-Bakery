@@ -264,9 +264,6 @@ footer :focus-visible { outline-color: var(--peach); }
   font-size: clamp(13px, 1.16vw, 18px);
   background: radial-gradient(circle, #fff8efaa 1px, transparent 1.5px) top left / 9px 4px repeat-x;
 }
-@media (min-width: 841px) {
-  .footer-bottom > span { align-self: flex-end; }
-}
 .footer-details { display: grid; gap: .92em; }
 .policies, .contact { display: flex; flex-wrap: wrap; gap: .8em 2.5vw; }
 .policies { font-weight: 600; }
