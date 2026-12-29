@@ -518,6 +518,7 @@ footer :focus-visible { outline-color: var(--peach); }
   margin: 0;
   font: 400 clamp(21px, 2.2vw, 28px)/1.2 "Spicy Rice", Georgia, serif;
 }
+.holiday-flavors .field-help { text-align: center; font-size: 14px; text-wrap: balance; }
 .holiday-flavors img { width: clamp(88px, 10vw, 132px); height: auto; }
 @media (min-width: 741px) {
   #holiday-options { grid-template-columns: repeat(6, minmax(0, 1fr)); }
