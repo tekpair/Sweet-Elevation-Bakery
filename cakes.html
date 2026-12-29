@@ -78,21 +78,29 @@
           <label><input type="radio" name="Cake Flavor" value="Pistachio" required><span>Pistachio</span></label>
           <label><input type="radio" name="Cake Flavor" value="Strawberry" required><span>Strawberry</span></label>
           <label><input type="radio" name="Cake Flavor" value="Rainbow Layer Cake" required><span>Rainbow Layer Cake</span></label>
-          <label><input type="radio" name="Cake Flavor" value="Tres Leches" required><span>Tres Leches<small>Whipped icing finish</small></span></label>
+          <label><input type="radio" name="Cake Flavor" value="Tres Leches" required><span>Tres Leches</span></label>
           <label><input type="radio" name="Cake Flavor" value="Lemon" required><span>Lemon</span></label>
           <label><input type="radio" name="Cake Flavor" value="Almond" required><span>Almond</span></label>
           <label><input type="radio" name="Cake Flavor" value="Cookies &amp; Cream" required><span>Cookies &amp; Cream</span></label>
           <label><input type="radio" name="Cake Flavor" value="Coconut" required><span>Coconut</span></label>
           <label><input type="radio" name="Cake Flavor" value="Tiramisu Style" required><span>Tiramisu Style</span></label>
-          <label><input type="radio" name="Cake Flavor" value="Pumpkin" required><span>Pumpkin<small>Sep–Nov</small></span></label>
-          <label><input type="radio" name="Cake Flavor" value="Gingerbread" required><span>Gingerbread<small>Dec–Jan</small></span></label>
-          <label><input type="radio" name="Cake Flavor" value="Cranberry Orange" required><span>Cranberry Orange<small>Nov–Jan</small></span></label>
-          <label><input type="radio" name="Cake Flavor" value="Hummingbird Cake" required><span>Hummingbird Cake<small>Mar–Apr</small></span></label>
-          <label><input type="radio" name="Cake Flavor" value="Apple Spice Cake" required><span>Apple Spice Cake<small>Sep–Nov</small></span></label>
+        </div>
+        <div class="holiday-flavors">
+          <h2 id="holiday-title">
+            <img src="assets/landing/holiday-cookies.svg" width="132" height="47" alt="">
+            Holiday Flavors
+          </h2>
+          <div class="option-grid" id="holiday-options" role="group" aria-labelledby="holiday-title">
+            <label><input type="radio" name="Cake Flavor" value="Pumpkin" required><span>Pumpkin<small>Sep–Nov</small></span></label>
+            <label><input type="radio" name="Cake Flavor" value="Apple Spice Cake" required><span>Apple Spice Cake<small>Sep–Nov</small></span></label>
+            <label><input type="radio" name="Cake Flavor" value="Cranberry Orange" required><span>Cranberry Orange<small>Nov–Jan</small></span></label>
+            <label><input type="radio" name="Cake Flavor" value="Gingerbread" required><span>Gingerbread<small>Dec–Jan</small></span></label>
+            <label><input type="radio" name="Cake Flavor" value="Hummingbird Cake" required><span>Hummingbird Cake<small>Mar–Apr</small></span></label>
+          </div>
         </div>
       </fieldset>
       <fieldset class="choices" aria-describedby="filling-help">
-        <legend>Cake Filling <span class="required" aria-hidden="true">*</span></legend>
+        <legend>Cake Filling <span id="filling-required" class="required" aria-hidden="true">*</span></legend>
         <p class="field-help" id="filling-help">Select a delicious filling to complement your cake.</p>
         <div class="option-grid" id="filling-options">
           <label><input type="radio" name="Cake Filling" value="Vanilla Buttercream" required><span>Vanilla Buttercream</span></label>
@@ -123,7 +131,6 @@
           <label><input type="radio" name="Cake Filling" value="German Chocolate" required><span>German Chocolate</span></label>
           <label><input type="radio" name="Cake Filling" value="Cherry Pie Filling" required><span>Cherry Pie Filling</span></label>
         </div>
-        <p class="no-filling" hidden>The single-layer half sheet comes without filling.</p>
       </fieldset>
       <fieldset class="choices" aria-describedby="frosting-help">
         <legend>Cake Frosting <span class="required" aria-hidden="true">*</span></legend>

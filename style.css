@@ -496,7 +496,38 @@ footer :focus-visible { outline-color: var(--peach); }
 }
 .option-grid label:has(:focus-visible) { outline: 2px solid var(--navy); outline-offset: 2px; }
 #size-options label:last-child { grid-column: 1 / -1; }
-.no-filling { margin: 10px 0 0; color: #534b91; }
+#cake-form #filling-options label:has(:disabled) {
+  background: #f1eef2;
+  color: #6a6277;
+  border-color: #dcd6e3;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+#filling-options input:disabled { cursor: not-allowed; }
+.holiday-flavors {
+  margin-top: 16px;
+  padding: 14px 18px 18px;
+  border-radius: 21px;
+  background: #eee9f9;
+}
+.holiday-flavors h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  font: 400 clamp(21px, 2.2vw, 28px)/1.2 "Spicy Rice", Georgia, serif;
+}
+.holiday-flavors img { width: clamp(88px, 10vw, 132px); height: auto; }
+@media (min-width: 741px) {
+  #holiday-options { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #holiday-options label { grid-column: span 2; }
+  #holiday-options label:nth-last-child(-n+2) { grid-column: span 3; }
+}
+@media (max-width: 740px) {
+  .holiday-flavors { padding: 12px 9px; }
+  #holiday-options label:last-child { grid-column: 1 / -1; }
+}
 @media (max-width: 740px) {
   .option-grid:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   #cake-form .option-grid label { font-size: 14px; padding: 11px 9px; gap: 7px; }
@@ -569,7 +600,7 @@ footer :focus-visible { outline-color: var(--peach); }
 .add-cake:hover, .photo-list button:hover, .cart-heading button:hover { background: #625488; color: white; }
 .add-cake:disabled { opacity: .6; cursor: wait; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .cake-link:hover img, .cake-heading img:hover { animation: pop .68s ease-in-out; }
+  .cake-link:hover img { animation: pop .68s ease-in-out; }
 }
 @media (max-width: 660px) {
   .cake-fields { grid-template-columns: minmax(0, 1fr); }

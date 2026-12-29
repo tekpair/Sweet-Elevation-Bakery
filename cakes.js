@@ -71,11 +71,17 @@ zone.ondrop = event => {
 const singleLayer = document.querySelector('#single-layer');
 const fillings = document.querySelector('#filling-options');
 
+const fillingHelp = document.querySelector('#filling-help');
+const fillingDescription = fillingHelp.textContent;
+
 function syncFilling() {
-  fillings.hidden = singleLayer.checked;
-  document.querySelector('.no-filling').hidden = !singleLayer.checked;
+  document.querySelector('#filling-required').hidden = singleLayer.checked;
+  fillingHelp.textContent = singleLayer.checked
+    ? 'The single-layer half sheet comes without filling. Choose another size to select a filling.'
+    : fillingDescription;
   for (const choice of fillings.querySelectorAll('input')) {
     choice.disabled = singleLayer.checked;
+    if (singleLayer.checked) choice.checked = false;
   }
 }
 document.querySelector('#size-options').addEventListener('change', syncFilling);
