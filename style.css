@@ -239,11 +239,11 @@ footer :focus-visible { outline-color: var(--peach); }
   display: grid;
   grid-template-columns: repeat(3, auto);
   width: 50%;
-  align-items: start;
+  justify-items: start;
+  row-gap: 1.1em;
   font-size: clamp(15px, 1.45vw, 23px);
   font-weight: 600;
 }
-.footer-links > div { display: grid; justify-items: start; gap: 1.1em; }
 .footer-call {
   font-size: min(9.15vw, 162px);
   line-height: 1;
