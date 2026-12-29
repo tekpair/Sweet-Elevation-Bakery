@@ -43,38 +43,120 @@
       <p><span class="required" aria-hidden="true">*</span> Required fields</p>
     </div>
     <form id="cake-form" method="post">
-      <div class="cake-fields">
-        <label>Cake Size <span class="required" aria-hidden="true">*</span>
-          <select name="Cake Size" required disabled>
-            <option value="">Options coming soon</option>
-          </select>
-        </label>
-        <label>Cake Flavor <span class="required" aria-hidden="true">*</span>
-          <select name="Cake Flavor" required disabled>
-            <option value="">Options coming soon</option>
-          </select>
-        </label>
-        <label>Cake Filling <span class="required" aria-hidden="true">*</span>
-          <select name="Cake Filling" required disabled>
-            <option value="">Options coming soon</option>
-          </select>
-        </label>
-        <label>Cake Frosting <span class="required" aria-hidden="true">*</span>
-          <select name="Cake Frosting" required disabled>
-            <option value="">Options coming soon</option>
-          </select>
-        </label>
+      <fieldset class="choices" aria-describedby="size-help">
+        <legend>Cake Size <span class="required" aria-hidden="true">*</span></legend>
+        <p class="field-help" id="size-help">Select the size that best suits your celebration.</p>
+        <div class="option-grid" id="size-options">
+          <label><input type="radio" name="Cake Size" value="4″ Round" required><span>4″ Round<small>Serves 1–2</small></span></label>
+          <label><input type="radio" name="Cake Size" value="6″ Round" required><span>6″ Round<small>Serves 8–10</small></span></label>
+          <label><input type="radio" name="Cake Size" value="8″ Round" required><span>8″ Round<small>Serves 12–16</small></span></label>
+          <label><input type="radio" name="Cake Size" value="10″ Round" required><span>10″ Round<small>Serves 20–25</small></span></label>
+          <label><input type="radio" name="Cake Size" value="12″ Round" required><span>12″ Round<small>Serves 35–40</small></span></label>
+          <label><input type="radio" name="Cake Size" value="14″ Round" required><span>14″ Round<small>Serves 45–60</small></span></label>
+          <label><input type="radio" name="Cake Size" value="¼ Sheet" required><span>¼ Sheet<small>Serves 15–20</small></span></label>
+          <label><input type="radio" name="Cake Size" value="½ Sheet, Single Layer" required id="single-layer"><span>½ Sheet, Single Layer<small>Serves 20–25 · No filling</small></span></label>
+          <label><input type="radio" name="Cake Size" value="½ Sheet, Double Layer" required><span>½ Sheet, Double Layer<small>Serves 30–40</small></span></label>
+          <label><input type="radio" name="Cake Size" value="6″ Heart" required><span>6″ Heart<small>Serves 8–10</small></span></label>
+          <label><input type="radio" name="Cake Size" value="9″ Heart" required><span>9″ Heart<small>Serves 12–16</small></span></label>
+          <label><input type="radio" name="Cake Size" value="10″ Heart" required><span>10″ Heart<small>Serves 20–30</small></span></label>
+          <label><input type="radio" name="Cake Size" value="Tiered, Sculpted, or Specialty Cake" required><span>Tiered, Sculpted, or Specialty Cake</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="choices" aria-describedby="flavor-help">
+        <legend>Cake Flavor <span class="required" aria-hidden="true">*</span></legend>
+        <p class="field-help" id="flavor-help">Choose your preferred cake flavor.</p>
+        <div class="option-grid" id="flavor-options">
+          <label><input type="radio" name="Cake Flavor" value="Vanilla" required><span>Vanilla</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Chocolate" required><span>Chocolate</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Funfetti" required><span>Funfetti</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Marble" required><span>Marble</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Red Velvet" required><span>Red Velvet</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Carrot Cake" required><span>Carrot Cake</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Vanilla Chocolate Chip" required><span>Vanilla Chocolate Chip</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Cinnamon Swirl" required><span>Cinnamon Swirl</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Raspberry Almond Swirl" required><span>Raspberry Almond Swirl</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Pistachio" required><span>Pistachio</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Strawberry" required><span>Strawberry</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Rainbow Layer Cake" required><span>Rainbow Layer Cake</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Tres Leches" required><span>Tres Leches<small>Whipped icing finish</small></span></label>
+          <label><input type="radio" name="Cake Flavor" value="Lemon" required><span>Lemon</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Almond" required><span>Almond</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Cookies &amp; Cream" required><span>Cookies &amp; Cream</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Coconut" required><span>Coconut</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Tiramisu Style" required><span>Tiramisu Style</span></label>
+          <label><input type="radio" name="Cake Flavor" value="Pumpkin" required><span>Pumpkin<small>Sep–Nov</small></span></label>
+          <label><input type="radio" name="Cake Flavor" value="Gingerbread" required><span>Gingerbread<small>Dec–Jan</small></span></label>
+          <label><input type="radio" name="Cake Flavor" value="Cranberry Orange" required><span>Cranberry Orange<small>Nov–Jan</small></span></label>
+          <label><input type="radio" name="Cake Flavor" value="Hummingbird Cake" required><span>Hummingbird Cake<small>Mar–Apr</small></span></label>
+          <label><input type="radio" name="Cake Flavor" value="Apple Spice Cake" required><span>Apple Spice Cake<small>Sep–Nov</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="choices" aria-describedby="filling-help">
+        <legend>Cake Filling <span class="required" aria-hidden="true">*</span></legend>
+        <p class="field-help" id="filling-help">Select a delicious filling to complement your cake.</p>
+        <div class="option-grid" id="filling-options">
+          <label><input type="radio" name="Cake Filling" value="Vanilla Buttercream" required><span>Vanilla Buttercream</span></label>
+          <label><input type="radio" name="Cake Filling" value="Chocolate Buttercream" required><span>Chocolate Buttercream</span></label>
+          <label><input type="radio" name="Cake Filling" value="Cream Cheese Buttercream" required><span>Cream Cheese Buttercream</span></label>
+          <label><input type="radio" name="Cake Filling" value="Vanilla Whipped Icing" required><span>Vanilla Whipped Icing</span></label>
+          <label><input type="radio" name="Cake Filling" value="Ganache" required><span>Ganache</span></label>
+          <label><input type="radio" name="Cake Filling" value="Peanut Butter Buttercream" required><span>Peanut Butter Buttercream</span></label>
+          <label><input type="radio" name="Cake Filling" value="Almond Buttercream" required><span>Almond Buttercream</span></label>
+          <label><input type="radio" name="Cake Filling" value="Strawberry Buttercream" required><span>Strawberry Buttercream</span></label>
+          <label><input type="radio" name="Cake Filling" value="Raspberry Jam" required><span>Raspberry Jam</span></label>
+          <label><input type="radio" name="Cake Filling" value="Strawberry Jam (Pie Filling)" required><span>Strawberry Jam (Pie Filling)</span></label>
+          <label><input type="radio" name="Cake Filling" value="Lemon Curd" required><span>Lemon Curd</span></label>
+          <label><input type="radio" name="Cake Filling" value="Blueberry Pie Filling" required><span>Blueberry Pie Filling</span></label>
+          <label><input type="radio" name="Cake Filling" value="Apple Pie Filling" required><span>Apple Pie Filling</span></label>
+          <label><input type="radio" name="Cake Filling" value="Cannoli Cream (With Choc Chips)" required><span>Cannoli Cream (With Choc Chips)</span></label>
+          <label><input type="radio" name="Cake Filling" value="Chocolate Mousse" required><span>Chocolate Mousse</span></label>
+          <label><input type="radio" name="Cake Filling" value="Mocha Mousse" required><span>Mocha Mousse</span></label>
+          <label><input type="radio" name="Cake Filling" value="Raspberry Cream" required><span>Raspberry Cream</span></label>
+          <label><input type="radio" name="Cake Filling" value="Funfetti Buttercream" required><span>Funfetti Buttercream</span></label>
+          <label><input type="radio" name="Cake Filling" value="Biscoff Cream" required><span>Biscoff Cream</span></label>
+          <label><input type="radio" name="Cake Filling" value="Cookies &amp; Creme" required><span>Cookies &amp; Creme</span></label>
+          <label><input type="radio" name="Cake Filling" value="Pistachio Mousse" required><span>Pistachio Mousse</span></label>
+          <label><input type="radio" name="Cake Filling" value="Fresh Strawberries and Whipped Cream" required><span>Fresh Strawberries and Whipped Cream</span></label>
+          <label><input type="radio" name="Cake Filling" value="Vanilla Pastry Cream (Pudding)" required><span>Vanilla Pastry Cream (Pudding)</span></label>
+          <label><input type="radio" name="Cake Filling" value="Chocolate Pastry Cream (Pudding)" required><span>Chocolate Pastry Cream (Pudding)</span></label>
+          <label><input type="radio" name="Cake Filling" value="Chantilly Cream" required><span>Chantilly Cream</span></label>
+          <label><input type="radio" name="Cake Filling" value="German Chocolate" required><span>German Chocolate</span></label>
+          <label><input type="radio" name="Cake Filling" value="Cherry Pie Filling" required><span>Cherry Pie Filling</span></label>
+        </div>
+        <p class="no-filling" hidden>The single-layer half sheet comes without filling.</p>
+      </fieldset>
+      <fieldset class="choices" aria-describedby="frosting-help">
+        <legend>Cake Frosting <span class="required" aria-hidden="true">*</span></legend>
+        <p class="field-help" id="frosting-help">Choose your preferred frosting to finish your cake.</p>
+        <div class="option-grid" id="frosting-options">
+          <label><input type="radio" name="Cake Frosting" value="Vanilla Buttercream" required><span>Vanilla Buttercream</span></label>
+          <label><input type="radio" name="Cake Frosting" value="Vanilla Whipped Icing" required><span>Vanilla Whipped Icing</span></label>
+          <label><input type="radio" name="Cake Frosting" value="Chocolate Buttercream" required><span>Chocolate Buttercream</span></label>
+          <label><input type="radio" name="Cake Frosting" value="Cream Cheese Buttercream" required><span>Cream Cheese Buttercream</span></label>
+          <label><input type="radio" name="Cake Frosting" value="Ganache" required><span>Ganache</span></label>
+          <label><input type="radio" name="Cake Frosting" value="Peanut Butter Buttercream" required><span>Peanut Butter Buttercream</span></label>
+          <label><input type="radio" name="Cake Frosting" value="Almond Buttercream" required><span>Almond Buttercream</span></label>
+          <label><input type="radio" name="Cake Frosting" value="Strawberry Buttercream" required><span>Strawberry Buttercream</span></label>
+          <label><input type="radio" name="Cake Frosting" value="Coconut Buttercream (Shredded Coconut Sides)" required><span>Coconut Buttercream (Shredded Coconut Sides)</span></label>
+          <label><input type="radio" name="Cake Frosting" value="Lemon Buttercream" required><span>Lemon Buttercream</span></label>
+          <label><input type="radio" name="Cake Frosting" value="German Chocolate" required><span>German Chocolate</span></label>
+        </div>
+      </fieldset>
+      <div class="text-field">
+        <label for="servings">Total Servings <span class="required" aria-hidden="true">*</span></label>
+        <p class="field-help" id="servings-help">Approximately how many guests will you be serving?</p>
+        <input id="servings" aria-describedby="servings-help" name="Total Servings" type="number" min="1" step="1" inputmode="numeric" required>
       </div>
-      <label>Total Servings <span class="required" aria-hidden="true">*</span>
-        <input name="Total Servings" type="number" min="1" step="1" inputmode="numeric" required placeholder="Approximate guest count">
-      </label>
-      <label>Design Details <span class="required" aria-hidden="true">*</span>
-        <textarea name="Design Details" rows="4" required placeholder="Describe your theme, style, and how you’d like your cake to look."></textarea>
-      </label>
+      <div class="text-field">
+        <label for="details">Design Details <span class="required" aria-hidden="true">*</span></label>
+        <p class="field-help" id="details-help">Tell us about your vision, including the occasion, theme, style, and any specific design requests.</p>
+        <textarea id="details" aria-describedby="details-help" name="Design Details" rows="4" required></textarea>
+      </div>
       <div>
         <label for="photos">Design Inspiration <span class="optional">(Optional)</span></label>
+        <p class="field-help" id="photos-help">Upload inspiration photos to help us bring your vision to life.</p>
         <label class="drop-zone" for="photos">
-          <input id="photos" type="file" multiple accept="image/*" aria-label="Choose inspiration photos" aria-describedby="photo-status">
+          <input id="photos" type="file" multiple accept="image/*" aria-label="Choose inspiration photos" aria-describedby="photos-help photo-status">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/>
           </svg>
@@ -84,25 +166,33 @@
         <div id="photo-status" role="status"></div>
       </div>
       <div class="cake-fields">
-        <label>Inscriptions <span class="required" aria-hidden="true">*</span>
-          <input name="Inscriptions" required placeholder="Exact wording or “None”">
-        </label>
-        <label>Color Palette <span class="required" aria-hidden="true">*</span>
-          <input name="Color Palette" required placeholder="Preferred colors or color theme">
-        </label>
+        <div class="text-field">
+          <label for="inscriptions">Inscriptions <span class="required" aria-hidden="true">*</span></label>
+          <p class="field-help" id="inscriptions-help">Enter the exact wording you'd like on your cake. Enter “None” if no inscription is needed.</p>
+          <input id="inscriptions" aria-describedby="inscriptions-help" name="Inscriptions" required>
+        </div>
+        <div class="text-field">
+          <label for="colors">Color Palette <span class="required" aria-hidden="true">*</span></label>
+          <p class="field-help" id="colors-help">Share your preferred colors, shades, or overall color scheme.</p>
+          <input id="colors" aria-describedby="colors-help" name="Color Palette" required>
+        </div>
       </div>
-      <label>Design Add-Ons <span class="required" aria-hidden="true">*</span>
-        <textarea name="Design Add-Ons" required rows="2" placeholder="Flowers, balloons, bows, sprinkles, edible images, toppers, or “None”"></textarea>
-      </label>
-      <label>Allergy &amp; Dietary <span class="required" aria-hidden="true">*</span>
-        <select name="Allergy &amp; Dietary" required>
+      <div class="text-field">
+        <label for="extras">Design Add-Ons <span class="required" aria-hidden="true">*</span></label>
+        <p class="field-help" id="extras-help">List any extras you'd like, such as flowers, bows, balloons, sprinkles, edible images, or toppers. Enter “None” if not applicable.</p>
+        <textarea id="extras" aria-describedby="extras-help" name="Design Add-Ons" required rows="2"></textarea>
+      </div>
+      <div class="text-field">
+        <label for="dietary">Allergy &amp; Dietary <span class="required" aria-hidden="true">*</span></label>
+        <p class="field-help" id="dietary-help">Select any applicable dietary preferences or accommodations.</p>
+        <select id="dietary" aria-describedby="dietary-help" name="Allergy &amp; Dietary" required>
           <option value="">Select an option</option>
           <option>Not Applicable</option>
           <option>Gluten-Friendly</option>
           <option>Vegan-Friendly</option>
           <option>No-Egg Option</option>
         </select>
-      </label>
+      </div>
       <div>
         <button class="add-cake" type="submit">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

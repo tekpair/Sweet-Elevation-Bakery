@@ -430,8 +430,8 @@ footer :focus-visible { outline-color: var(--peach); }
 .required, #cake-error, #photo-status { color: #9d3654; }
 #cake-form, .cake-fields { display: grid; gap: 24px; }
 .cake-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#cake-form label { min-width: 0; font-weight: 600; font-size: 17px; }
-#cake-form input:not([type="file"]), #cake-form select, #cake-form textarea, .drop-zone {
+#cake-form label, .choices legend { min-width: 0; font-weight: 600; font-size: 17px; }
+#cake-form input:not([type="file"], [type="radio"]), #cake-form select, #cake-form textarea, .drop-zone {
   display: block;
   width: 100%;
   margin-top: 9px;
@@ -444,11 +444,66 @@ footer :focus-visible { outline-color: var(--peach); }
 }
 #cake-form textarea { resize: vertical; min-height: 78px; }
 #cake-form select { cursor: pointer; }
-#cake-form select:disabled {
-  background: #f0edf6;
-  color: #6b6481;
-  opacity: 1;
-  cursor: default;
+.text-field { display: flex; flex-direction: column; min-width: 0; }
+.field-help {
+  color: #625b78;
+  margin: 5px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.text-field .field-help { flex: 1; }
+.choices { margin: 0; padding: 0; border: 0; min-width: 0; }
+.choices legend { padding: 0; }
+.option-grid:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+#cake-form .option-grid label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  min-height: 54px;
+  border: 1px solid #cbc4df;
+  border-radius: 15px;
+  background: white;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.option-grid input {
+  margin: 0;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  accent-color: #534b91;
+  cursor: pointer;
+}
+.option-grid small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: #625b78;
+}
+#cake-form .option-grid label:hover { border-color: #827db8; }
+#cake-form .option-grid label:has(:checked) {
+  background: #ece7fa;
+  border-color: #534b91;
+  box-shadow: inset 0 0 0 1px #534b91;
+}
+.option-grid label:has(:focus-visible) { outline: 2px solid var(--navy); outline-offset: 2px; }
+#size-options label:last-child { grid-column: 1 / -1; }
+.no-filling { margin: 10px 0 0; color: #534b91; }
+@media (max-width: 740px) {
+  .option-grid:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #cake-form .option-grid label { font-size: 14px; padding: 11px 9px; gap: 7px; }
+  .option-grid input { width: 15px; height: 15px; }
+}
+@media (max-width: 374px) {
+  .option-grid:not([hidden]) { grid-template-columns: 1fr; }
 }
 #cake-form ::placeholder, #cake-form select:enabled:invalid { color: #706982; }
 #cake-form option { color: var(--navy); }

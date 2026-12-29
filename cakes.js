@@ -68,12 +68,24 @@ zone.ondrop = event => {
   addPhotos(Array.from(event.dataTransfer.files));
 };
 
+const singleLayer = document.querySelector('#single-layer');
+const fillings = document.querySelector('#filling-options');
+
+function syncFilling() {
+  fillings.hidden = singleLayer.checked;
+  document.querySelector('.no-filling').hidden = !singleLayer.checked;
+  for (const choice of fillings.querySelectorAll('input')) {
+    choice.disabled = singleLayer.checked;
+  }
+}
+document.querySelector('#size-options').addEventListener('change', syncFilling);
+window.addEventListener('pageshow', syncFilling);
+
 form.addEventListener('input', event => event.target.setCustomValidity(''));
 form.onsubmit = async event => {
   event.preventDefault();
   if (pending || saving) return;
-  // Disabled choice boxes are excluded from validation and FormData until enabled.
-  for (const field of form.querySelectorAll(':required:enabled')) {
+  for (const field of form.querySelectorAll('textarea:required, input:required:not([type="radio"])')) {
     if (!field.value.trim()) {
       field.setCustomValidity('Please enter a value.');
       field.reportValidity();
@@ -85,10 +97,12 @@ form.onsubmit = async event => {
   submit.disabled = true;
   error.textContent = '';
   const fields = Object.fromEntries(new FormData(form));
+  if (singleLayer.checked) fields['Cake Filling'] = 'No filling';
   form.inert = true;
   try {
     const id = await cakeCart.add({ fields, photos: [...photos.values()] });
     form.reset();
+    syncFilling();
     photos.forEach((file, url) => removePhoto(url));
     previews.replaceChildren();
     photoStatus.textContent = '';
