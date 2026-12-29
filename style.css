@@ -100,11 +100,22 @@ h1 {
   word-spacing: .085em;
   text-shadow: 0 .16vw .18vw #43316b30;
 }
+.address {
+  display: block;
+  width: fit-content;
+  max-width: 94%;
+  margin: max(10px, .8vw) auto 0;
+  color: #39345f;
+  text-align: center;
+  font-size: clamp(13px, 1.2vw, 19px);
+  line-height: 1.5;
+  letter-spacing: .025em;
+}
 .stage {
   position: relative;
   isolation: isolate;
   width: 42%;
-  margin: 2.25vw auto 0;
+  margin: 1.55vw auto 0;
   padding-bottom: 3vw;
 }
 .stage::before, .stage::after {
