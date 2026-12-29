@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" stroke-linecap="round" stroke-linejoin="round" width="600" height="600" viewBox="0 0 240 240">
+<title>Dipped Oreos</title>
+<defs>
+<radialGradient id="shadow"><stop stop-color="#3e141a" stop-opacity=".54"/><stop offset="1" stop-color="#572018" stop-opacity="0"/></radialGradient>
+<linearGradient id="coffeeSide" ><stop offset="0" stop-color="#7c432e"/><stop offset="0.2" stop-color="#ebc098"/><stop offset="0.4" stop-color="#ba7a55"/><stop offset="0.6" stop-color="#ba7a55"/><stop offset="0.8" stop-color="#7c432e"/><stop offset="1" stop-color="#4c231d"/></linearGradient>
+<radialGradient id="coffee" cx=".32" cy=".23" r=".8"><stop offset="0" stop-color="#ebc098"/><stop offset="0.33" stop-color="#ba7a55"/><stop offset="0.67" stop-color="#7c432e"/><stop offset="1" stop-color="#4c231d"/></radialGradient>
+<linearGradient id="chocSide" ><stop offset="0" stop-color="#582718"/><stop offset="0.2" stop-color="#af7559"/><stop offset="0.4" stop-color="#83432b"/><stop offset="0.6" stop-color="#83432b"/><stop offset="0.8" stop-color="#582718"/><stop offset="1" stop-color="#250f13"/></linearGradient>
+<radialGradient id="choc" cx=".32" cy=".23" r=".8"><stop offset="0" stop-color="#af7559"/><stop offset="0.33" stop-color="#83432b"/><stop offset="0.67" stop-color="#582718"/><stop offset="1" stop-color="#250f13"/></radialGradient>
+<g id="cookieMilk"><path d="M-53 -14v32a53 41 0 0 0 106 0v-32Z" fill="url(#coffeeSide)"/><ellipse cx="0" cy="-14" rx="53" ry="41" fill="url(#coffee)"/><path d="M-53 -14a53 41 0 0 0 106 0" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.48"/><path d="M-38 -42.58q-4 20 0 57.16v30" fill="none" stroke="#552623" stroke-width="2.1"/><path d="M-19 -52.27q-4 20 0 76.55v30" fill="none" stroke="#552623" stroke-width="2.1"/><path d="M0 -55q-4 20 0 82v30" fill="none" stroke="#552623" stroke-width="2.1"/><path d="M19 -52.27q-4 20 0 76.55v30" fill="none" stroke="#552623" stroke-width="2.1"/><path d="M38 -42.58q-4 20 0 57.16v30" fill="none" stroke="#552623" stroke-width="2.1"/><path d="M-44 -29Q-37 -45 -11 -50" fill="none" stroke="#fff" stroke-width="1.7" opacity="0.4"/>
+</g>
+<g id="cookieDipped"><path d="M-53 -14v32a53 41 0 0 0 106 0v-32Z" fill="url(#chocSide)"/><ellipse cx="0" cy="-14" rx="53" ry="41" fill="url(#choc)"/><path d="M-53 -14a53 41 0 0 0 106 0" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.48"/><path d="M-38 -42.58q-4 20 0 57.16v30" fill="none" stroke="#ffd0a1" stroke-width="2.1"/><path d="M-19 -52.27q-4 20 0 76.55v30" fill="none" stroke="#ffd0a1" stroke-width="2.1"/><path d="M0 -55q-4 20 0 82v30" fill="none" stroke="#ffd0a1" stroke-width="2.1"/><path d="M19 -52.27q-4 20 0 76.55v30" fill="none" stroke="#ffd0a1" stroke-width="2.1"/><path d="M38 -42.58q-4 20 0 57.16v30" fill="none" stroke="#ffd0a1" stroke-width="2.1"/><path d="M-44 -29Q-37 -45 -11 -50" fill="none" stroke="#fff" stroke-width="1.7" opacity="0.4"/>
+</g>
+
+</defs>
+<ellipse cx="120" cy="214.5" rx="88" ry="12" fill="url(#shadow)" opacity=".62"/>
+<g transform="translate(120 118) scale(0.92788 0.92788) translate(0.25 0.5)">
+<g transform="translate(8 -48) rotate(16)"><use xlink:href="#cookieDipped"/>
+</g><g transform="translate(-44 20) rotate(-17)"><use xlink:href="#cookieMilk"/>
+</g><g transform="translate(43 45) rotate(67)"><use xlink:href="#cookieDipped"/>
+</g></g>
+</svg>
