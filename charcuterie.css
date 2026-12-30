@@ -97,14 +97,12 @@
 .cheesy .partner-note { max-width: 52em; margin-top: 21px; color: #55495d; font-size: 14px; font-style: italic; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .savory-intro { animation: savory-arrive .46s ease-out; }
   .savory .visit { transition: background-color .22s; }
   .offering-grid article { transition: transform .3s ease, box-shadow .3s; }
   @media (hover: hover) {
     .offering-grid article:hover { transform: translateY(-4px); box-shadow: 0 10px 22px #63354818; }
   }
 }
-@keyframes savory-arrive { from { opacity: .55; } }
 @media (max-width: 1000px) {
   .offering-grid article { padding: 9px 9px 20px; }
 }
