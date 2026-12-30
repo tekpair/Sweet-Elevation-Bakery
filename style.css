@@ -432,7 +432,7 @@ footer :focus-visible { outline-color: var(--peach); }
 #cake-form, .cake-fields { display: grid; gap: 24px; }
 .cake-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #cake-form label, .choices legend { min-width: 0; font-weight: 600; font-size: 17px; }
-#cake-form input:not([type="file"], [type="radio"]), #cake-form select, #cake-form textarea, .checkout-input, .drop-zone {
+#cake-form input:not([type="file"], [type="radio"], [type="checkbox"]), #cake-form select, #cake-form textarea, .checkout-input, .drop-zone {
   display: block;
   width: 100%;
   margin-top: 9px;
@@ -453,7 +453,7 @@ footer :focus-visible { outline-color: var(--peach); }
   line-height: 1.45;
 }
 .text-field .field-help { flex: 1; }
-#allergen-notice { margin-top: 10px; font-size: 14px; }
+#allergen-notice, #photo-notice { margin-top: 10px; font-size: 14px; }
 .choices { margin: 0; padding: 0; border: 0; min-width: 0; }
 .choices legend { padding: 0; }
 .option-grid:not([hidden]) {
@@ -498,14 +498,35 @@ footer :focus-visible { outline-color: var(--peach); }
 }
 .option-grid label:has(:focus-visible) { outline: 2px solid var(--navy); outline-offset: 2px; }
 #size-options label:last-child { grid-column: 1 / -1; }
-#cake-form #filling-options label:has(:disabled) {
+#cake-form .option-grid label:has(:disabled) {
   background: #f1eef2;
   color: #6a6277;
   border-color: #dcd6e3;
   box-shadow: none;
   cursor: not-allowed;
 }
-#filling-options input:disabled { cursor: not-allowed; }
+.option-grid input:disabled { cursor: not-allowed; }
+.choices[data-limit] legend { width: 100%; }
+.choices output { float: right; color: #534b91; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.cake-heading .unit-price { text-wrap: balance; }
+.cupcake-order {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 320px);
+  justify-content: center;
+  align-items: start;
+  gap: 20px;
+}
+.cupcake-order .add-cake { margin: 26px auto 0; }
+@media (min-width: 741px) {
+  [data-limit] #flavor-options label:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 740px) {
+  [data-limit] #frosting-options label:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .cupcake-order { grid-template-columns: minmax(0, 320px); }
+  .cupcake-order .add-cake { margin: 0 auto; }
+}
 .holiday-flavors {
   margin-top: 16px;
   padding: 14px 18px 18px;

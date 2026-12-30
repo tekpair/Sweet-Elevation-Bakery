@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cupcakes | Sweet Elevation Bakery</title>
+  <meta name="description" content="Customize a dozen standard-sized cupcakes with your favorite flavors, frostings and decorations. Starting at $45 per dozen at Sweet Elevation Bakery.">
+  <meta name="theme-color" content="#b6afe0">
+  <link rel="preload" href="assets/landing/spicy-rice.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=cupcakes1">
+  <script src="cart.js?v=cupcakes1" defer></script>
+  <script src="photo-upload.js?v=forms2" defer></script>
+  <script src="cakes.js?v=cupcakes1" defer></script>
+</head>
+<body>
+  <header class="catalog-header">
+    <a class="brand" href="index.html"><img src="assets/landing/logo.svg" width="2056" height="812" alt="Sweet Elevation Bakery"></a>
+    <nav aria-label="Main">
+      <a href="get-a-quote.html">Get a Quote</a>
+      <a href="events.html">Events</a>
+      <a href="classes.html">Classes</a>
+      <a href="https://sweetelevationbakery.com/wholesale/">Wholesale</a>
+      <a href="about-us.html">About Us</a>
+      <a href="https://www.facebook.com/sweetelevationbakery/photos_albums">Portfolio</a>
+      <a href="charcuterie.html">Charcuterie</a>
+    </nav>
+    <div class="actions">
+      <a href="https://maps.google.com/?q=356+Troy+Schenectady+Rd+Latham+NY+12110" aria-label="Find our bakery in Latham" title="Get directions">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a8 8 0 0 0-8 8c0 5.4 8 14 8 14s8-8.6 8-14a8 8 0 0 0-8-8m0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg>
+      </a>
+      <button class="cart-open" type="button" aria-label="Open cart" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M1 3h3l3 13h13M5 6h17l-2.6 7H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M5 6h17l-2.6 7H6.5Z"/><circle cx="8" cy="20" r="2"/><circle cx="19" cy="20" r="2"/>
+        </svg>
+        <span class="cart-count" hidden></span>
+      </button>
+    </div>
+  </header>
+  <main class="cake-page">
+    <div class="cake-heading">
+      <img src="assets/products/cupcakes.svg" width="600" height="600" alt="">
+      <h1>Cupcakes</h1>
+      <p class="unit-price"><strong>Starting at $45 per dozen</strong> (12 standard-sized cupcakes)</p>
+      <p><span class="required" aria-hidden="true">*</span> Required fields</p>
+    </div>
+    <form id="cake-form" data-product="cupcakes" method="post">
+      <fieldset class="choices" data-limit="2" aria-describedby="flavor-help flavor-error">
+        <legend>Cupcake Flavor <span class="required" aria-hidden="true">*</span>
+          <output aria-label="Cupcake flavors selected">0 of 2 selected</output>
+        </legend>
+        <p class="field-help" id="flavor-help">Choose up to two cupcake flavors per dozen.</p>
+        <div class="option-grid" id="flavor-options">
+          <label><input type="checkbox" name="Cupcake Flavor" value="Vanilla"><span>Vanilla</span></label>
+          <label><input type="checkbox" name="Cupcake Flavor" value="Chocolate"><span>Chocolate</span></label>
+          <label><input type="checkbox" name="Cupcake Flavor" value="Red Velvet"><span>Red Velvet</span></label>
+          <label><input type="checkbox" name="Cupcake Flavor" value="Carrot"><span>Carrot</span></label>
+          <label><input type="checkbox" name="Cupcake Flavor" value="Funfetti"><span>Funfetti</span></label>
+          <label><input type="checkbox" name="Cupcake Flavor" value="Almond"><span>Almond</span></label>
+          <label><input type="checkbox" name="Cupcake Flavor" value="Strawberry"><span>Strawberry</span></label>
+          <label><input type="checkbox" name="Cupcake Flavor" value="Lemon"><span>Lemon</span></label>
+          <label><input type="checkbox" name="Cupcake Flavor" value="Pistachio"><span>Pistachio</span></label>
+          <label><input type="checkbox" name="Cupcake Flavor" value="Cinnamon Vanilla Swirl"><span>Cinnamon Vanilla Swirl</span></label>
+        </div>
+        <span class="field-error" id="flavor-error"></span>
+      </fieldset>
+      <fieldset class="choices" data-limit="2" aria-describedby="frosting-help frosting-error">
+        <legend>Cupcake Frosting <span class="required" aria-hidden="true">*</span>
+          <output aria-label="Cupcake frostings selected">0 of 2 selected</output>
+        </legend>
+        <p class="field-help" id="frosting-help">Choose up to two frosting flavors to complement your cupcakes.</p>
+        <div class="option-grid" id="frosting-options">
+          <label><input type="checkbox" name="Cupcake Frosting" value="Vanilla Buttercream"><span>Vanilla Buttercream</span></label>
+          <label><input type="checkbox" name="Cupcake Frosting" value="Chocolate Buttercream"><span>Chocolate Buttercream</span></label>
+          <label><input type="checkbox" name="Cupcake Frosting" value="Vanilla Whipped Icing"><span>Vanilla Whipped Icing</span></label>
+          <label><input type="checkbox" name="Cupcake Frosting" value="Peanut Butter Buttercream"><span>Peanut Butter Buttercream</span></label>
+          <label><input type="checkbox" name="Cupcake Frosting" value="Cream Cheese Buttercream"><span>Cream Cheese Buttercream</span></label>
+          <label><input type="checkbox" name="Cupcake Frosting" value="Strawberry Buttercream"><span>Strawberry Buttercream</span></label>
+          <label><input type="checkbox" name="Cupcake Frosting" value="Almond Buttercream"><span>Almond Buttercream</span></label>
+          <label><input type="checkbox" name="Cupcake Frosting" value="Chocolate Ganache"><span>Chocolate Ganache</span></label>
+          <label><input type="checkbox" name="Cupcake Frosting" value="Lemon Buttercream"><span>Lemon Buttercream</span></label>
+        </div>
+        <span class="field-error" id="frosting-error"></span>
+      </fieldset>
+      <div class="text-field">
+        <label for="details">Cupcake Decoration <span class="required" aria-hidden="true">*</span></label>
+        <p class="field-help" id="details-help">Describe how you'd like your cupcakes decorated, including colors, themes, wording, toppers, sprinkles, flowers, or any specific design requests.</p>
+        <textarea id="details" aria-describedby="details-help details-error" name="Cupcake Decoration" rows="4" required></textarea>
+        <span class="field-error" id="details-error"></span>
+      </div>
+      <div>
+        <label for="photos">Inspiration Photos <span class="optional">(Optional)</span></label>
+        <p class="field-help" id="photos-help">Upload inspiration photos to help us bring your vision to life.</p>
+        <label class="drop-zone" for="photos">
+          <input id="photos" type="file" multiple accept="image/*" aria-label="Choose inspiration photos" aria-describedby="photos-help photo-notice photo-status">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/>
+          </svg>
+          <span>Drop photos here or <strong>browse files</strong></span>
+        </label>
+        <div class="field-error" id="photo-status" role="status"></div>
+        <div id="previews" class="photo-list"></div>
+        <p class="field-help" id="photo-notice">Inspiration photographs are used as references only. Exact replication and exact color matching are not guaranteed.</p>
+      </div>
+      <div class="text-field">
+        <label for="dietary">Allergy &amp; Dietary <span class="required" aria-hidden="true">*</span></label>
+        <p class="field-help" id="dietary-help">Select any applicable dietary preferences or accommodations.</p>
+        <select id="dietary" aria-describedby="dietary-help allergen-notice dietary-error" name="Allergy &amp; Dietary" required>
+          <option value="">Select an option</option>
+          <option>Not Applicable</option>
+          <option>Gluten-Friendly</option>
+          <option>Vegan-Friendly</option>
+          <option>No-Egg Option</option>
+        </select>
+        <span class="field-error" id="dietary-error"></span>
+        <p class="field-help" id="allergen-notice">Sweet Elevation Bakery is not an allergen-free facility. We take precautions, but cross-contamination can occur in our shared kitchen. <a href="terms.html#section-11" target="_blank" rel="noopener">Read our allergen policy here</a>.</p>
+      </div>
+      <div>
+        <div class="cupcake-order">
+          <div class="text-field">
+            <label for="quantity">Quantity (dozens) <span class="required" aria-hidden="true">*</span></label>
+            <input id="quantity" name="Quantity" type="number" value="1" min="1" step="1" inputmode="numeric" aria-describedby="quantity-error" required>
+            <span class="field-error" id="quantity-error"></span>
+          </div>
+          <button class="add-cake" type="submit">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M1 3h3l3 13h13M5 6h17l-2.6 7H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M5 6h17l-2.6 7H6.5Z"/><circle cx="8" cy="20" r="2"/><circle cx="19" cy="20" r="2"/>
+          </svg>
+            Add to Cart
+          </button>
+        </div>
+        <div id="cake-error" role="alert"></div>
+      </div>
+    </form>
+  </main>
+  <footer>
+    <svg class="footer-wave" viewBox="0 0 1240 60" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="currentColor" d="M0 33C65 33 93 2 155 2S247 46 310 46S404 12 465 12S550 52 620 52S712 6 775 6S873 44 930 44S1023 2 1085 2S1176 36 1240 36V0H0Z"/>
+    </svg>
+    <div class="footer-inner">
+      <a class="footer-brand" href="index.html" aria-label="Sweet Elevation Bakery home">
+        <img src="assets/landing/logo.svg#footer" width="2056" height="812" alt="Sweet Elevation Bakery">
+      </a>
+      <p class="footer-credit">Website designed by <a href="https://www.tekpair.com/webdesign">Tekpair</a></p>
+      <div class="footer-main">
+        <div class="footer-links" role="navigation" aria-label="Footer">
+          <a href="get-a-quote.html">Get a Quote</a>
+          <a href="events.html">Events</a>
+          <a href="classes.html">Classes</a>
+          <a href="https://sweetelevationbakery.com/wholesale/">Wholesale</a>
+          <a href="about-us.html">About Us</a>
+          <a href="https://www.facebook.com/sweetelevationbakery/photos_albums">Portfolio</a>
+          <a href="charcuterie.html">Charcuterie</a>
+          <a href="https://maps.google.com/?q=356+Troy+Schenectady+Rd+Latham+NY+12110">Directions</a>
+        </div>
+        <a class="footer-call" href="tel:+15188180010">
+          <span>Have something sweet in mind?</span>
+          Let’s talk
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-details">
+          <div class="policies">
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="https://sweetelevationbakery.com/privacy/">Privacy Policy</a>
+          </div>
+          <div class="contact">
+            <span>© 2026 Sweet Elevation Bakery</span>
+            <a href="https://maps.google.com/?q=356+Troy+Schenectady+Rd+Latham+NY+12110">356 Troy Schenectady Rd, Latham, NY</a>
+            <a href="tel:+15188180010">(518) 818-0010</a>
+          </div>
+        </div>
+        <div class="socials">
+          <a href="https://www.facebook.com/sweetelevationbakery" aria-label="Facebook">
+            <svg viewBox="0 0 500 500" fill="currentColor" aria-hidden="true">
+              <path d="m500,250C500,111.93,388.07,0,250,0S0,111.93,0,250c0,117.24,80.72,215.62,189.61,242.64v-166.24h-51.55v-76.4h51.55v-32.92c0-85.09,38.51-124.53,122.05-124.53,15.84,0,43.17,3.11,54.35,6.21v69.25c-5.9-.62-16.15-.93-28.88-.93-40.99,0-56.83,15.53-56.83,55.9v27.02h81.66l-14.03,76.4h-67.63v171.77c123.77-14.95,219.7-120.35,219.7-248.17Z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/sweetelevationbakery/" aria-label="Instagram">
+            <img src="assets/landing/instagram.webp" width="160" height="160" alt="">
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

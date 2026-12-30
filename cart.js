@@ -1,4 +1,4 @@
-// Save the details and original photos together in one record per cake.
+// Save the details and original photos together in one record per item.
 const cakeCart = (() => {
   const openButton = document.querySelector('.cart-open');
   const badge = openButton.querySelector('.cart-count');
@@ -124,17 +124,23 @@ const cakeCart = (() => {
   }
 
   function renderItem(container, item, index) {
+    const cupcakes = item.product === 'cupcakes';
+    const productName = cupcakes ? 'Custom Cupcakes' : 'Custom Cake';
+    const { 'Cake Size': size, 'Total Servings': servings, Quantity: dozens, ...fields } = item.fields;
+    const description = cupcakes
+      ? dozens + ' dozen (' + (dozens * 12) + ' cupcakes) · From $' + (dozens * 45)
+      : size + ' · ' + servings + (servings === '1' ? ' serving' : ' servings');
     const card = document.createElement('article');
     card.className = 'cart-item';
     card.dataset.id = item.id;
     card.innerHTML = `
       <div class="cart-product">
-        <img src="assets/products/cakes.svg" width="76" height="76" alt="">
+        <img src="assets/products/${cupcakes ? 'cupcakes' : 'cakes'}.svg" width="76" height="76" alt="">
         <div>
-          <h3>Custom Cake</h3>
+          <h3>${productName}</h3>
           <p></p>
         </div>
-        <button type="button" title="Remove cake">
+        <button type="button" title="Remove ${productName.toLowerCase()}">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 6h18M9 6V3h6v3m-10 0 1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13m-9 4v7m4-7v7"/>
           </svg>
@@ -145,8 +151,6 @@ const cakeCart = (() => {
         <dl></dl>
         <div class="photo-list"></div>
       </details>`;
-    const { 'Cake Size': size, 'Total Servings': servings, ...fields } = item.fields;
-    const description = size + ' · ' + servings + (servings === '1' ? ' serving' : ' servings');
     card.querySelector('p').textContent = description;
     const values = card.querySelector('dl');
     for (const [name, value] of Object.entries(fields)) {
@@ -159,7 +163,7 @@ const cakeCart = (() => {
     const photos = card.querySelector('.photo-list');
     if (container === summary && item.photos.length) {
       const title = document.createElement('h4');
-      title.textContent = 'Design Inspiration';
+      title.textContent = cupcakes ? 'Inspiration Photos' : 'Design Inspiration';
       photos.append(title);
     }
     for (const photo of item.photos) {
@@ -170,7 +174,7 @@ const cakeCart = (() => {
       photos.append(img);
     }
     const remove = card.querySelector('button');
-    remove.setAttribute('aria-label', 'Remove custom cake, ' + description);
+    remove.setAttribute('aria-label', 'Remove ' + productName.toLowerCase() + ', ' + description);
     remove.onclick = async () => {
       remove.disabled = true;
       try {
@@ -183,7 +187,7 @@ const cakeCart = (() => {
       } catch {
         remove.disabled = false;
         const status = container === list ? message : document.querySelector('#order-status');
-        status.textContent = 'Could not remove this cake. Please try again.';
+        status.textContent = 'Could not remove this item. Please try again.';
       }
     };
     container.append(card);
