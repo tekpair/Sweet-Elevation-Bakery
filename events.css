@@ -1,0 +1,120 @@
+.events {
+  --wave-height: clamp(34px, 4vw, 64px);
+  --section-space: clamp(34px, 4.6vw, 76px);
+  text-align: center;
+}
+.event-symbols { position: absolute; }
+.events h2, .events h3 {
+  margin: 0;
+  font: 400 clamp(32px, 3.2vw, 46px)/1.15 "Spicy Rice", Georgia, serif;
+  text-wrap: balance;
+}
+.events p {
+  margin: 12px auto 0;
+  max-width: 36em;
+  font-size: clamp(16px, 1.35vw, 19px);
+  color: #343057;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+/* Reuse the landing page's continuous wave at the edges of each lavender band. */
+.event-intro, .event-brands {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-inline: 5%;
+  background: radial-gradient(ellipse 46% 90% at 50% 42%, #ffe7dc, #e6d5ea99 64%, transparent),
+              linear-gradient(125deg, #c3bbe8, #b6afe0);
+}
+.events .wave { bottom: -1px; height: var(--wave-height); }
+.events .wave-top {
+  top: -1px;
+  bottom: auto;
+  scale: 1 -1;
+  animation-direction: reverse;
+  animation-duration: 63s;
+}
+.event-intro {
+  margin: 0;
+  padding-block: clamp(24px, 2.4vw, 40px) calc(var(--wave-height) + 24px);
+}
+.event-intro img {
+  width: min(95%, clamp(300px, 27vw, 412px));
+  margin-bottom: clamp(14px, 1.35vw, 22px);
+}
+.event-intro h1 {
+  font-size: clamp(36px, 4.5vw, 68px);
+  text-wrap: balance;
+}
+
+.services {
+  width: min(90%, 1140px);
+  margin: clamp(24px, 2.8vw, 46px) auto var(--section-space);
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.3vw, 36px);
+  margin-top: clamp(22px, 2.4vw, 38px);
+}
+.service { padding: clamp(22px, 2.1vw, 32px) 6%; }
+.service-icon {
+  display: block;
+  margin: 0 auto 14px;
+  width: clamp(94px, 8vw, 114px);
+  color: #241c51;
+}
+.service h3 { font-size: clamp(22px, 1.8vw, 26px); }
+.service p { margin-top: 10px; font-size: 16px; color: #504863; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service, .service-icon { transition: transform .28s ease, box-shadow .28s ease; }
+  .service:hover { transform: translateY(-4px); box-shadow: 0 10px 22px #65384a12; }
+  .service:hover .service-icon { transform: scale(1.045); }
+}
+@media (max-width: 940px) {
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .service p { max-width: 24em; }
+}
+
+.event-brands { padding-block: calc(var(--wave-height) + clamp(24px, 3vw, 50px)); }
+.brand-carousel {
+  max-width: 1140px;
+  margin: clamp(24px, 2.6vw, 42px) auto 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+/* Six staggered logos share one path, with five visible at full width. */
+.brand-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  min-width: 840px;
+}
+.brand-track img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: clamp(74px, 7.4vw, 98px);
+  padding-inline: 12px;
+  object-fit: contain;
+  animation: brand-scroll 48s linear infinite;
+  animation-delay: calc(var(--slot) * -8s);
+}
+@keyframes brand-scroll {
+  from { transform: translateX(500%); }
+  to { transform: translateX(-100%); }
+}
+@media (hover: hover) {
+  .brand-carousel:hover img { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-carousel { mask-image: none; }
+  .brand-track { grid-template-columns: repeat(auto-fit, minmax(min(135px, 45%), 1fr)); min-width: 0; }
+  .brand-track img { grid-area: auto; animation: none; }
+}
+.event-contact {
+  margin-block: var(--section-space);
+  padding-block: clamp(32px, 4vw, 62px);
+}
