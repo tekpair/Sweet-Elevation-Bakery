@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | Sweet Elevation Bakery</title>
+  <meta name="description" content="Review your custom treats and choose local pickup or delivery at Sweet Elevation Bakery.">
+  <meta name="theme-color" content="#b6afe0">
+  <link rel="preload" href="assets/landing/spicy-rice.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=checkout1">
+  <script src="cart.js?v=checkout1" defer></script>
+  <script src="checkout.js" defer></script>
+</head>
+<body>
+  <header class="catalog-header">
+    <a class="brand" href="index.html"><img src="assets/landing/logo.webp" width="485" height="184" alt="Sweet Elevation Bakery"></a>
+    <nav aria-label="Main">
+      <a href="get-a-quote.html">Get a Quote</a>
+      <a href="https://sweetelevationbakery.com/weddings-events/">Events</a>
+      <a href="https://sweetelevationbakery.com/weddings-events/">Classes</a>
+      <a href="https://sweetelevationbakery.com/wholesale/">Wholesale</a>
+      <a href="https://sweetelevationbakery.com/about-us/">About Us</a>
+      <a href="https://sweetelevationbakery.com/portfolio/">Portfolio</a>
+      <a href="https://sweetelevationbakery.com/charcuterie/">Charcuterie</a>
+    </nav>
+    <div class="actions">
+      <a href="https://maps.google.com/?q=356+Troy+Schenectady+Rd+Latham+NY+12110" aria-label="Find our bakery in Latham" title="Get directions">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a8 8 0 0 0-8 8c0 5.4 8 14 8 14s8-8.6 8-14a8 8 0 0 0-8-8m0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg>
+      </a>
+      <button class="cart-open" type="button" aria-label="Open cart" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M1 3h3l3 13h13M5 6h17l-2.6 7H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M5 6h17l-2.6 7H6.5Z"/><circle cx="8" cy="20" r="2"/><circle cx="19" cy="20" r="2"/>
+        </svg>
+        <span class="cart-count" hidden></span>
+      </button>
+    </div>
+  </header>
+  <main class="cake-page checkout-page">
+    <div class="cake-heading">
+      <h1>Checkout</h1>
+      <p><span class="required" aria-hidden="true">*</span> Required fields</p>
+    </div>
+    <form id="checkout-form" method="post" novalidate>
+      <div class="checkout-fields">
+        <section class="checkout-grid" aria-labelledby="contact-title">
+          <h2 class="full-width" id="contact-title">Contact Information</h2>
+          <div class="checkout-field full-width">
+            <label for="full-name">Full Name <span class="required" aria-hidden="true">*</span></label>
+            <input class="checkout-input" type="text" id="full-name" name="full-name" autocomplete="name" required aria-describedby="full-name-error">
+            <span class="field-error" id="full-name-error"></span>
+          </div>
+          <div class="checkout-field">
+            <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+            <input class="checkout-input" type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+            <span class="field-error" id="email-error"></span>
+          </div>
+          <div class="checkout-field">
+            <label for="phone">Phone Number <span class="required" aria-hidden="true">*</span></label>
+            <input class="checkout-input" type="tel" id="phone" name="phone" autocomplete="tel" required aria-describedby="phone-error">
+            <span class="field-error" id="phone-error"></span>
+          </div>
+        </section>
+
+        <fieldset class="choices fulfillment" aria-describedby="method-error">
+          <legend>Fulfillment Method <span class="required" aria-hidden="true">*</span></legend>
+          <div class="method-cards">
+            <label>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#fff8ef" d="M7 20v21h34V20"/>
+                <path fill="#ffdece" d="M4 17 9 7h30l5 10v2a5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0z"/>
+                <path d="M4 17h40M14 19v-2l3-10m7 12V7m10 12v-2L31 7"/>
+                <path fill="#d6d0f2" d="M13 41V28h9v13m5-13h9v8h-9z"/>
+              </svg>
+              Local Pickup
+              <input type="radio" name="fulfillment" value="pickup" required aria-describedby="method-error">
+            </label>
+            <label>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#fff8ef" d="M29 17h8l7 10v9H29z"/>
+                <path fill="#d6d0f2" d="M33 21h6l5 7H33z"/>
+                <path fill="#ffdece" d="M4 11h25v25H4z"/>
+                <path fill="#fff8ef" d="M16.5 29c-1-1-7-5-7-8.5a3.7 3.7 0 0 1 7-1.8 3.7 3.7 0 0 1 7 1.8C23.5 24 18 28 16.5 29Z"/>
+                <circle cx="12" cy="36" r="4.5" fill="#d6d0f2"/><circle cx="36" cy="36" r="4.5" fill="#d6d0f2"/>
+              </svg>
+              Local Delivery
+              <input type="radio" name="fulfillment" value="delivery" required aria-describedby="method-error">
+            </label>
+          </div>
+          <span class="field-error" id="method-error"></span>
+        </fieldset>
+
+        <div id="method-fields" hidden>
+          <div class="date-field">
+            <label for="date-trigger"><span id="date-label"></span> <span class="required" aria-hidden="true">*</span></label>
+            <button class="checkout-input" id="date-trigger" type="button" aria-expanded="false" aria-controls="calendar" aria-labelledby="date-label date-value" aria-describedby="date-error">
+              <span id="date-value">Select a date</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 15h1m3 0h1"/></svg>
+            </button>
+            <span class="field-error" id="date-error"></span>
+            <div id="calendar" role="group" aria-label="Available dates" hidden>
+              <div class="calendar-header">
+                <button type="button" id="previous-month" aria-label="Previous month">‹</button>
+                <strong id="month" aria-live="polite"></strong>
+                <button type="button" id="next-month" aria-label="Next month">›</button>
+              </div>
+              <div class="weekdays" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div id="days"></div>
+            </div>
+          </div>
+          <fieldset class="choices" id="delivery-address" hidden disabled>
+            <legend>Delivery Address</legend>
+            <div class="checkout-grid">
+              <div class="checkout-field full-width">
+                <label for="street">Street Address <span class="required" aria-hidden="true">*</span></label>
+                <input class="checkout-input" type="text" id="street" name="street" autocomplete="address-line1" required aria-describedby="street-error">
+                <span class="field-error" id="street-error"></span>
+              </div>
+              <div class="checkout-field full-width">
+                <label for="unit">Apartment, Suite, or Unit <span class="optional">(Optional)</span></label>
+                <input class="checkout-input" type="text" id="unit" name="unit" autocomplete="address-line2">
+              </div>
+              <div class="checkout-field">
+                <label for="city">City <span class="required" aria-hidden="true">*</span></label>
+                <input class="checkout-input" type="text" id="city" name="city" autocomplete="address-level2" required aria-describedby="city-error">
+                <span class="field-error" id="city-error"></span>
+              </div>
+              <div class="checkout-field">
+                <label for="state">State <span class="required" aria-hidden="true">*</span></label>
+                <input class="checkout-input" type="text" id="state" name="state" autocomplete="address-level1" required aria-describedby="state-error">
+                <span class="field-error" id="state-error"></span>
+              </div>
+              <div class="checkout-field">
+                <label for="country">Country <span class="required" aria-hidden="true">*</span></label>
+                <input class="checkout-input" type="text" id="country" name="country" autocomplete="country-name" required aria-describedby="country-error">
+                <span class="field-error" id="country-error"></span>
+              </div>
+              <div class="checkout-field">
+                <label for="postal">ZIP/Postal Code <span class="required" aria-hidden="true">*</span></label>
+                <input class="checkout-input" type="text" id="postal" name="postal" autocomplete="postal-code" required aria-describedby="postal-error">
+                <span class="field-error" id="postal-error"></span>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <section class="order-summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Order Summary <span id="order-count" hidden></span></h2>
+        <p class="cart-message" id="order-status" role="status">Loading your cart…</p>
+        <div id="order-items" class="cart-items"></div>
+        <div class="cart-empty" id="order-empty" hidden>
+          <img src="assets/products/cupcakes.svg" width="108" height="108" alt="">
+          <p>Your cart is empty.</p>
+          <a href="get-a-quote.html">Browse treats →</a>
+        </div>
+      </section>
+
+      <div class="checkout-confirm">
+        <label class="terms">
+          <input id="terms" type="checkbox" required aria-describedby="terms-error">
+          <span>I have read and agree to Sweet Elevation Bakery's order terms and conditions found <a href="index.html" target="_blank" rel="noopener">here</a>. <span class="required" aria-hidden="true">*</span></span>
+        </label>
+        <span class="field-error" id="terms-error"></span>
+        <button type="submit" id="submit-quote" disabled>Submit Quote</button>
+        <p id="checkout-status" role="alert"></p>
+      </div>
+    </form>
+    <div class="cart-empty" id="preview-complete" tabindex="-1" hidden>
+      <img src="assets/products/cupcakes.svg" width="108" height="108" alt="">
+      <p>Preview complete</p>
+      <div>Your cart has been cleared. No quote was sent.</div>
+      <a href="get-a-quote.html">Browse treats →</a>
+    </div>
+  </main>
+  <footer>
+    <svg class="footer-wave" viewBox="0 0 1240 60" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="currentColor" d="M0 33C65 33 93 2 155 2S247 46 310 46S404 12 465 12S550 52 620 52S712 6 775 6S873 44 930 44S1023 2 1085 2S1176 36 1240 36V0H0Z"/>
+    </svg>
+    <div class="footer-inner">
+      <a class="footer-brand" href="index.html" aria-label="Sweet Elevation Bakery home">
+        <img src="assets/landing/logo.webp" width="485" height="184" alt="Sweet Elevation Bakery">
+      </a>
+      <p class="footer-credit">Website designed by <a href="https://www.tekpair.com/webdesign">Tekpair</a></p>
+      <div class="footer-main">
+        <div class="footer-links" role="navigation" aria-label="Footer">
+          <a href="get-a-quote.html">Get a Quote</a>
+          <a href="https://sweetelevationbakery.com/weddings-events/">Events</a>
+          <a href="https://sweetelevationbakery.com/weddings-events/">Classes</a>
+          <a href="https://sweetelevationbakery.com/wholesale/">Wholesale</a>
+          <a href="https://sweetelevationbakery.com/about-us/">About Us</a>
+          <a href="https://sweetelevationbakery.com/portfolio/">Portfolio</a>
+          <a href="https://sweetelevationbakery.com/charcuterie/">Charcuterie</a>
+          <a href="https://maps.google.com/?q=356+Troy+Schenectady+Rd+Latham+NY+12110">Directions</a>
+        </div>
+        <a class="footer-call" href="tel:+15188180010">
+          <span>Have something sweet in mind?</span>
+          Let’s talk
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-details">
+          <div class="policies">
+            <a href="https://sweetelevationbakery.com/terms/">Terms &amp; Conditions</a>
+            <a href="https://sweetelevationbakery.com/privacy/">Privacy Policy</a>
+          </div>
+          <div class="contact">
+            <span>© 2026 Sweet Elevation Bakery</span>
+            <a href="https://maps.google.com/?q=356+Troy+Schenectady+Rd+Latham+NY+12110">356 Troy Schenectady Rd, Latham, NY</a>
+            <a href="tel:+15188180010">(518) 818-0010</a>
+          </div>
+        </div>
+        <div class="socials">
+          <a href="https://www.facebook.com/sweetelevationbakery" aria-label="Facebook">
+            <svg viewBox="0 0 500 500" fill="currentColor" aria-hidden="true">
+              <path d="m500,250C500,111.93,388.07,0,250,0S0,111.93,0,250c0,117.24,80.72,215.62,189.61,242.64v-166.24h-51.55v-76.4h51.55v-32.92c0-85.09,38.51-124.53,122.05-124.53,15.84,0,43.17,3.11,54.35,6.21v69.25c-5.9-.62-16.15-.93-28.88-.93-40.99,0-56.83,15.53-56.83,55.9v27.02h81.66l-14.03,76.4h-67.63v171.77c123.77-14.95,219.7-120.35,219.7-248.17Z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/sweetelevationbakery/" aria-label="Instagram">
+            <img src="assets/landing/instagram.webp" width="160" height="160" alt="">
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

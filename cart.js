@@ -22,7 +22,7 @@ const cakeCart = (() => {
       <div class="cart-items"></div>
     </div>
     <div class="cart-bottom">
-      <a class="cart-checkout" role="link" aria-disabled="true" target="_blank" rel="noopener">
+      <a class="cart-checkout" role="link" aria-disabled="true">
         Checkout
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </a>
@@ -34,6 +34,7 @@ const cakeCart = (() => {
   const empty = dialog.querySelector('.cart-empty');
   const message = dialog.querySelector('.cart-message');
   const checkout = dialog.querySelector('.cart-checkout');
+  const summary = document.querySelector('#order-items');
 
   const database = new Promise((resolve, reject) => {
     const request = indexedDB.open('sweet-elevation-cart', 1);
@@ -73,25 +74,59 @@ const cakeCart = (() => {
     openButton.setAttribute('aria-label', 'Open cart, ' + count + (count === 1 ? ' item' : ' items'));
   }
 
-  function updateCart() {
-    const count = list.childElementCount;
-    countItems(count);
-    empty.hidden = count > 0;
-    checkout.setAttribute('aria-disabled', String(!count));
-    if (count) {
-      checkout.href = 'https://www.mycustombakes.com/sweetelevationbakery/products/view/Custom%20Decorated%20Cake%20';
-    } else {
-      checkout.removeAttribute('href');
+  function display(items) {
+    countItems(items.length);
+    if (dialog.open) {
+      renderItems(list, items);
+      empty.hidden = items.length > 0;
+      checkout.setAttribute('aria-disabled', String(!items.length));
+      if (items.length) checkout.href = 'checkout.html';
+      else checkout.removeAttribute('href');
     }
+    if (summary) {
+      renderItems(summary, items);
+      summary.dispatchEvent(new CustomEvent('cartchange', { detail: items.length }));
+    }
+  }
+
+  async function refresh() {
+    const items = await run('readonly', store => store.getAll());
+    display(items.reverse());
+  }
+
+  // Clear only the items reviewed on this page, even if another tab changed the cart.
+  async function clearReviewed() {
+    const ids = Array.from(summary.children, card => Number(card.dataset.id)).reverse();
+    let cleared = false;
+    await run('readwrite', store => {
+      const keys = store.getAllKeys();
+      keys.onsuccess = () => {
+        if (ids.length && ids.length === keys.result.length && ids.every((id, i) => id === keys.result[i])) {
+          store.clear();
+          cleared = true;
+        }
+      };
+      return keys;
+    });
+    if (cleared) display([]);
+    else await refresh();
+    return cleared;
   }
 
   function releasePhotos(container) {
     container.querySelectorAll('.photo-list img').forEach(img => URL.revokeObjectURL(img.src));
   }
 
-  function renderItem(item, expanded) {
+  function renderItems(container, items) {
+    releasePhotos(container);
+    container.replaceChildren();
+    items.forEach((item, index) => renderItem(container, item, index));
+  }
+
+  function renderItem(container, item, index) {
     const card = document.createElement('article');
     card.className = 'cart-item';
+    card.dataset.id = item.id;
     card.innerHTML = `
       <div class="cart-product">
         <img src="assets/products/cakes.svg" width="76" height="76" alt="">
@@ -113,7 +148,7 @@ const cakeCart = (() => {
     const { 'Cake Size': size, 'Total Servings': servings, ...fields } = item.fields;
     const description = size + ' · ' + servings + (servings === '1' ? ' serving' : ' servings');
     card.querySelector('p').textContent = description;
-    card.querySelector('details').open = expanded;
+    card.querySelector('details').open = container === summary || index === 0;
     const values = card.querySelector('dl');
     for (const [name, value] of Object.entries(fields)) {
       const label = document.createElement('dt');
@@ -123,6 +158,11 @@ const cakeCart = (() => {
       values.append(label, text);
     }
     const photos = card.querySelector('.photo-list');
+    if (container === summary && item.photos.length) {
+      const title = document.createElement('h4');
+      title.textContent = 'Design Inspiration';
+      photos.append(title);
+    }
     for (const photo of item.photos) {
       const img = new Image();
       img.loading = 'lazy';
@@ -137,18 +177,17 @@ const cakeCart = (() => {
       try {
         await run('readwrite', store => store.delete(item.id));
         badgePop.disconnect();
-        const next = card.nextElementSibling || card.previousElementSibling;
-        releasePhotos(card);
-        card.remove();
-        updateCart();
-        message.textContent = '';
-        (next?.querySelector('summary') || closeButton).focus();
+        await refresh();
+        const next = container.children[index] || container.lastElementChild;
+        const fallback = container === list ? closeButton : document.querySelector('#order-empty a');
+        (next?.querySelector('summary') || fallback).focus();
       } catch {
         remove.disabled = false;
-        message.textContent = 'Could not remove this cake. Please try again.';
+        const status = container === list ? message : document.querySelector('#order-status');
+        status.textContent = 'Could not remove this cake. Please try again.';
       }
     };
-    list.append(card);
+    container.append(card);
   }
 
   async function show(addedId) {
@@ -158,11 +197,8 @@ const cakeCart = (() => {
     dialog.classList.add('is-open');
     body.scrollTop = 0;
     try {
-      const items = await run('readonly', store => store.getAll());
-      if (!dialog.open) return;
+      await refresh();
       message.textContent = '';
-      items.reverse().forEach((item, i) => renderItem(item, i === 0));
-      updateCart();
       if (addedId) badgePop.observe(badge);
     } catch {
       message.textContent = 'Could not open your cart. Please allow site storage and try again.';
@@ -182,6 +218,12 @@ const cakeCart = (() => {
     checkout.removeAttribute('href');
   }
 
+  if (summary) {
+    checkout.onclick = event => {
+      event.preventDefault();
+      closeCart();
+    };
+  }
   openButton.onclick = () => show();
   closeButton.onclick = closeCart;
   dialog.onclick = event => {
@@ -192,10 +234,18 @@ const cakeCart = (() => {
     closeCart();
   };
   window.addEventListener('pageshow', () => {
-    run('readonly', store => store.count()).then(countItems).catch(() => { badge.hidden = true; });
+    if (summary || dialog.open) {
+      refresh().catch(() => {
+        const status = summary ? document.querySelector('#order-status') : message;
+        status.textContent = 'Could not load your cart. Please allow site storage and reload.';
+      });
+    } else {
+      run('readonly', store => store.count()).then(countItems).catch(() => { badge.hidden = true; });
+    }
   });
   return {
     add: item => run('readwrite', store => store.add(item)),
-    show
+    show,
+    clearReviewed
   };
 })();

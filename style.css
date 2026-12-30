@@ -431,7 +431,7 @@ footer :focus-visible { outline-color: var(--peach); }
 #cake-form, .cake-fields { display: grid; gap: 24px; }
 .cake-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #cake-form label, .choices legend { min-width: 0; font-weight: 600; font-size: 17px; }
-#cake-form input:not([type="file"], [type="radio"]), #cake-form select, #cake-form textarea, .drop-zone {
+#cake-form input:not([type="file"], [type="radio"]), #cake-form select, #cake-form textarea, .checkout-input, .drop-zone {
   display: block;
   width: 100%;
   margin-top: 9px;
@@ -582,7 +582,7 @@ footer :focus-visible { outline-color: var(--peach); }
   background: var(--navy);
   color: white;
 }
-.add-cake, .cart-checkout {
+.add-cake, .cart-checkout, #submit-quote {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -598,7 +598,7 @@ footer :focus-visible { outline-color: var(--peach); }
   cursor: pointer;
 }
 .add-cake svg { width: 22px; }
-.add-cake:hover, .cart-checkout[href]:hover, .photo-list button:hover, .cart-heading button:hover { background: #625488; color: white; }
+.add-cake:hover, .cart-checkout[href]:hover, #submit-quote:enabled:hover, .photo-list button:hover, .cart-heading button:hover { background: #625488; color: white; }
 .add-cake:disabled { opacity: .6; cursor: wait; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .cake-link:hover img { animation: pop .68s ease-in-out; }
@@ -609,7 +609,7 @@ footer :focus-visible { outline-color: var(--peach); }
   .cake-page { width: 92%; padding: 18px 16px 28px; }
 }
 
-/* Cart shared by the landing page, catalog and cake form. */
+/* Shared cart drawer */
 .cart-open {
   position: relative;
   background: none;
@@ -663,7 +663,7 @@ html:has(.cake-cart[open]) { overflow: hidden; }
   .cake-cart.is-open { transform: translateX(105%); }
   .cake-cart.is-open::backdrop { background: transparent; }
 }
-.cake-cart svg {
+.cake-cart svg, .cart-product svg, #date-trigger svg, .method-cards svg {
   width: 22px;
   fill: none;
   stroke: currentColor;
@@ -780,4 +780,172 @@ html:has(.cake-cart[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cake-cart, .cake-cart.is-open, .cake-cart::backdrop { transition: none; }
+}
+
+/* Checkout */
+.checkout-page {
+  width: min(92%, 1180px);
+  padding: clamp(24px, 3vw, 42px);
+}
+#checkout-form:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+  grid-template-rows: max-content 1fr;
+  align-items: start;
+  gap: 26px clamp(24px, 3.4vw, 50px);
+}
+.checkout-page h2, #checkout-form legend {
+  margin: 0;
+  padding: 0;
+  font: 400 clamp(24px, 2vw, 29px)/1.2 "Spicy Rice", Georgia, serif;
+}
+.checkout-page legend .required { font: 600 17px "Segoe UI", sans-serif; vertical-align: top; }
+.checkout-fields { padding-top: 6px; }
+.checkout-grid { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.full-width { grid-column: 1 / -1; }
+.checkout-field label, .date-field label { font-size: 16px; font-weight: 600; }
+.checkout-input { margin-top: 7px; transition: border-color .18s, box-shadow .18s; }
+.checkout-input:focus {
+  outline: none;
+  border-color: #534b91;
+  box-shadow: 0 0 0 3px #827db835;
+}
+.fulfillment { margin-top: 30px; }
+.method-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+.method-cards label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 78px;
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid #cbc4df;
+  border-radius: 18px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, box-shadow .2s;
+}
+.method-cards svg { width: 40px; flex: none; }
+.method-cards label:hover { border-color: #827db8; }
+.method-cards label:has(:checked) {
+  background: #ece7fa;
+  border-color: #534b91;
+  box-shadow: inset 0 0 0 1px #534b91;
+}
+.method-cards input, .terms input {
+  flex: none;
+  accent-color: #534b91;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  margin: 0 0 0 auto;
+}
+.date-field, #delivery-address { margin-top: 20px; }
+#delivery-address legend { font-size: 23px; margin-bottom: 15px; }
+#date-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 10px;
+  cursor: pointer;
+}
+#date-trigger:not(.has-date) { color: #625b78; }
+#date-trigger svg { color: #534b91; flex: none; }
+#calendar {
+  margin-top: 10px;
+  background: white;
+  border: 1px solid #cbc4df;
+  border-radius: 18px;
+  padding: 12px;
+}
+.calendar-header, .weekdays, #days { display: grid; align-items: center; text-align: center; }
+.calendar-header { grid-template-columns: auto 1fr auto; }
+.weekdays, #days { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.weekdays { margin: 10px 0; color: #625b78; font-size: 13px; font-weight: 600; }
+#calendar button {
+  color: var(--navy);
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  height: 40px;
+  padding: 0;
+  font: 600 15px "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+}
+#calendar .calendar-header button { font: 26px/1 Arial, sans-serif; width: 40px; }
+#calendar button:enabled:hover { background: #eee9f9; }
+#calendar button:disabled { color: #a39eae; cursor: not-allowed; }
+#days button:disabled { text-decoration: line-through; background: #f6f5f8; }
+#days button:enabled[aria-pressed="true"] { color: white; background: #534b91; }
+.order-summary {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-width: 0;
+  border-radius: 25px;
+  padding: clamp(16px, 1.8vw, 24px);
+  background: #eee9f9;
+}
+#summary-title { display: flex; align-items: center; justify-content: space-between; margin: 0 0 18px; }
+#order-count {
+  min-width: 30px;
+  padding: 0 8px;
+  margin-left: 6px;
+  border-radius: 18px;
+  text-align: center;
+  color: white;
+  background: #534b91;
+  font: 600 15px/30px "Segoe UI", Arial, sans-serif;
+}
+.order-summary .photo-list h4 { flex-basis: 100%; margin: 0; font-size: 14px; font-weight: 600; }
+.checkout-page:has(#preview-complete:not([hidden])) .cake-heading p { display: none; }
+.order-summary .cart-empty, #preview-complete { padding: 12px 0 22px; }
+#preview-complete a { display: inline-block; margin-top: 18px; }
+.checkout-confirm { border-top: 1px solid #ded6e7; padding-top: 22px; }
+.terms { display: flex; gap: 10px; cursor: pointer; font-size: 15px; line-height: 1.5; }
+.terms input { margin: 3px 0 0; }
+.terms a { color: #534b91; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.terms a:hover { color: var(--navy); }
+#submit-quote { margin: 22px 0 0; width: 100%; transition: background-color .2s; }
+#submit-quote:disabled { background: #e6e1ee; color: #625b78; cursor: not-allowed; }
+.checkout-page [aria-invalid="true"] { border-color: #9d3654; }
+.field-error, #checkout-status {
+  display: block;
+  margin: 6px 0 0;
+  color: #9d3654;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.field-error:empty, #checkout-status:empty { display: none; }
+@media (max-width: 1060px) {
+  .method-cards label { gap: 8px; padding: 10px; font-size: 15px; }
+  .method-cards svg { width: 32px; }
+  .order-summary .cart-item dl { font-size: 13px; }
+}
+@media (max-width: 900px) {
+  .checkout-page { max-width: 680px; }
+  #checkout-form:not([hidden]) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .order-summary { grid-area: auto; }
+  .checkout-fields { padding-top: 0; }
+}
+@media (max-width: 560px) {
+  .checkout-page { padding: 22px 16px; }
+  .checkout-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .method-cards { gap: 9px; }
+  .method-cards label { position: relative; flex-direction: column; text-align: center; padding: 14px 2px; }
+  .method-cards input { position: absolute; top: 10px; right: 10px; width: 16px; height: 16px; }
+  .order-summary { padding: 14px 10px; }
+  #summary-title { margin: 2px 4px 12px; }
+  .order-summary .cart-product img { width: 54px; height: 54px; }
+  #calendar { padding: 8px; }
+  .weekdays { font-size: 12px; }
+}
+@media (max-width: 375px) {
+  .order-summary .cart-item dl { grid-template-columns: 1fr; gap: 2px; }
+  .order-summary .cart-item dd { margin-bottom: 6px; }
+  .order-summary .cart-product h3 { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .method-cards label, .checkout-input, #submit-quote { transition: none; }
 }
