@@ -461,7 +461,7 @@ footer :focus-visible { outline-color: var(--peach); }
   gap: 10px;
   margin-top: 12px;
 }
-#cake-form .option-grid label {
+:is(#cake-form, #event-inquiry) .option-grid label {
   display: flex;
   gap: 10px;
   align-items: center;
@@ -489,8 +489,8 @@ footer :focus-visible { outline-color: var(--peach); }
   font-size: 13px;
   color: #625b78;
 }
-#cake-form .option-grid label:hover { border-color: #827db8; }
-#cake-form .option-grid label:has(:checked) {
+:is(#cake-form, #event-inquiry) .option-grid label:hover { border-color: #827db8; }
+:is(#cake-form, #event-inquiry) .option-grid label:has(:checked) {
   background: #ece7fa;
   border-color: #534b91;
   box-shadow: inset 0 0 0 1px #534b91;
@@ -532,7 +532,7 @@ footer :focus-visible { outline-color: var(--peach); }
 }
 @media (max-width: 740px) {
   .option-grid:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  #cake-form .option-grid label { font-size: 14px; padding: 11px 9px; gap: 7px; }
+  :is(#cake-form, #event-inquiry) .option-grid label { font-size: 14px; padding: 11px 9px; gap: 7px; }
   .option-grid input { width: 15px; height: 15px; }
 }
 @media (max-width: 374px) {
@@ -540,7 +540,7 @@ footer :focus-visible { outline-color: var(--peach); }
 }
 #cake-form ::placeholder, #cake-form select:enabled:invalid { color: #706982; }
 #cake-form option { color: var(--navy); }
-#cake-form .drop-zone {
+:is(#cake-form, #event-inquiry) .drop-zone {
   position: relative;
   display: grid;
   justify-items: center;
@@ -555,7 +555,7 @@ footer :focus-visible { outline-color: var(--peach); }
 }
 .drop-zone input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .drop-zone svg { width: 30px; }
-#cake-form .drop-zone:is(:hover, :focus-within, .dragging) {
+:is(#cake-form, #event-inquiry) .drop-zone:is(:hover, :focus-within, .dragging) {
   border-color: #534b91;
   background: #ece7fa;
 }

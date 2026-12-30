@@ -6,9 +6,7 @@ const statusMessage = byId('checkout-status');
 const methods = form.elements.fulfillment;
 const address = byId('delivery-address');
 const trigger = byId('date-trigger');
-const calendar = byId('calendar');
-const selected = { pickup: null, delivery: null };
-let month;
+const datePicker = setupFulfillmentCalendar(form, () => showError(trigger, ''));
 let saving = false;
 
 summary.addEventListener('cartchange', event => {
@@ -25,19 +23,6 @@ summary.addEventListener('cartchange', event => {
   statusMessage.textContent = count ? '' : 'Add an item to your cart before submitting a quote.';
 });
 
-// Use the bakery's calendar date, even when the customer is in another time zone.
-const bakeryDate = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York' });
-const fullDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' });
-function today() {
-  const [m, d, y] = bakeryDate.format(new Date()).split('/').map(Number);
-  return new Date(y, m - 1, d);
-}
-
-function available(date, current) {
-  return date && date >= current && date.getDay() > 1 &&
-    !(date.getMonth() === 11 && date.getDate() === 25);
-}
-
 function showError(control, text) {
   const fields = control.name === 'fulfillment' ? methods : [control];
   for (const field of fields) {
@@ -47,82 +32,12 @@ function showError(control, text) {
   byId(control.getAttribute('aria-describedby')).textContent = text;
 }
 
-function showDate() {
-  const date = selected[methods.value];
-  byId('date-value').textContent = date ? fullDate.format(date) : 'Select a date';
-  trigger.classList.toggle('has-date', !!date);
-}
-
-function closeCalendar() {
-  calendar.hidden = true;
-  trigger.setAttribute('aria-expanded', 'false');
-}
-
-function renderCalendar() {
-  const current = today();
-  const year = month.getFullYear();
-  const index = month.getMonth();
-  byId('month').textContent = month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-  byId('previous-month').disabled = month <= current;
-  const days = byId('days');
-  days.replaceChildren();
-  const lastDay = new Date(year, index + 1, 0).getDate();
-  for (let day = 1; day <= lastDay; day++) {
-    const date = new Date(year, index, day);
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = day;
-    button.setAttribute('aria-label', fullDate.format(date));
-    button.setAttribute('aria-pressed', String(date.getTime() === selected[methods.value]?.getTime()));
-    if (day === 1) button.style.gridColumnStart = date.getDay() + 1;
-    button.disabled = !available(date, current);
-    button.onclick = () => {
-      if (!available(date, today())) return renderCalendar();
-      selected[methods.value] = date;
-      showError(trigger, '');
-      showDate();
-      closeCalendar();
-      trigger.focus();
-    };
-    days.append(button);
-  }
-}
-
-trigger.onclick = () => {
-  if (!calendar.hidden) return closeCalendar();
-  const current = today();
-  const chosen = selected[methods.value];
-  const start = available(chosen, current) ? chosen : current;
-  month = new Date(start.getFullYear(), start.getMonth(), 1);
-  renderCalendar();
-  calendar.hidden = false;
-  trigger.setAttribute('aria-expanded', 'true');
-};
-byId('previous-month').onclick = () => {
-  month.setMonth(month.getMonth() - 1);
-  renderCalendar();
-};
-byId('next-month').onclick = () => {
-  month.setMonth(month.getMonth() + 1);
-  renderCalendar();
-};
-document.addEventListener('click', event => {
-  if (!event.target.closest('.date-field')) closeCalendar();
-});
-form.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !calendar.hidden) {
-    closeCalendar();
-    trigger.focus();
-  }
-});
-
 function syncMethod() {
-  closeCalendar();
   const delivery = methods.value === 'delivery';
   byId('method-fields').hidden = !methods.value;
   address.disabled = address.hidden = !delivery;
   byId('date-label').textContent = delivery ? 'Delivery Date' : 'Pickup Date';
-  showDate();
+  datePicker.useMethod(methods.value);
   showError(trigger, '');
   if (!delivery) {
     address.querySelectorAll('[aria-invalid]').forEach(field => showError(field, ''));
@@ -177,10 +92,10 @@ form.addEventListener('input', event => {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (saving || !summary.childElementCount) return;
-  closeCalendar();
+  datePicker.close();
   form.querySelectorAll('input:enabled:required:not([type="radio"])').forEach(validateField);
   showError(methods[0], methods.value ? '' : 'Choose local pickup or local delivery.');
-  if (methods.value && !available(selected[methods.value], today())) {
+  if (methods.value && !datePicker.valid()) {
     showError(trigger, 'Select an available ' + methods.value + ' date.');
   }
   const invalid = form.querySelector('[aria-invalid]');
@@ -195,7 +110,7 @@ form.addEventListener('submit', async event => {
       return;
     }
     form.reset();
-    selected.pickup = selected.delivery = null;
+    datePicker.reset();
     syncMethod();
     form.hidden = true;
     byId('preview-complete').hidden = false;

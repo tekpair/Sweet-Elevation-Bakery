@@ -7,9 +7,12 @@
   <meta name="description" content="Explore custom wedding cakes, dessert tables, favors, and venue delivery for your celebration with Sweet Elevation Bakery in Latham, NY.">
   <meta name="theme-color" content="#b6afe0">
   <link rel="preload" href="assets/landing/spicy-rice.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=terms2">
-  <link rel="stylesheet" href="events.css">
+  <link rel="stylesheet" href="style.css?v=shared1">
+  <link rel="stylesheet" href="events.css?v=inquiry1">
   <script src="cart.js?v=checkout2" defer></script>
+  <script src="photo-upload.js" defer></script>
+  <script src="fulfillment-calendar.js" defer></script>
+  <script src="events.js" defer></script>
 </head>
 <body>
   <header class="catalog-header">
@@ -200,13 +203,25 @@
       <h2 id="brands-title">Brands We've Worked With</h2>
       <div class="brand-carousel">
         <div class="brand-track">
-          <!-- Replace each file in assets/brands or update its src here. Add the brand name to alt. -->
-          <img src="assets/brands/logo-01.svg" alt="" width="192" height="88" style="--slot: 5">
-          <img src="assets/brands/logo-02.svg" alt="" width="192" height="88" style="--slot: 4">
-          <img src="assets/brands/logo-03.svg" alt="" width="192" height="88" style="--slot: 3">
-          <img src="assets/brands/logo-04.svg" alt="" width="192" height="88" style="--slot: 2">
-          <img src="assets/brands/logo-05.svg" alt="" width="192" height="88" style="--slot: 1">
-          <img src="assets/brands/logo-06.svg" alt="" width="192" height="88" style="--slot: 0">
+          <!-- Logos from the bakery's Weddings & Events page. Keep all sources in assets/brands. -->
+          <img src="assets/brands/boot-barn.png" alt="Boot Barn" width="320" height="160" style="--slot: 17">
+          <img src="assets/brands/siena-college.png" alt="Siena College" width="320" height="160" style="--slot: 16">
+          <img src="assets/brands/first-trust.png" alt="First Trust" width="320" height="160" style="--slot: 15">
+          <img src="assets/brands/crossfit.png" alt="CrossFit" width="320" height="160" style="--slot: 14">
+          <img src="assets/brands/browns-brewing-co.png" alt="Brown’s Brewing Co." width="320" height="160" style="--slot: 13">
+          <img src="assets/brands/wm-phoenix-open.png" alt="WM Phoenix Open" width="320" height="160" style="--slot: 12">
+          <img src="assets/brands/mazzone-hospitality.png" alt="Mazzone Hospitality" width="320" height="160" style="--slot: 11" class="light-logo">
+          <img src="assets/brands/cdphp.png" alt="CDPHP" width="320" height="160" style="--slot: 10">
+          <img src="assets/brands/adirondack-orthodontics.png" alt="Adirondack Orthodontics" width="320" height="160" style="--slot: 9">
+          <img src="assets/brands/medtronic.png" alt="Medtronic" width="320" height="160" style="--slot: 8">
+          <img src="assets/brands/experian.png" alt="Experian" width="320" height="160" style="--slot: 7">
+          <img src="assets/brands/national-grid.png" alt="National Grid" width="320" height="160" style="--slot: 6">
+          <img src="assets/brands/primark.png" alt="Primark" width="320" height="160" style="--slot: 5">
+          <img src="assets/brands/newschannel-13-albany.png" alt="NewsChannel 13 Albany" width="320" height="160" style="--slot: 4">
+          <img src="assets/brands/broadview-fcu.png" alt="Broadview FCU" width="320" height="160" style="--slot: 3">
+          <img src="assets/brands/livewell-group.png" alt="LiveWell Group" width="320" height="160" style="--slot: 2">
+          <img src="assets/brands/boy-scouts-of-america.png" alt="Boy Scouts of America" width="320" height="160" style="--slot: 1">
+          <img src="assets/brands/make-a-wish.png" alt="Make-A-Wish" width="320" height="160" style="--slot: 0">
         </div>
       </div>
       <svg class="wave" viewBox="0 0 2282 60" preserveAspectRatio="none" aria-hidden="true">
@@ -217,8 +232,658 @@
 
     <section class="cake-page event-contact" aria-labelledby="inquiry-title">
       <h2 id="inquiry-title">Let's Plan Your Event</h2>
-      <p>What are you celebrating? We’d love to hear your ideas and help you choose the right mix of desserts for your guests.</p>
-      <form id="event-inquiry" aria-labelledby="inquiry-title"></form>
+      <form id="event-inquiry" aria-labelledby="inquiry-title" method="dialog" novalidate>
+        <ol class="inquiry-progress" aria-label="Inquiry progress">
+          <li aria-current="step"><span>1</span>Contact</li>
+          <li><span>2</span>Ordering</li>
+          <li><span>3</span>Fulfillment</li>
+          <li><span>4</span>Confirm</li>
+        </ol>
+        <section class="inquiry-step" aria-labelledby="contact-heading">
+          <div class="step-heading">
+            <h3 tabindex="-1" id="contact-heading"><span class="step-count">Step 1 of 4</span>Contact &amp; Event Information</h3>
+            <p>Let's start with a few details about you and your upcoming event.</p>
+            <small><span class="required" aria-hidden="true">*</span> Required &middot; All other fields are optional</small>
+          </div>
+          <aside class="inquiry-note">This form is for weddings, large events, dessert tables, and orders that need coordination. For a standard custom order, visit <a href="get-a-quote.html">Get a Quote</a>.</aside>
+          <div class="checkout-grid">
+            <div class="checkout-field full-width">
+              <label for="full-name">Full Name <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" class="checkout-input" id="full-name" name="full-name" autocomplete="name" required aria-describedby="full-name-error">
+              <span class="field-error" id="full-name-error"></span>
+            </div>
+            <div class="checkout-field">
+              <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+              <input type="email" class="checkout-input" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+              <span class="field-error" id="email-error"></span>
+            </div>
+            <div class="checkout-field">
+              <label for="phone">Phone Number <span class="required" aria-hidden="true">*</span></label>
+              <input type="tel" class="checkout-input" id="phone" name="phone" autocomplete="tel" placeholder="(518) 555-0123" required aria-describedby="phone-error">
+              <span class="field-error" id="phone-error"></span>
+            </div>
+            <div class="checkout-field">
+              <label for="contact-method">Preferred Contact Method <span class="required" aria-hidden="true">*</span></label>
+              <select class="checkout-input" id="contact-method" name="contact-method" required aria-describedby="contact-method-error">
+                <option value="">Choose one</option>
+                <option>Email</option>
+                <option>Phone call</option>
+                <option>Text message</option>
+              </select>
+              <span class="field-error" id="contact-method-error"></span>
+            </div>
+            <div class="checkout-field">
+              <label for="event-type">Event Type <span class="required" aria-hidden="true">*</span></label>
+              <select class="checkout-input" id="event-type" name="event-type" required aria-describedby="event-type-error">
+                <option value="">Choose one</option>
+                <option>Wedding</option>
+                <option>Large milestone birthday / private event</option>
+                <option>Anniversary / large celebration</option>
+                <option>Bridal / Baby Shower</option>
+                <option>Corporate Event</option>
+                <option>Dessert table / catered event</option>
+                <option>Other large event</option>
+              </select>
+              <span class="field-error" id="event-type-error"></span>
+            </div>
+            <div class="checkout-field">
+              <label for="event-date">Event Date <span class="required" aria-hidden="true">*</span></label>
+              <input type="date" class="checkout-input" id="event-date" name="event-date" required aria-describedby="event-date-error">
+              <span class="field-error" id="event-date-error"></span>
+            </div>
+            <div class="checkout-field">
+              <label for="guest-count">Approximate Guest Count <span class="required" aria-hidden="true">*</span></label>
+              <input type="number" class="checkout-input" id="guest-count" name="guest-count" placeholder="e.g. 100" required aria-describedby="guest-count-error" min="1" step="1" inputmode="numeric">
+              <span class="field-error" id="guest-count-error"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="inquiry-step" aria-labelledby="order-heading" hidden>
+          <div class="step-heading">
+            <h3 tabindex="-1" id="order-heading"><span class="step-count">Step 2 of 4</span>Ordering</h3>
+            <p>Tell us what you're looking for, and let's bring your vision to life.</p>
+            <small><span class="required" aria-hidden="true">*</span> Required &middot; All other fields are optional</small>
+          </div>
+          <fieldset class="choices" aria-describedby="products-help products-error">
+            <legend>Products Needed <span class="required" aria-hidden="true">*</span></legend>
+            <p class="field-help" id="products-help">Select all that apply. You can customize each selection below.</p>
+            <div class="method-cards product-cards">
+              <label>
+                <img src="assets/products/cakes.svg" alt="" width="74" height="74" loading="lazy">
+                Wedding Cake / Large Event Cake
+                <input type="checkbox" name="products" value="cake" aria-controls="cake-details" aria-describedby="products-error">
+              </label>
+              <label>
+                <img src="assets/products/cupcakes.svg" alt="" width="74" height="74" loading="lazy">
+                Cupcakes
+                <input type="checkbox" name="products" value="cupcakes" aria-controls="cupcakes-details" aria-describedby="products-error">
+              </label>
+              <label>
+                <img src="assets/products/cookies.svg" alt="" width="74" height="74" loading="lazy">
+                Custom Decorated Cookies / Event Favors
+                <input type="checkbox" name="products" value="cookies" aria-controls="cookies-details" aria-describedby="products-error">
+              </label>
+              <label>
+                <img src="assets/products/cake-pops.svg" alt="" width="74" height="74" loading="lazy">
+                Cake Pops
+                <input type="checkbox" name="products" value="pops" aria-controls="pops-details" aria-describedby="products-error">
+              </label>
+              <label>
+                <img src="assets/products/platters.svg" alt="" width="74" height="74" loading="lazy">
+                Brownies &amp; Bars
+                <input type="checkbox" name="products" value="bars" aria-controls="bars-details" aria-describedby="products-error">
+              </label>
+              <label>
+                <img src="assets/products/dipped-pretzels.svg" alt="" width="74" height="74" loading="lazy">
+                Chocolate-Covered Treats
+                <input type="checkbox" name="products" value="treats" aria-controls="treats-details" aria-describedby="products-error">
+              </label>
+              <label>
+                <img src="assets/products/tasting-box.svg" alt="" width="74" height="74" loading="lazy">
+                Dessert Table / Full Dessert Spread
+                <input type="checkbox" name="products" value="table" aria-controls="table-details" aria-describedby="products-error">
+              </label>
+              <label>
+                <img src="assets/products/mini-cakes.svg" alt="" width="74" height="74" loading="lazy">
+                Cutting Cake &amp; Desserts
+                <input type="checkbox" name="products" value="cutting" aria-controls="cutting-details" aria-describedby="products-error">
+              </label>
+              <label>
+                <img src="assets/products/macarons.svg" alt="" width="74" height="74" loading="lazy">
+                Other Event Desserts
+                <input type="checkbox" name="products" value="other" aria-controls="other-details" aria-describedby="products-error">
+              </label>
+            </div>
+            <span class="field-error" id="products-error"></span>
+          </fieldset>
+          <div class="product-details">
+            <div class="reveal" id="cake-details" inert>
+              <div>
+                <fieldset class="choices details-panel" disabled>
+                  <legend>Wedding Cake / Large Event Cake</legend>
+                  <div class="checkout-grid">
+                    <div class="checkout-field">
+                      <label for="cake-servings">Number of Servings <span class="required" aria-hidden="true">*</span></label>
+                      <input type="number" class="checkout-input" id="cake-servings" name="cake-servings" placeholder="e.g. 75" required aria-describedby="cake-servings-error" min="1" step="1" inputmode="numeric">
+                      <span class="field-error" id="cake-servings-error"></span>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="cake-shape">Cake Shape</label>
+                      <select class="checkout-input" id="cake-shape" name="cake-shape" aria-describedby="cake-shape-error">
+                        <option value="">Choose one</option>
+                        <option>Round</option>
+                        <option>Square</option>
+                        <option>Sheet</option>
+                        <option>Unsure</option>
+                      </select>
+                      <span class="field-error" id="cake-shape-error"></span>
+                    </div>
+                    <fieldset class="choices full-width" aria-describedby="cake-format-error">
+                      <legend>Cake Tiers or Format <span class="required" aria-hidden="true">*</span></legend>
+                      <div class="option-grid">
+                        <label><input type="radio" name="cake-format" value="Single Tier" required aria-describedby="cake-format-error">Single Tier</label>
+                        <label><input type="radio" name="cake-format" value="Two Tier" required aria-describedby="cake-format-error">Two Tier</label>
+                        <label><input type="radio" name="cake-format" value="Three Tier" required aria-describedby="cake-format-error">Three Tier</label>
+                        <label><input type="radio" name="cake-format" value="Sheet Cake" required aria-describedby="cake-format-error">Sheet Cake</label>
+                        <label><input type="radio" name="cake-format" value="Unsure" required aria-describedby="cake-format-error">Unsure</label>
+                      </div>
+                      <span class="field-error" id="cake-format-error"></span>
+                    </fieldset>
+                    <div class="checkout-field">
+                      <label for="cake-flavors">Flavors</label>
+                      <input type="text" class="checkout-input" id="cake-flavors" name="cake-flavors" placeholder="e.g. Vanilla, chocolate" aria-describedby="cake-flavors-error">
+                      <span class="field-error" id="cake-flavors-error"></span>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="cake-fillings">Fillings</label>
+                      <input type="text" class="checkout-input" id="cake-fillings" name="cake-fillings" placeholder="e.g. Raspberry, buttercream" aria-describedby="cake-fillings-error">
+                      <span class="field-error" id="cake-fillings-error"></span>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="cake-theme">Colors and Design Theme</label>
+                      <input type="text" class="checkout-input" id="cake-theme" name="cake-theme" placeholder="e.g. Blush roses and gold details" aria-describedby="cake-theme-error">
+                      <span class="field-error" id="cake-theme-error"></span>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="cake-inscriptions">Inscriptions</label>
+                      <input type="text" class="checkout-input" id="cake-inscriptions" name="cake-inscriptions" placeholder="Exact wording for the cake" aria-describedby="cake-inscriptions-error">
+                      <span class="field-error" id="cake-inscriptions-error"></span>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="cake-other-dessert">Will other desserts be served?</label>
+                      <select class="checkout-input" id="cake-other-dessert" name="cake-other-dessert" aria-describedby="cake-other-dessert-error">
+                        <option value="">Choose one</option>
+                        <option>No, just the cake</option>
+                        <option>Yes, other desserts too</option>
+                        <option>Unsure</option>
+                      </select>
+                      <span class="field-error" id="cake-other-dessert-error"></span>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="cake-tasting">Interested in a tasting?</label>
+                      <select class="checkout-input" id="cake-tasting" name="cake-tasting" aria-describedby="cake-tasting-error">
+                        <option value="">Choose one</option>
+                        <option>Yes</option>
+                        <option>No</option>
+                        <option>Maybe</option>
+                      </select>
+                      <span class="field-error" id="cake-tasting-error"></span>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+            <div class="reveal" id="cupcakes-details" inert>
+              <div>
+                <fieldset class="choices details-panel" disabled>
+                  <legend>Cupcakes</legend>
+                  <div class="checkout-grid">
+                    <div class="checkout-field">
+                      <label for="cupcake-qty">Quantity <span class="required" aria-hidden="true">*</span></label>
+                      <input type="number" class="checkout-input" id="cupcake-qty" name="cupcake-qty" placeholder="e.g. 24" required aria-describedby="cupcake-qty-error" min="1" step="1" inputmode="numeric">
+                      <span class="field-error" id="cupcake-qty-error"></span>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="cupcake-flavors">Flavors</label>
+                      <input type="text" class="checkout-input" id="cupcake-flavors" name="cupcake-flavors" placeholder="e.g. Vanilla and red velvet" aria-describedby="cupcake-flavors-error">
+                      <span class="field-error" id="cupcake-flavors-error"></span>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+            <div class="reveal" id="cookies-details" inert>
+              <div>
+                <fieldset class="choices details-panel" disabled>
+                  <legend>Custom Decorated Cookies / Event Favors</legend>
+                  <div class="checkout-grid">
+                    <div class="checkout-field">
+                      <label for="cookie-qty">Quantity <span class="required" aria-hidden="true">*</span></label>
+                      <input type="number" class="checkout-input" id="cookie-qty" name="cookie-qty" placeholder="e.g. 36" required aria-describedby="cookie-qty-error" min="1" step="1" inputmode="numeric">
+                      <span class="field-error" id="cookie-qty-error"></span>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="cookie-theme">Design and Theme</label>
+                      <input type="text" class="checkout-input" id="cookie-theme" name="cookie-theme" placeholder="e.g. Initials with a floral border" aria-describedby="cookie-theme-error">
+                      <span class="field-error" id="cookie-theme-error"></span>
+                    </div>
+                    <div class="checkout-field full-width">
+                      <label for="cookie-packaging">Individual Bagging and Packaging <span class="required" aria-hidden="true">*</span></label>
+                      <select class="checkout-input" id="cookie-packaging" name="cookie-packaging" required aria-describedby="cookie-packaging-error">
+                        <option value="">Choose one</option>
+                        <option>Standard box (included)</option>
+                        <option>Individually sealed bags (+$0.25 per cookie)</option>
+                        <option>Bags with ribbon (+$0.75 per cookie)</option>
+                        <option>Gift boxes (quoted separately)</option>
+                      </select>
+                      <span class="field-error" id="cookie-packaging-error"></span>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+            <div class="reveal" id="pops-details" inert>
+              <div>
+                <fieldset class="choices details-panel" disabled>
+                  <legend>Cake Pops</legend>
+                  <div class="checkout-grid">
+                    <div class="checkout-field">
+                      <label for="cakepop-qty">Quantity <span class="required" aria-hidden="true">*</span></label>
+                      <input type="number" class="checkout-input" id="cakepop-qty" name="cakepop-qty" placeholder="e.g. 24" required aria-describedby="cakepop-qty-error" min="1" step="1" inputmode="numeric">
+                      <span class="field-error" id="cakepop-qty-error"></span>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="pop-flavors">Flavors and Colors</label>
+                      <input type="text" class="checkout-input" id="pop-flavors" name="pop-flavors" placeholder="e.g. Chocolate with gold drizzle" aria-describedby="pop-flavors-error">
+                      <span class="field-error" id="pop-flavors-error"></span>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+            <div class="reveal" id="bars-details" inert>
+              <div>
+                <fieldset class="choices details-panel" disabled>
+                  <legend>Brownies &amp; Bars</legend>
+                  <div class="checkout-grid">
+                    <div class="checkout-field">
+                      <label for="brownie-qty">Quantity <span class="required" aria-hidden="true">*</span></label>
+                      <input type="number" class="checkout-input" id="brownie-qty" name="brownie-qty" placeholder="e.g. 48" required aria-describedby="brownie-qty-error" min="1" step="1" inputmode="numeric">
+                      <span class="field-error" id="brownie-qty-error"></span>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="bar-varieties">Preferred Varieties</label>
+                      <input type="text" class="checkout-input" id="bar-varieties" name="bar-varieties" placeholder="e.g. Fudge brownies, lemon bars" aria-describedby="bar-varieties-error">
+                      <span class="field-error" id="bar-varieties-error"></span>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+            <div class="reveal" id="treats-details" inert>
+              <div>
+                <fieldset class="choices details-panel" disabled>
+                  <legend>Chocolate-Covered Treats</legend>
+                  <div class="checkout-grid">
+                    <div class="checkout-field">
+                      <label for="choc-qty">Quantity <span class="required" aria-hidden="true">*</span></label>
+                      <input type="number" class="checkout-input" id="choc-qty" name="choc-qty" placeholder="e.g. 24" required aria-describedby="choc-qty-error" min="1" step="1" inputmode="numeric">
+                      <span class="field-error" id="choc-qty-error"></span>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="treat-types">Preferred Treats</label>
+                      <input type="text" class="checkout-input" id="treat-types" name="treat-types" placeholder="e.g. Pretzels, strawberries, Oreos" aria-describedby="treat-types-error">
+                      <span class="field-error" id="treat-types-error"></span>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+            <div class="reveal" id="table-details" inert>
+              <div>
+                <fieldset class="choices details-panel" disabled>
+                  <legend>Dessert Table / Full Dessert Spread</legend>
+                  <div class="checkout-grid">
+                    <div class="checkout-field full-width">
+                      <label for="table-only">Will this be the only dessert served? <span class="required" aria-hidden="true">*</span></label>
+                      <select class="checkout-input" id="table-only" name="table-only" required aria-describedby="table-only-error">
+                        <option value="">Choose one</option>
+                        <option>Yes</option>
+                        <option>No, we’ll have other desserts too</option>
+                        <option>Unsure</option>
+                      </select>
+                      <span class="field-error" id="table-only-error"></span>
+                    </div>
+                    <fieldset class="choices full-width" aria-describedby="pieces-error">
+                      <legend>Desired Pieces per Guest <span class="required" aria-hidden="true">*</span></legend>
+                      <div class="option-grid">
+                        <label><input type="radio" name="pieces" value="1–2" required aria-describedby="pieces-error">1–2</label>
+                        <label><input type="radio" name="pieces" value="2–3" required aria-describedby="pieces-error">2–3</label>
+                        <label><input type="radio" name="pieces" value="3–4" required aria-describedby="pieces-error">3–4</label>
+                        <label><input type="radio" name="pieces" value="Unsure" required aria-describedby="pieces-error">Unsure</label>
+                      </div>
+                      <span class="field-error" id="pieces-error"></span>
+                    </fieldset>
+                    <div class="checkout-field full-width">
+                      <label for="table-selections">Preferred Dessert Selections</label>
+                      <textarea class="checkout-input" id="table-selections" name="table-selections" placeholder="e.g. Mini cakes, macarons, and cookies" aria-describedby="table-selections-error" rows="3"></textarea>
+                      <span class="field-error" id="table-selections-error"></span>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="table-everyone">Is every guest expected to receive every dessert?</label>
+                      <select class="checkout-input" id="table-everyone" name="table-everyone" aria-describedby="table-everyone-error">
+                        <option value="">Choose one</option>
+                        <option>Yes, one of each</option>
+                        <option>No, guests can choose</option>
+                        <option>Unsure</option>
+                      </select>
+                      <span class="field-error" id="table-everyone-error"></span>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="table-display">Delivery only or full display setup? <span class="required" aria-hidden="true">*</span></label>
+                      <select class="checkout-input" id="table-display" name="table-display" required aria-describedby="table-display-error">
+                        <option value="">Choose one</option>
+                        <option>Delivery only</option>
+                        <option>Full display setup</option>
+                        <option>Unsure</option>
+                      </select>
+                      <span class="field-error" id="table-display-error"></span>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+            <div class="reveal" id="cutting-details" inert>
+              <div>
+                <fieldset class="choices details-panel" disabled>
+                  <legend>Cutting Cake &amp; Desserts</legend>
+                  <div class="checkout-grid">
+                    <div class="checkout-field">
+                      <label for="cutting-servings">Cutting Cake Servings <span class="required" aria-hidden="true">*</span></label>
+                      <input type="number" class="checkout-input" id="cutting-servings" name="cutting-servings" placeholder="e.g. 20" required aria-describedby="cutting-servings-error" min="1" step="1" inputmode="numeric">
+                      <span class="field-error" id="cutting-servings-error"></span>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="cutting-desserts">Preferred Accompanying Desserts</label>
+                      <input type="text" class="checkout-input" id="cutting-desserts" name="cutting-desserts" placeholder="e.g. Mini cupcakes and macarons" aria-describedby="cutting-desserts-error">
+                      <span class="field-error" id="cutting-desserts-error"></span>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+            <div class="reveal" id="other-details" inert>
+              <div>
+                <fieldset class="choices details-panel" disabled>
+                  <legend>Other Event Desserts</legend>
+                  <div class="checkout-grid">
+                    <div class="checkout-field full-width">
+                      <label for="other-desc">What do you have in mind? <span class="required" aria-hidden="true">*</span></label>
+                      <textarea class="checkout-input" id="other-desc" name="other-desc" required aria-describedby="other-desc-error" rows="3"></textarea>
+                      <span class="field-error" id="other-desc-error"></span>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+          <div class="checkout-grid">
+            <div class="checkout-field full-width">
+              <label for="budget">Estimated Budget <span class="required" aria-hidden="true">*</span></label>
+              <select class="checkout-input" id="budget" name="budget" required aria-describedby="budget-error">
+                <option value="">Choose a range</option>
+                <option>$250–$500</option>
+                <option>$500–$1,000</option>
+                <option>$1,000–$2,000</option>
+                <option>$2,000+</option>
+                <option>Not sure yet</option>
+              </select>
+              <span class="field-error" id="budget-error"></span>
+            </div>
+            <div class="checkout-field full-width">
+              <label for="inspiration">Colors, Themes &amp; Inspirations</label>
+              <p class="field-help" id="inspiration-help">Tell us about your color palette, theme, and the look you’re going for.</p>
+              <textarea class="checkout-input" id="inspiration" name="inspiration" aria-describedby="inspiration-help inspiration-error" rows="3"></textarea>
+              <span class="field-error" id="inspiration-error"></span>
+            </div>
+            <div class="checkout-field full-width">
+              <label for="additional">Additional Details</label>
+              <p class="field-help" id="additional-help">Include any special requests or details about your celebration.</p>
+              <textarea class="checkout-input" id="additional" name="additional" aria-describedby="additional-help additional-error" rows="3"></textarea>
+              <span class="field-error" id="additional-error"></span>
+            </div>
+          </div>
+          <div>
+            <label for="photos">Upload Inspiration Photos <span class="optional">(Optional)</span></label>
+            <p class="field-help" id="photos-help">Share photos of desserts, decorations, or colors you love.</p>
+            <label class="drop-zone" for="photos">
+              <input id="photos" type="file" multiple accept="image/*" aria-label="Choose inspiration photos" aria-describedby="photos-help photo-status">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/>
+              </svg>
+              <span>Drop photos here or <strong>browse files</strong></span>
+            </label>
+            <div id="previews" class="photo-list"></div>
+            <div id="photo-status" role="status"></div>
+          </div>
+        </section>
+
+        <section class="inquiry-step" aria-labelledby="delivery-heading" hidden>
+          <div class="step-heading">
+            <h3 tabindex="-1" id="delivery-heading"><span class="step-count">Step 3 of 4</span>Pickup &amp; Delivery</h3>
+            <p>Let us know when, where, and how you'll need your order.</p>
+            <small><span class="required" aria-hidden="true">*</span> Required &middot; All other fields are optional</small>
+          </div>
+          <fieldset class="choices" aria-describedby="fulfillment-error">
+            <legend>Fulfillment Method <span class="required" aria-hidden="true">*</span></legend>
+            <div class="method-cards event-methods">
+              <label>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path fill="#fff8ef" d="M7 20v21h34V20"/>
+                  <path fill="#ffdece" d="M4 17 9 7h30l5 10v2a5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0z"/>
+                  <path d="M4 17h40M14 19v-2l3-10m7 12V7m10 12v-2L31 7"/>
+                  <path fill="#d6d0f2" d="M13 41V28h9v13m5-13h9v8h-9z"/>
+                </svg>
+                Pickup
+                <input type="radio" name="fulfillment" value="pickup" required aria-describedby="fulfillment-error">
+              </label>
+              <label>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path fill="#fff8ef" d="M29 17h8l7 10v9H29z"/>
+                  <path fill="#d6d0f2" d="M33 21h6l5 7H33z"/>
+                  <path fill="#ffdece" d="M4 11h25v25H4z"/>
+                  <path fill="#fff8ef" d="M16.5 29c-1-1-7-5-7-8.5a3.7 3.7 0 0 1 7-1.8 3.7 3.7 0 0 1 7 1.8C23.5 24 18 28 16.5 29Z"/>
+                  <circle cx="12" cy="36" r="4.5" fill="#d6d0f2"/><circle cx="36" cy="36" r="4.5" fill="#d6d0f2"/>
+                </svg>
+                Delivery
+                <input type="radio" name="fulfillment" value="delivery" required aria-describedby="fulfillment-error">
+              </label>
+              <label>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path fill="#d6d0f2" d="M5 30h38v5H5zm15 5h8l2 6H18zM14 41h20"/>
+                  <path fill="#ffdece" d="M10 30V18h28v12z"/>
+                  <path fill="#fff8ef" d="M15 18V9h18v9zM10 18h28v4q-4 6-9 0-5 6-10 0-5 6-9 0z"/>
+                  <path d="M5 10h5M7.5 7v6M37 6h6m-3-3v6"/>
+                </svg>
+                Delivery + Setup
+                <input type="radio" name="fulfillment" value="setup" required aria-describedby="fulfillment-error">
+              </label>
+              <label>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path fill="#d6d0f2" d="M6 21a18 16 0 1 1 13 15l-11 6 2-10a16 16 0 0 1-4-11Z"/>
+                  <path d="M19 17c0-7 11-7 11 0 0 4-6 4-6 8" stroke-width="3"/>
+                  <circle cx="24" cy="30" r="1" fill="currentColor"/>
+                </svg>
+                Not Sure Yet
+                <input type="radio" name="fulfillment" value="unsure" required aria-describedby="fulfillment-error">
+              </label>
+            </div>
+            <span class="field-error" id="fulfillment-error"></span>
+          </fieldset>
+          <div class="checkout-grid">
+            <div class="date-field">
+              <label for="date-trigger"><span id="date-label">Requested Pickup / Delivery Date</span> <span class="required" aria-hidden="true">*</span></label>
+              <button class="checkout-input" id="date-trigger" type="button" aria-expanded="false" aria-controls="calendar" aria-labelledby="date-label date-value" aria-describedby="date-help date-error">
+                <span id="date-value">Select a date</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 15h1m3 0h1"/></svg>
+              </button>
+              <p class="field-help" id="date-help">Choose a date separately from your event. Sundays, Mondays, and Christmas Day are unavailable.</p>
+              <span class="field-error" id="date-error"></span>
+              <div id="calendar" role="group" aria-label="Available dates" hidden>
+                <div class="calendar-header">
+                  <button type="button" id="previous-month" aria-label="Previous month">‹</button>
+                  <strong id="month" aria-live="polite"></strong>
+                  <button type="button" id="next-month" aria-label="Next month">›</button>
+                </div>
+                <div class="weekdays" aria-hidden="true">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div id="days"></div>
+              </div>
+            </div>
+            <div class="checkout-field">
+              <label for="fulfill-time">Requested Time / Setup Window <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" class="checkout-input" id="fulfill-time" name="fulfill-time" placeholder="e.g. 2–4 PM or by 11 AM" required aria-describedby="fulfill-time-error">
+              <span class="field-error" id="fulfill-time-error"></span>
+            </div>
+          </div>
+          <div class="reveal" id="venue-details" inert>
+            <div>
+              <fieldset class="choices details-panel" disabled>
+                <legend>Venue &amp; Setup</legend>
+                <div class="checkout-grid">
+                  <div class="checkout-field full-width">
+                    <label for="venue-status">Venue Status <span class="required" aria-hidden="true">*</span></label>
+                    <select class="checkout-input" id="venue-status" name="venue-status" required aria-describedby="venue-status-error">
+                      <option value="">Choose one</option>
+                      <option>Confirmed</option>
+                      <option>Not Yet Confirmed</option>
+                    </select>
+                    <span class="field-error" id="venue-status-error"></span>
+                  </div>
+                  <p id="venue-later" class="field-help full-width" hidden>You can continue now and share the venue details once they’re confirmed.</p>
+                  <div class="reveal full-width" id="confirmed-details" inert>
+                    <div>
+                      <fieldset class="choices" disabled aria-label="Confirmed venue details">
+                        <div class="checkout-grid">
+                          <div class="checkout-field">
+                            <label for="venue-name">Venue Name <span class="required" aria-hidden="true">*</span></label>
+                            <input type="text" class="checkout-input" id="venue-name" name="venue-name" required aria-describedby="venue-name-error">
+                            <span class="field-error" id="venue-name-error"></span>
+                          </div>
+                          <div class="checkout-field">
+                            <label for="venue-setting">Indoor or Outdoor Event <span class="required" aria-hidden="true">*</span></label>
+                            <select class="checkout-input" id="venue-setting" name="venue-setting" required aria-describedby="venue-setting-error">
+                              <option value="">Choose one</option>
+                              <option>Indoor</option>
+                              <option>Outdoor</option>
+                              <option>Both / covered outdoor</option>
+                            </select>
+                            <span class="field-error" id="venue-setting-error"></span>
+                          </div>
+                          <div class="checkout-field full-width">
+                            <label for="venue-address">Full Venue Address <span class="required" aria-hidden="true">*</span></label>
+                            <input type="text" class="checkout-input" id="venue-address" name="venue-address" placeholder="Street, city, state, and ZIP code" required aria-describedby="venue-address-error">
+                            <span class="field-error" id="venue-address-error"></span>
+                          </div>
+                          <div class="checkout-field">
+                            <label for="event-start">Event Start Time <span class="required" aria-hidden="true">*</span></label>
+                            <input type="time" class="checkout-input" id="event-start" name="event-start" required aria-describedby="event-start-error">
+                            <span class="field-error" id="event-start-error"></span>
+                          </div>
+                          <div class="checkout-field">
+                            <label for="vendor-arrival">Earliest Vendor Arrival Time <span class="required" aria-hidden="true">*</span></label>
+                            <input type="time" class="checkout-input" id="vendor-arrival" name="vendor-arrival" required aria-describedby="vendor-arrival-error">
+                            <span class="field-error" id="vendor-arrival-error"></span>
+                          </div>
+                          <div class="checkout-field full-width">
+                            <label for="completion-time">Required Setup Completion Time <span class="required" aria-hidden="true">*</span></label>
+                            <input type="time" class="checkout-input" id="completion-time" name="completion-time" required aria-describedby="completion-time-error">
+                            <span class="field-error" id="completion-time-error"></span>
+                          </div>
+                          <div class="checkout-field full-width">
+                            <label for="venue-access">Venue Access Information</label>
+                            <p class="field-help" id="venue-access-help">Mention stairs, elevators, loading areas, security, or restricted access.</p>
+                            <textarea class="checkout-input" id="venue-access" name="venue-access" aria-describedby="venue-access-help venue-access-error" rows="3"></textarea>
+                            <span class="field-error" id="venue-access-error"></span>
+                          </div>
+                          <div class="checkout-field">
+                            <label for="coordinator">Venue Coordinator’s Name</label>
+                            <input type="text" class="checkout-input" id="coordinator" name="coordinator" aria-describedby="coordinator-error">
+                            <span class="field-error" id="coordinator-error"></span>
+                          </div>
+                          <div class="checkout-field">
+                            <label for="coordinator-contact">Coordinator’s Phone Number or Email</label>
+                            <input type="text" class="checkout-input" id="coordinator-contact" name="coordinator-contact" aria-describedby="coordinator-contact-error">
+                            <span class="field-error" id="coordinator-contact-error"></span>
+                          </div>
+                          <div class="checkout-field full-width">
+                            <label for="supplies">Who is supplying the dessert table, linens, trays, stands, plates, and utensils?</label>
+                            <textarea class="checkout-input" id="supplies" name="supplies" aria-describedby="supplies-error" rows="3"></textarea>
+                            <span class="field-error" id="supplies-error"></span>
+                          </div>
+                        </div>
+                      </fieldset>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+          <aside class="inquiry-note">Delivery and setup availability and pricing depend on distance, timing, staffing, and what’s needed for your display.</aside>
+        </section>
+
+        <section class="inquiry-step" aria-labelledby="confirm-heading" hidden>
+          <div class="step-heading">
+            <h3 tabindex="-1" id="confirm-heading"><span class="step-count">Step 4 of 4</span>Acknowledgments</h3>
+            <p>Just a few important details before submitting your inquiry.</p>
+            <small><span class="required" aria-hidden="true">*</span> Required</small>
+          </div>
+          <div class="acknowledgment">
+            <label class="terms">
+              <input type="checkbox" id="booking" name="booking" required aria-describedby="booking-error">
+              <span><strong>Booking &amp; Availability <span class="required" aria-hidden="true">*</span></strong>I understand that submitting this inquiry does not guarantee availability or reserve my event date. My event is only confirmed once all required booking steps and payments have been completed.</span>
+            </label>
+            <span class="field-error" id="booking-error"></span>
+          </div>
+          <div class="acknowledgment">
+            <label class="terms">
+              <input type="checkbox" id="design" name="design" required aria-describedby="design-error">
+              <span><strong>Design &amp; Inspiration <span class="required" aria-hidden="true">*</span></strong>I understand that inspiration photos, including AI-generated images, are used as references only. All products are handcrafted, and exact replication, proportions, and color matching cannot be guaranteed.</span>
+            </label>
+            <span class="field-error" id="design-error"></span>
+          </div>
+          <div class="acknowledgment">
+            <label class="terms">
+              <input type="checkbox" id="policy" name="policy" required aria-describedby="policy-error">
+              <span><strong>Terms, Conditions &amp; Allergens <span class="required" aria-hidden="true">*</span></strong>I have read and agree to Sweet Elevation Bakery's <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>, including its payment, cancellation, refund, and allergy policies. I understand that all products are prepared in a shared kitchen where allergen cross-contact is possible.</span>
+            </label>
+            <span class="field-error" id="policy-error"></span>
+          </div>
+        </section>
+
+        <div class="inquiry-actions">
+          <button type="button" id="inquiry-back" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            Back
+          </button>
+          <button class="add-cake" type="submit" id="inquiry-next" disabled>
+            <span>Continue</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M21 3 3 10l8 3 3 8 7-18Zm0 0L11 13"/></svg>
+          </button>
+        </div>
+      </form>
+      <div id="inquiry-preview" tabindex="-1" hidden>
+        <svg width="58" height="58" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="#e8e2fc"/>
+          <path d="m14 24 7 7 13-15" fill="none" stroke="#534b91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Inquiry Preview Complete</h3>
+        <p>Your details passed all checks. This is a preview, so nothing was sent to the bakery and no date was reserved.</p>
+        <button type="button" id="inquiry-edit">Review your answers</button>
+      </div>
     </section>
   </main>
   <footer>
