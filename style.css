@@ -453,7 +453,7 @@ footer :focus-visible { outline-color: var(--peach); }
   line-height: 1.45;
 }
 .text-field .field-help { flex: 1; }
-#allergen-notice, #photo-notice { margin-top: 10px; font-size: 14px; }
+#allergen-notice { margin-top: 10px; font-size: 14px; }
 .choices { margin: 0; padding: 0; border: 0; min-width: 0; }
 .choices legend { padding: 0; }
 .option-grid:not([hidden]) {
@@ -516,6 +516,7 @@ footer :focus-visible { outline-color: var(--peach); }
   align-items: start;
   gap: 20px;
 }
+.cupcake-order label { text-align: center; }
 .cupcake-order .add-cake { margin: 26px auto 0; }
 @media (min-width: 741px) {
   [data-limit] #flavor-options label:last-child { grid-column: 1 / -1; }
@@ -950,7 +951,10 @@ html:has(.cake-cart[open]) { overflow: hidden; }
   line-height: 18px;
 }
 .field-error:empty { visibility: hidden; }
-#dietary-error, .date-field:has(.bakery-calendar:not([hidden])) .field-error { margin-bottom: 0; }
+/* Keep validation space below the notice until the dropdown needs it. */
+#dietary-error:empty { order: 1; }
+#dietary-error { margin-bottom: -6px; }
+.date-field:has(.bakery-calendar:not([hidden])) .field-error { margin-bottom: 0; }
 #checkout-status:empty { display: none; }
 #cake-form .text-field [aria-invalid="true"] { border-color: #9d3654; }
 @media (max-width: 1060px) {

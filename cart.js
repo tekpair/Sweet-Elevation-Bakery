@@ -128,7 +128,7 @@ const cakeCart = (() => {
     const productName = cupcakes ? 'Custom Cupcakes' : 'Custom Cake';
     const { 'Cake Size': size, 'Total Servings': servings, Quantity: dozens, ...fields } = item.fields;
     const description = cupcakes
-      ? dozens + ' dozen (' + (dozens * 12) + ' cupcakes) · From $' + (dozens * 45)
+      ? dozens + ' dozen'
       : size + ' · ' + servings + (servings === '1' ? ' serving' : ' servings');
     const card = document.createElement('article');
     card.className = 'cart-item';
