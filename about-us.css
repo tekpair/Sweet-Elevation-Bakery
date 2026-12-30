@@ -1,0 +1,259 @@
+@font-face {
+  font-family: "Allura";
+  src: url("assets/about/allura.woff2") format("woff2");
+  font-display: swap;
+}
+
+.about {
+  --violet: #534b91;
+  --wave-height: clamp(35px, 4.3vw, 70px);
+  --space: clamp(48px, 5.2vw, 86px);
+  overflow: clip;
+}
+.about h1, .about h2 {
+  margin: 0;
+  color: var(--navy);
+  font-family: "Spicy Rice", Georgia, serif;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.about h2 {
+  font-size: clamp(33px, 3.1vw, 46px);
+  line-height: 1.13;
+}
+.about h2 em { display: inline-block; padding-right: .12em; color: var(--violet); }
+.peak-mark {
+  display: block;
+  width: 90px;
+  color: var(--violet);
+  margin-bottom: 12px;
+}
+.about-hero, .cream-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.about .wave { bottom: -1px; height: var(--wave-height); }
+.about .wave-top {
+  top: -1px;
+  bottom: auto;
+  scale: 1 -1;
+  animation-direction: reverse;
+  animation-duration: 64s;
+}
+
+/* The mountain skyline and flowers stay in place when the portrait changes. */
+.about-hero {
+  background: radial-gradient(ellipse 42% 85% at 64% 40%, #ffe4d6 0%, #f6d8e38f 48%, transparent),
+              linear-gradient(120deg, #c2b9e8, #b4addf);
+}
+.about-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: auto 0 0;
+  height: min(22.5vw, 74%);
+  background: url("assets/about/ridgeline.svg") center bottom / 100% 100% no-repeat;
+}
+.meet {
+  width: min(81%, 1090px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: clamp(34px, 3.6vw, 56px) 0 calc(var(--wave-height) + 22px);
+}
+.meet-heading {
+  text-align: center;
+  padding-bottom: 3%;
+}
+.meet-heading .peak-mark { width: clamp(85px, 8vw, 116px); margin: 0 auto 12px; }
+.meet-heading p {
+  font-size: clamp(13px, 1.12vw, 17px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  margin: 0 0 18px;
+}
+.about h1 {
+  font-size: clamp(60px, 6.9vw, 102px);
+  line-height: 1.03;
+  letter-spacing: normal;
+  text-transform: none;
+  text-shadow: none;
+  transform: none;
+}
+.about h1 em {
+  display: block;
+  font-size: 1.15em;
+  color: #45397d;
+}
+.flourish {
+  width: 68%;
+  display: block;
+  margin: 10px auto 0;
+  color: var(--cream);
+}
+.snapshot {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  transform: rotate(-2.2deg);
+}
+.portrait {
+  justify-self: center;
+  width: 67%;
+  transform: rotate(2.4deg);
+}
+.photo-frame {
+  --rim: clamp(8px, .85vw, 13px);
+  position: relative;
+  overflow: hidden;
+  border: var(--rim) solid #fffcf4;
+  border-radius: clamp(24px, 2.3vw, 38px);
+  background: #fffcf4;
+  box-shadow: 0 3px 1px #64341d10, 0 14px 31px #633f6b1c;
+}
+.portrait .photo-frame {
+  border-radius: 50% 50% 17% 17% / 41% 41% 14% 14%;
+  box-shadow: 0 7px 0 #7562a14f, 0 20px 36px #45357628;
+}
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 760 / 840;
+}
+.portrait .photo-frame img { aspect-ratio: 600 / 740; object-position: 50% 35%; }
+.family .photo-frame img { aspect-ratio: 760 / 580; }
+.adirondacks .photo-frame img { aspect-ratio: 4 / 3; }
+.sparkles, .floating-heart, .flowers {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+.portrait .sparkles { width: 19%; top: 8%; right: -6%; }
+.heart-one { width: 20%; top: 19%; left: -15%; transform: rotate(-26deg); }
+.heart-two { width: 11%; top: 11%; left: 4%; transform: rotate(12deg); }
+.flowers { width: 61%; right: -22%; bottom: -6%; transform: rotate(-5deg); }
+
+/* Story photographs */
+.story { padding: var(--space) 0; }
+.cream-band {
+  padding-block: calc(var(--wave-height) + var(--space) * .72);
+  background-color: var(--cream);
+}
+.story-row {
+  width: min(86%, 1120px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 52fr);
+  align-items: center;
+  gap: clamp(44px, 6.3vw, 98px);
+}
+.reverse { grid-template-columns: minmax(0, 52fr) minmax(0, 43fr); }
+.reverse .snapshot { grid-column: 2; grid-row: 1; transform: rotate(2.2deg); }
+.reverse .story-text { grid-column: 1; grid-row: 1; }
+.story-text p {
+  color: #302b50;
+  margin: 1em 0 0;
+  font-size: clamp(16px, 1.28vw, 18px);
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+.story-text p em { font-weight: 600; color: var(--violet); }
+.story-text .yay {
+  margin-top: 12px;
+  line-height: 1.1;
+  font-size: 26px;
+  font-family: "Spicy Rice", Georgia, serif;
+  color: var(--violet);
+}
+.yay strong { font-weight: 400; }
+.story .snapshot::after {
+  content: "";
+  position: absolute;
+  height: clamp(26px, 2.6vw, 38px);
+  width: 29%;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -45%) rotate(-6deg);
+  background: #a999d8d9;
+  clip-path: polygon(0 0,100% 0,98% 24%,100% 47%,98% 72%,100% 100%,0 100%,2% 77%,0 54%,2% 32%);
+}
+.reverse .snapshot::after { background: #ffb79cd9; transform: translate(-50%, -45%) rotate(5deg); }
+.little-heart { width: 15%; bottom: -6%; right: -5%; transform: rotate(18deg); }
+.cake-placid .sparkles { width: 21%; bottom: 5%; left: -12%; transform: rotate(-17deg); }
+.sweet-elevation .little-heart { left: -5%; right: auto; transform: rotate(-21deg); }
+.signature { margin: 28px 0 0 2px; color: var(--violet); }
+.signature em, .signature strong {
+  display: block;
+  width: fit-content;
+  font: 400 30px/1 "Allura", "Segoe Script", cursive;
+  transform: rotate(-3deg);
+}
+.signature strong { font-size: clamp(49px, 4.6vw, 69px); }
+.signature span { display: block; margin-top: 9px; font-size: 15px; font-weight: 600; color: var(--navy); }
+
+.about-cta { text-align: center; padding: var(--space) 5%; }
+.about-cta .peak-mark { margin: 0 auto 16px; width: 112px; }
+.story-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+.story-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 14px 25px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  background: var(--cream);
+}
+.story-links a:first-child { background: var(--navy); color: var(--cream); }
+.story-links a::after {
+  content: "";
+  width: .4em;
+  height: .4em;
+  border: solid;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.story-links a:is(:hover,:focus-visible) { background: var(--violet); color: white; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo-frame img { transition: transform .55s ease; }
+  .snapshot:hover .photo-frame img { transform: scale(1.04); }
+  .story-links a { transition: transform .22s, color .22s, background-color .22s; }
+  .story-links a:hover { transform: translateY(-3px); }
+}
+@media (max-width: 1000px) {
+  .story-row { width: 89%; gap: 5vw; }
+  .meet { width: 88%; }
+  .portrait { width: 72%; }
+}
+@media (max-width: 760px) {
+  .story-row, .reverse { width: min(86%, 530px); grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .reverse .story-text, .reverse .snapshot { grid-area: auto; }
+  .story .snapshot { width: 91%; max-width: 390px; justify-self: center; }
+  .about h2 { font-size: clamp(30px, 6vw, 36px); }
+  .story-links { flex-direction: column; align-items: center; gap: 12px; }
+  .story-links a { width: min(100%, 260px); }
+}
+@media (max-width: 660px) {
+  .meet { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 26px 0 46px; }
+  .meet-heading { padding-bottom: 0; }
+  .meet-heading .peak-mark { width: 76px; margin-bottom: 6px; }
+  .meet-heading p { font-size: 12px; margin-bottom: 10px; }
+  .about h1 { font-size: clamp(37px, 10vw, 60px); }
+  .about h1 em { display: inline; font-size: 1em; }
+  .flourish { width: 46%; margin: 5px 5% 0 auto; }
+  .portrait { width: min(64%, 270px); }
+  .about-hero::before { height: 33vw; background-size: cover; }
+  .signature span { font-size: 14px; }
+}
