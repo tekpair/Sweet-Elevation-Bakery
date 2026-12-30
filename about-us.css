@@ -125,7 +125,12 @@
   object-fit: cover;
   aspect-ratio: 760 / 840;
 }
-.portrait .photo-frame img { aspect-ratio: 600 / 740; object-position: 50% 35%; }
+.portrait .photo-frame img {
+  aspect-ratio: 600 / 740;
+  object-position: 50% 35%;
+  transform-origin: top;
+  scale: 1.035;
+}
 .family .photo-frame img { aspect-ratio: 760 / 580; }
 .adirondacks .photo-frame img { aspect-ratio: 4 / 3; }
 .sparkles, .floating-heart, .flowers {
