@@ -6,17 +6,13 @@
   const back = byId('inquiry-back');
   const next = byId('inquiry-next');
   const preview = byId('inquiry-preview');
-  const dateTrigger = byId('date-trigger');
-  const calendar = setupFulfillmentCalendar(form, () => showError(dateTrigger, ''));
+  const eventDate = byId('event-date');
+  const requestedDate = byId('date-trigger');
+  const eventCalendar = setupBakeryCalendar(eventDate, () => showError(eventDate, ''), { eventDate: true });
+  const fulfillmentCalendar = setupBakeryCalendar(requestedDate, () => showError(requestedDate, ''));
   const upload = setupPhotoUpload(form, next);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
-
-  function updateMinimumDate() {
-    const today = bakeryToday();
-    const twoDigits = n => String(n).padStart(2, '0');
-    byId('event-date').min = [today.getFullYear(), twoDigits(today.getMonth() + 1), twoDigits(today.getDate())].join('-');
-  }
 
   // Keep values in place, but exclude closed panels from validation and keyboard navigation.
   function expand(panel, open) {
@@ -47,22 +43,21 @@
       if (message) item.setAttribute('aria-invalid', 'true');
       else item.removeAttribute('aria-invalid');
     }
-    const id = control === dateTrigger ? 'date' : control.name;
-    byId(id + '-error').textContent = message;
+    byId(control.name + '-error').textContent = message;
   }
 
   function errorFor(control) {
-    if (control === dateTrigger) return calendar.valid() ? '' : 'Choose an available pickup or delivery date.';
+    if (control === eventDate) return eventCalendar.valid() ? '' : 'Choose an event date.';
+    if (control === requestedDate) return fulfillmentCalendar.valid() ? '' : 'Choose an available date.';
     if (control.name === 'products') {
       return form.querySelector('[name="products"]:checked') ? '' : 'Select at least one product.';
     }
     if (control.type === 'radio') return form.elements[control.name].value ? '' : 'Select one option.';
-    if (control.type === 'checkbox') return control.checked ? '' : 'Please check this acknowledgment.';
+    if (control.type === 'checkbox') return control.checked ? '' : 'Please check this box.';
     const value = control.value.trim();
     if (control.validity.badInput) return 'Enter a valid value.';
     if (!value) return control.type === 'select-one' ? 'Choose an option.' : 'Please complete this field.';
-    if (control.type === 'number' && !control.validity.valid) return 'Enter a whole number of 1 or more.';
-    if (control.type === 'date' && !control.validity.valid) return 'Choose today or a future event date.';
+    if (control.type === 'number' && !control.validity.valid) return 'Enter a positive whole number.';
     if (control.type === 'email' && (!control.validity.valid || !/@[^@]+\.[^@.]+$/.test(value))) {
       return 'Enter a valid email address.';
     }
@@ -75,7 +70,7 @@
 
   function validateStep(step) {
     const checked = new Set();
-    for (const control of step.querySelectorAll(':required:enabled, [name="products"], #date-trigger')) {
+    for (const control of step.querySelectorAll(':required:enabled, [name="products"], .date-trigger')) {
       if (checked.has(control.name)) continue;
       checked.add(control.name);
       showError(control, errorFor(control));
@@ -86,9 +81,8 @@
   function showStep(index) {
     const direction = index > current ? 1 : -1;
     current = index;
-    calendar.close();
-    form.hidden = false;
-    preview.hidden = true;
+    eventCalendar.close();
+    fulfillmentCalendar.close();
     steps.forEach((step, i) => {
       step.hidden = i !== current;
       progress[i].classList.toggle('complete', i < current);
@@ -118,13 +112,12 @@
     if (event.target.hasAttribute('aria-invalid')) showError(event.target, errorFor(event.target));
   });
   back.onclick = () => showStep(current - 1);
-  byId('inquiry-edit').onclick = () => showStep(0);
 
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (upload.pending || form.hidden) return;
-    calendar.close();
-    updateMinimumDate();
+    eventCalendar.close();
+    fulfillmentCalendar.close();
     syncPanels();
     const last = current === steps.length - 1;
     // Recheck earlier answers at the end in case the bakery date changed.
@@ -145,11 +138,7 @@
     preview.closest('section').scrollIntoView({ block: 'center' });
   });
 
-  window.addEventListener('pageshow', () => {
-    updateMinimumDate();
-    syncPanels();
-  });
-  updateMinimumDate();
+  window.addEventListener('pageshow', syncPanels);
   syncPanels();
   next.disabled = false;
 })();

@@ -28,7 +28,7 @@ function setupPhotoUpload(form, action) {
           await img.decode();
         } catch {
           URL.revokeObjectURL(url);
-          photoStatus.textContent = 'Some files could not be opened. Please choose valid photos.';
+          photoStatus.textContent = 'Please choose valid image files.';
           continue;
         }
         photos.set(url, file);

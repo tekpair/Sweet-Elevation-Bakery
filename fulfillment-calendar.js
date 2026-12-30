@@ -5,10 +5,12 @@ function bakeryToday() {
   return new Date(y, m - 1, d);
 }
 
-function setupFulfillmentCalendar(form, onSelect) {
-  const byId = id => form.querySelector('#' + id);
-  const trigger = byId('date-trigger');
-  const calendar = byId('calendar');
+function setupBakeryCalendar(trigger, onSelect, { eventDate = false } = {}) {
+  const field = trigger.closest('.date-field');
+  const calendar = field.querySelector('.bakery-calendar');
+  const previous = calendar.querySelector('.calendar-header button:first-child');
+  const next = calendar.querySelector('.calendar-header button:last-child');
+  const days = calendar.querySelector('.calendar-days');
   const fullDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' });
   // Checkout remembers a date per method. Events uses one independent request date.
   const selected = new Map();
@@ -16,13 +18,14 @@ function setupFulfillmentCalendar(form, onSelect) {
   let month;
 
   function available(date, current) {
-    return date && date >= current && date.getDay() > 1 &&
-      !(date.getMonth() === 11 && date.getDate() === 25);
+    if (!date || date < current) return false;
+    // The celebration may be on a day when the bakery is closed.
+    return eventDate || (date.getDay() > 1 && !(date.getMonth() === 11 && date.getDate() === 25));
   }
 
   function showDate() {
     const date = selected.get(key);
-    byId('date-value').textContent = date ? fullDate.format(date) : 'Select a date';
+    field.querySelector('.date-value').textContent = date ? fullDate.format(date) : 'Select a date';
     trigger.classList.toggle('has-date', !!date);
   }
 
@@ -35,9 +38,8 @@ function setupFulfillmentCalendar(form, onSelect) {
     const current = bakeryToday();
     const year = month.getFullYear();
     const index = month.getMonth();
-    byId('month').textContent = month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-    byId('previous-month').disabled = month <= current;
-    const days = byId('days');
+    calendar.querySelector('.calendar-header strong').textContent = month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    previous.disabled = month <= current;
     days.replaceChildren();
     const lastDay = new Date(year, index + 1, 0).getDate();
     for (let day = 1; day <= lastDay; day++) {
@@ -71,18 +73,21 @@ function setupFulfillmentCalendar(form, onSelect) {
     calendar.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
   };
-  byId('previous-month').onclick = () => {
+  previous.onclick = () => {
     month.setMonth(month.getMonth() - 1);
     renderCalendar();
   };
-  byId('next-month').onclick = () => {
+  next.onclick = () => {
     month.setMonth(month.getMonth() + 1);
     renderCalendar();
   };
   document.addEventListener('click', event => {
-    if (!event.target.closest('.date-field')) closeCalendar();
+    if (!field.contains(event.target)) closeCalendar();
   });
-  form.addEventListener('keydown', event => {
+  field.addEventListener('focusout', event => {
+    if (event.relatedTarget && !field.contains(event.relatedTarget)) closeCalendar();
+  });
+  field.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !calendar.hidden) {
       closeCalendar();
       trigger.focus();

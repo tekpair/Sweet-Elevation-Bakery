@@ -6,7 +6,7 @@ const statusMessage = byId('checkout-status');
 const methods = form.elements.fulfillment;
 const address = byId('delivery-address');
 const trigger = byId('date-trigger');
-const datePicker = setupFulfillmentCalendar(form, () => showError(trigger, ''));
+const datePicker = setupBakeryCalendar(trigger, () => showError(trigger, ''));
 let saving = false;
 
 summary.addEventListener('cartchange', event => {
@@ -71,7 +71,7 @@ function validateField(field) {
   const value = field.value.trim();
   let error = '';
   if (field.id === 'terms') {
-    if (!field.checked) error = 'Please agree to the order terms and conditions.';
+    if (!field.checked) error = 'Please accept the order terms.';
   } else if (!value) {
     error = missing[field.id];
   } else if (field.type === 'email' && (field.validity.typeMismatch || !/@[^@]+\.[^@.]+$/.test(value))) {

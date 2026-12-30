@@ -7,10 +7,10 @@
   <meta name="description" content="Customize your Sweet Elevation cake with serving count, design details and inspiration photos.">
   <meta name="theme-color" content="#b6afe0">
   <link rel="preload" href="assets/landing/spicy-rice.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=allergy1">
+  <link rel="stylesheet" href="style.css?v=forms2">
   <script src="cart.js?v=checkout2" defer></script>
-  <script src="photo-upload.js" defer></script>
-  <script src="cakes.js?v=shared1" defer></script>
+  <script src="photo-upload.js?v=forms2" defer></script>
+  <script src="cakes.js?v=forms2" defer></script>
 </head>
 <body>
   <header class="catalog-header">
@@ -44,7 +44,7 @@
       <p><span class="required" aria-hidden="true">*</span> Required fields</p>
     </div>
     <form id="cake-form" method="post">
-      <fieldset class="choices" aria-describedby="size-help">
+      <fieldset class="choices" aria-describedby="size-help size-error">
         <legend>Cake Size <span class="required" aria-hidden="true">*</span></legend>
         <p class="field-help" id="size-help">Select the size that best suits your celebration.</p>
         <div class="option-grid" id="size-options">
@@ -62,8 +62,9 @@
           <label><input type="radio" name="Cake Size" value="10″ Heart" required><span>10″ Heart<small>Serves 20–30</small></span></label>
           <label><input type="radio" name="Cake Size" value="Tiered, Sculpted, or Specialty Cake" required><span>Tiered, Sculpted, or Specialty Cake</span></label>
         </div>
+        <span class="field-error" id="size-error"></span>
       </fieldset>
-      <fieldset class="choices" aria-describedby="flavor-help">
+      <fieldset class="choices" aria-describedby="flavor-help flavor-error">
         <legend>Cake Flavor <span class="required" aria-hidden="true">*</span></legend>
         <p class="field-help" id="flavor-help">Choose your preferred cake flavor.</p>
         <div class="option-grid" id="flavor-options">
@@ -100,8 +101,9 @@
             <label><input type="radio" name="Cake Flavor" value="Hummingbird Cake" required><span>Hummingbird Cake<small>Mar–Apr</small></span></label>
           </div>
         </div>
+        <span class="field-error" id="flavor-error"></span>
       </fieldset>
-      <fieldset class="choices" aria-describedby="filling-help">
+      <fieldset class="choices" aria-describedby="filling-help filling-error">
         <legend>Cake Filling <span id="filling-required" class="required" aria-hidden="true">*</span></legend>
         <p class="field-help" id="filling-help">Select a delicious filling to complement your cake.</p>
         <div class="option-grid" id="filling-options">
@@ -133,8 +135,9 @@
           <label><input type="radio" name="Cake Filling" value="German Chocolate" required><span>German Chocolate</span></label>
           <label><input type="radio" name="Cake Filling" value="Cherry Pie Filling" required><span>Cherry Pie Filling</span></label>
         </div>
+        <span class="field-error" id="filling-error"></span>
       </fieldset>
-      <fieldset class="choices" aria-describedby="frosting-help">
+      <fieldset class="choices" aria-describedby="frosting-help frosting-error">
         <legend>Cake Frosting <span class="required" aria-hidden="true">*</span></legend>
         <p class="field-help" id="frosting-help">Choose your preferred frosting to finish your cake.</p>
         <div class="option-grid" id="frosting-options">
@@ -150,16 +153,19 @@
           <label><input type="radio" name="Cake Frosting" value="Lemon Buttercream" required><span>Lemon Buttercream</span></label>
           <label><input type="radio" name="Cake Frosting" value="German Chocolate" required><span>German Chocolate</span></label>
         </div>
+        <span class="field-error" id="frosting-error"></span>
       </fieldset>
       <div class="text-field">
         <label for="servings">Total Servings <span class="required" aria-hidden="true">*</span></label>
         <p class="field-help" id="servings-help">Approximately how many guests will you be serving?</p>
-        <input id="servings" aria-describedby="servings-help" name="Total Servings" type="number" min="1" step="1" inputmode="numeric" required>
+        <input id="servings" aria-describedby="servings-help servings-error" name="Total Servings" type="number" min="1" step="1" inputmode="numeric" required>
+        <span class="field-error" id="servings-error"></span>
       </div>
       <div class="text-field">
         <label for="details">Design Details <span class="required" aria-hidden="true">*</span></label>
         <p class="field-help" id="details-help">Tell us about your vision, including the occasion, theme, style, and any specific design requests.</p>
-        <textarea id="details" aria-describedby="details-help" name="Design Details" rows="4" required></textarea>
+        <textarea id="details" aria-describedby="details-help details-error" name="Design Details" rows="4" required></textarea>
+        <span class="field-error" id="details-error"></span>
       </div>
       <div>
         <label for="photos">Design Inspiration <span class="optional">(Optional)</span></label>
@@ -171,36 +177,40 @@
           </svg>
           <span>Drop photos here or <strong>browse files</strong></span>
         </label>
+        <div class="field-error" id="photo-status" role="status"></div>
         <div id="previews" class="photo-list"></div>
-        <div id="photo-status" role="status"></div>
       </div>
       <div class="cake-fields">
         <div class="text-field">
           <label for="inscriptions">Inscriptions <span class="required" aria-hidden="true">*</span></label>
           <p class="field-help" id="inscriptions-help">Enter the exact wording you'd like on your cake. Enter “None” if no inscription is needed.</p>
-          <input id="inscriptions" aria-describedby="inscriptions-help" name="Inscriptions" required>
+          <input id="inscriptions" aria-describedby="inscriptions-help inscriptions-error" name="Inscriptions" required>
+          <span class="field-error" id="inscriptions-error"></span>
         </div>
         <div class="text-field">
           <label for="colors">Color Palette <span class="required" aria-hidden="true">*</span></label>
           <p class="field-help" id="colors-help">Share your preferred colors, shades, or overall color scheme.</p>
-          <input id="colors" aria-describedby="colors-help" name="Color Palette" required>
+          <input id="colors" aria-describedby="colors-help colors-error" name="Color Palette" required>
+          <span class="field-error" id="colors-error"></span>
         </div>
       </div>
       <div class="text-field">
         <label for="extras">Design Add-Ons <span class="required" aria-hidden="true">*</span></label>
         <p class="field-help" id="extras-help">List any extras you'd like, such as flowers, bows, balloons, sprinkles, edible images, or toppers. Enter “None” if not applicable.</p>
-        <textarea id="extras" aria-describedby="extras-help" name="Design Add-Ons" required rows="2"></textarea>
+        <textarea id="extras" aria-describedby="extras-help extras-error" name="Design Add-Ons" required rows="2"></textarea>
+        <span class="field-error" id="extras-error"></span>
       </div>
       <div class="text-field">
         <label for="dietary">Allergy &amp; Dietary <span class="required" aria-hidden="true">*</span></label>
         <p class="field-help" id="dietary-help">Select any applicable dietary preferences or accommodations.</p>
-        <select id="dietary" aria-describedby="dietary-help allergen-notice" name="Allergy &amp; Dietary" required>
+        <select id="dietary" aria-describedby="dietary-help allergen-notice dietary-error" name="Allergy &amp; Dietary" required>
           <option value="">Select an option</option>
           <option>Not Applicable</option>
           <option>Gluten-Friendly</option>
           <option>Vegan-Friendly</option>
           <option>No-Egg Option</option>
         </select>
+        <span class="field-error" id="dietary-error"></span>
         <p class="field-help" id="allergen-notice">Sweet Elevation Bakery is not an allergen-free facility. We take precautions, but cross-contamination can occur in our shared kitchen. <a href="terms.html#section-11" target="_blank" rel="noopener">Read our allergen policy here</a>.</p>
       </div>
       <div>

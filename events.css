@@ -87,7 +87,7 @@
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
 }
-/* Stagger the 18 local images by one slot. Five fit across on desktop. */
+/* Stagger the 17 local images by one slot. Five fit across on desktop. */
 .brand-track {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -103,13 +103,12 @@
   border-inline: 9px solid transparent;
   border-radius: 26px / 18px;
   object-fit: contain;
-  transform: translateX(calc((17 - var(--slot)) * 100%));
-  animation: brand-scroll 108s linear infinite;
+  transform: translateX(calc((16 - var(--slot)) * 100%));
+  animation: brand-scroll 102s linear infinite;
   animation-delay: calc(var(--slot) * -6s);
 }
-.brand-track .light-logo { background-color: #534b91; }
 @keyframes brand-scroll {
-  from { transform: translateX(1700%); }
+  from { transform: translateX(1600%); }
   to { transform: translateX(-100%); }
 }
 @media (hover: hover) {
@@ -199,15 +198,13 @@
   font-size: 15px;
   line-height: 1.5;
 }
-.inquiry-note a, #inquiry-edit {
+.inquiry-note a {
   color: #534b91;
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 700;
 }
 #event-inquiry label[for]:not(.drop-zone) { font-size: 16px; font-weight: 600; }
-#event-inquiry .checkout-field { display: flex; flex-direction: column; min-width: 0; }
-#event-inquiry .checkout-field label { flex-grow: 1; }
 #event-inquiry .checkout-input { min-width: 0; min-height: 50px; }
 #event-inquiry textarea { resize: vertical; min-height: 84px; }
 #event-inquiry select { cursor: pointer; text-overflow: ellipsis; }
@@ -215,8 +212,15 @@
 #event-inquiry option { color: var(--navy); }
 #event-inquiry [aria-invalid="true"], #event-inquiry label:has(input[aria-invalid="true"]) { border-color: #9d3654; }
 #event-inquiry .date-field { margin: 0; }
-#event-inquiry .checkout-grid { align-items: start; }
-#event-inquiry .details-panel .checkout-field { align-self: stretch; }
+/* Share label rows so long labels wrap without tying input height to validation. */
+@supports (grid-template-rows: subgrid) {
+  .details-panel .checkout-field:not(.full-width) {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+  }
+}
 #event-inquiry .method-cards {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
@@ -269,8 +273,8 @@
   font: 400 clamp(21px, 2vw, 25px)/1.2 "Spicy Rice", Georgia, serif;
 }
 .details-panel > .checkout-grid { clear: both; }
-#confirmed-details { margin-top: -18px; }
-#confirmed-details fieldset { padding: 18px 0 0; }
+#confirmed-details { margin-top: -16px; }
+#confirmed-details fieldset { padding: 16px 0 0; }
 #confirmed-details:not([inert]) > div { overflow: clip; overflow-clip-margin: 5px; }
 #event-inquiry .option-grid { grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); }
 #event-inquiry .option-grid label { padding-inline: 10px; gap: 6px; }
@@ -279,11 +283,11 @@
   border-radius: 18px;
   border: 1px solid #d9d2e9;
 }
-.acknowledgment label { padding: 18px; gap: 14px; }
+.acknowledgment label { padding: 18px 18px 0; gap: 14px; }
 .acknowledgment strong { display: block; font-size: 17px; margin-bottom: 5px; }
 .acknowledgment:has(:checked) { background: #f1edf9; border-color: #827db8; }
 .acknowledgment:has([aria-invalid]) { border-color: #9d3654; }
-.acknowledgment .field-error { margin: 0 18px 14px 50px; }
+.acknowledgment .field-error { margin: 4px 18px 8px 50px; }
 .inquiry-actions {
   display: flex;
   align-items: center;
@@ -315,7 +319,6 @@
 #inquiry-next { width: auto; margin: 0 0 0 auto; }
 #inquiry-preview { margin-top: 24px; }
 #inquiry-preview h3 { margin-top: 10px; }
-#inquiry-edit { margin-top: 18px; background: none; border: 0; font-size: 16px; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
   .reveal { transition: grid-template-rows .3s ease, opacity .23s ease, visibility .3s; }
   .inquiry-progress span, .inquiry-actions button, .acknowledgment, .details-panel .option-grid label {
@@ -339,7 +342,8 @@
   .inquiry-progress li:not(:last-child)::after { top: 16px; left: calc(50% + 21px); width: calc(100% - 42px); }
   .inquiry-actions button { font-size: 15px; gap: 6px; padding-inline: 12px; }
   .inquiry-actions svg { width: 17px; }
-  .acknowledgment label { padding: 14px; gap: 10px; }
+  .acknowledgment label { padding: 14px 14px 0; gap: 10px; }
+  .acknowledgment .field-error { margin-left: 42px; }
   #confirmed-details { margin-top: -15px; }
 }
 @media (max-width: 359px) {

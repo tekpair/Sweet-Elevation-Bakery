@@ -7,12 +7,12 @@
   <meta name="description" content="Explore custom wedding cakes, dessert tables, favors, and venue delivery for your celebration with Sweet Elevation Bakery in Latham, NY.">
   <meta name="theme-color" content="#b6afe0">
   <link rel="preload" href="assets/landing/spicy-rice.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=shared1">
-  <link rel="stylesheet" href="events.css?v=inquiry1">
+  <link rel="stylesheet" href="style.css?v=forms2">
+  <link rel="stylesheet" href="events.css?v=forms2">
   <script src="cart.js?v=checkout2" defer></script>
-  <script src="photo-upload.js" defer></script>
-  <script src="fulfillment-calendar.js" defer></script>
-  <script src="events.js" defer></script>
+  <script src="photo-upload.js?v=forms2" defer></script>
+  <script src="fulfillment-calendar.js?v=forms2" defer></script>
+  <script src="events.js?v=forms2" defer></script>
 </head>
 <body>
   <header class="catalog-header">
@@ -204,13 +204,12 @@
       <div class="brand-carousel">
         <div class="brand-track">
           <!-- Logos from the bakery's Weddings & Events page. Keep all sources in assets/brands. -->
-          <img src="assets/brands/boot-barn.png" alt="Boot Barn" width="320" height="160" style="--slot: 17">
-          <img src="assets/brands/siena-college.png" alt="Siena College" width="320" height="160" style="--slot: 16">
-          <img src="assets/brands/first-trust.png" alt="First Trust" width="320" height="160" style="--slot: 15">
-          <img src="assets/brands/crossfit.png" alt="CrossFit" width="320" height="160" style="--slot: 14">
-          <img src="assets/brands/browns-brewing-co.png" alt="Brown’s Brewing Co." width="320" height="160" style="--slot: 13">
-          <img src="assets/brands/wm-phoenix-open.png" alt="WM Phoenix Open" width="320" height="160" style="--slot: 12">
-          <img src="assets/brands/mazzone-hospitality.png" alt="Mazzone Hospitality" width="320" height="160" style="--slot: 11" class="light-logo">
+          <img src="assets/brands/boot-barn.png" alt="Boot Barn" width="320" height="160" style="--slot: 16">
+          <img src="assets/brands/siena-college.png" alt="Siena College" width="320" height="160" style="--slot: 15">
+          <img src="assets/brands/first-trust.png" alt="First Trust" width="320" height="160" style="--slot: 14">
+          <img src="assets/brands/crossfit.png" alt="CrossFit" width="320" height="160" style="--slot: 13">
+          <img src="assets/brands/browns-brewing-co.png" alt="Brown’s Brewing Co." width="320" height="160" style="--slot: 12">
+          <img src="assets/brands/wm-phoenix-open.png" alt="WM Phoenix Open" width="320" height="160" style="--slot: 11">
           <img src="assets/brands/cdphp.png" alt="CDPHP" width="320" height="160" style="--slot: 10">
           <img src="assets/brands/adirondack-orthodontics.png" alt="Adirondack Orthodontics" width="320" height="160" style="--slot: 9">
           <img src="assets/brands/medtronic.png" alt="Medtronic" width="320" height="160" style="--slot: 8">
@@ -286,10 +285,24 @@
               </select>
               <span class="field-error" id="event-type-error"></span>
             </div>
-            <div class="checkout-field">
-              <label for="event-date">Event Date <span class="required" aria-hidden="true">*</span></label>
-              <input type="date" class="checkout-input" id="event-date" name="event-date" required aria-describedby="event-date-error">
+            <div class="date-field">
+              <label for="event-date"><span id="event-date-label">Event Date</span> <span class="required" aria-hidden="true">*</span></label>
+              <button class="checkout-input date-trigger" id="event-date" name="event-date" type="button" aria-expanded="false" aria-controls="event-calendar" aria-labelledby="event-date-label event-date-value" aria-describedby="event-date-error">
+                <span class="date-value" id="event-date-value">Select a date</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 15h1m3 0h1"/></svg>
+              </button>
               <span class="field-error" id="event-date-error"></span>
+              <div class="bakery-calendar" id="event-calendar" role="group" aria-label="Event dates" hidden>
+                <div class="calendar-header">
+                  <button type="button" id="event-previous-month" aria-label="Previous month">‹</button>
+                  <strong id="event-month" aria-live="polite"></strong>
+                  <button type="button" id="event-next-month" aria-label="Next month">›</button>
+                </div>
+                <div class="weekdays" aria-hidden="true">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div class="calendar-days" id="event-days"></div>
+              </div>
             </div>
             <div class="checkout-field">
               <label for="guest-count">Approximate Guest Count <span class="required" aria-hidden="true">*</span></label>
@@ -305,9 +318,8 @@
             <p>Tell us what you're looking for, and let's bring your vision to life.</p>
             <small><span class="required" aria-hidden="true">*</span> Required &middot; All other fields are optional</small>
           </div>
-          <fieldset class="choices" aria-describedby="products-help products-error">
+          <fieldset class="choices" aria-describedby="products-error">
             <legend>Products Needed <span class="required" aria-hidden="true">*</span></legend>
-            <p class="field-help" id="products-help">Select all that apply. You can customize each selection below.</p>
             <div class="method-cards product-cards">
               <label>
                 <img src="assets/products/cakes.svg" alt="" width="74" height="74" loading="lazy">
@@ -350,7 +362,7 @@
                 <input type="checkbox" name="products" value="cutting" aria-controls="cutting-details" aria-describedby="products-error">
               </label>
               <label>
-                <img src="assets/products/macarons.svg" alt="" width="74" height="74" loading="lazy">
+                <img src="assets/products/other-event-desserts.svg" alt="" width="74" height="74" loading="lazy">
                 Other Event Desserts
                 <input type="checkbox" name="products" value="other" aria-controls="other-details" aria-describedby="products-error">
               </label>
@@ -664,8 +676,8 @@
               </svg>
               <span>Drop photos here or <strong>browse files</strong></span>
             </label>
+            <div class="field-error" id="photo-status" role="status"></div>
             <div id="previews" class="photo-list"></div>
-            <div id="photo-status" role="status"></div>
           </div>
         </section>
 
@@ -724,13 +736,12 @@
           <div class="checkout-grid">
             <div class="date-field">
               <label for="date-trigger"><span id="date-label">Requested Pickup / Delivery Date</span> <span class="required" aria-hidden="true">*</span></label>
-              <button class="checkout-input" id="date-trigger" type="button" aria-expanded="false" aria-controls="calendar" aria-labelledby="date-label date-value" aria-describedby="date-help date-error">
-                <span id="date-value">Select a date</span>
+              <button class="checkout-input date-trigger" id="date-trigger" name="date" type="button" aria-expanded="false" aria-controls="calendar" aria-labelledby="date-label date-value" aria-describedby="date-error">
+                <span class="date-value" id="date-value">Select a date</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 15h1m3 0h1"/></svg>
               </button>
-              <p class="field-help" id="date-help">Choose a date separately from your event. Sundays, Mondays, and Christmas Day are unavailable.</p>
               <span class="field-error" id="date-error"></span>
-              <div id="calendar" role="group" aria-label="Available dates" hidden>
+              <div class="bakery-calendar" id="calendar" role="group" aria-label="Available dates" hidden>
                 <div class="calendar-header">
                   <button type="button" id="previous-month" aria-label="Previous month">‹</button>
                   <strong id="month" aria-live="polite"></strong>
@@ -739,7 +750,7 @@
                 <div class="weekdays" aria-hidden="true">
                   <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
                 </div>
-                <div id="days"></div>
+                <div class="calendar-days" id="days"></div>
               </div>
             </div>
             <div class="checkout-field">
@@ -880,9 +891,9 @@
           <circle cx="24" cy="24" r="21" fill="#e8e2fc"/>
           <path d="m14 24 7 7 13-15" fill="none" stroke="#534b91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <h3>Inquiry Preview Complete</h3>
-        <p>Your details passed all checks. This is a preview, so nothing was sent to the bakery and no date was reserved.</p>
-        <button type="button" id="inquiry-edit">Review your answers</button>
+        <h3>Something Sweet Is in the Works!</h3>
+        <p>Thank you for considering Sweet Elevation Bakery to be part of your special occasion! We've received your inquiry and can't wait to learn more about your celebration.</p>
+
       </div>
     </section>
   </main>

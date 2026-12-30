@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200">
+  <title>Question mark cookie with lavender icing and sprinkles</title>
+  <defs>
+    <linearGradient id="cookie" x2=".15" y2="1">
+      <stop stop-color="#ffe3a0"/><stop offset=".52" stop-color="#f2ad60"/><stop offset="1" stop-color="#c07639"/>
+    </linearGradient>
+    <linearGradient id="icing" x1=".3" x2=".65" y2="1">
+      <stop stop-color="#e0ceff"/><stop offset=".5" stop-color="#b9a0e7"/><stop offset="1" stop-color="#9570c6"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#79412c" stop-opacity=".24"/><stop offset="1" stop-color="#79412c" stop-opacity="0"/>
+    </radialGradient>
+    <path id="mark" d="M32 30C34 4 69 5 69 29C69 45 50 42 50 57"/>
+    <path id="star" d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8" fill="#ffca75"/>
+  </defs>
+  <ellipse cx="50" cy="92" rx="27" ry="5" fill="url(#shadow)"/>
+  <g stroke-linecap="round">
+    <g fill="none">
+      <use href="#mark" transform="translate(0 4)" stroke="#bb7039" stroke-width="21"/>
+      <use href="#mark" transform="translate(0 2)" stroke="url(#cookie)" stroke-width="22"/>
+      <use href="#mark" stroke="#ffdc99" stroke-width="21"/>
+      <use href="#mark" stroke="url(#icing)" stroke-width="17"/>
+      <path d="M27 29Q29 12 48 10M62 38Q49 44 46 51" stroke="#fff4ff" stroke-width="2" opacity=".72"/>
+    </g>
+    <circle cx="50" cy="81" r="10.5" fill="url(#cookie)" stroke="#ca8142"/>
+    <circle cx="50" cy="78" r="10.5" fill="#ffde9a"/>
+    <circle cx="50" cy="78" r="8.4" fill="url(#icing)"/>
+    <path d="M45 77q1-4 5-4" fill="none" stroke="#fff5ff" stroke-width="2"/>
+    <g stroke-width="2.7">
+      <path d="M33 29l3-2m19-16 3 3m10 18-4 1M49 53l4 2" stroke="#fff2ac"/>
+      <path d="M38 16l2 3m31 2-3 2M55 42l3 3M53 78l-3 3" stroke="#ff947e"/>
+      <path d="M48 16l3 1m21 19-3 2m-22 21 3 1" stroke="#fdf6ff"/>
+    </g>
+  </g>
+  <use href="#star" x="18" y="55"/><use href="#star" x="82" y="49"/>
+  <circle cx="28" cy="64" r="2.6" fill="#ffb39e"/><circle cx="75" cy="62" r="2.3" fill="#b4a3da"/>
+</svg>

@@ -7,10 +7,10 @@
   <meta name="description" content="Review your custom treats and choose local pickup or delivery at Sweet Elevation Bakery.">
   <meta name="theme-color" content="#b6afe0">
   <link rel="preload" href="assets/landing/spicy-rice.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=terms1">
+  <link rel="stylesheet" href="style.css?v=forms2">
   <script src="cart.js?v=checkout2" defer></script>
-  <script src="fulfillment-calendar.js" defer></script>
-  <script src="checkout.js?v=shared1" defer></script>
+  <script src="fulfillment-calendar.js?v=forms2" defer></script>
+  <script src="checkout.js?v=forms2" defer></script>
 </head>
 <body>
   <header class="catalog-header">
@@ -94,12 +94,12 @@
         <div id="method-fields" hidden>
           <div class="date-field">
             <label for="date-trigger"><span id="date-label"></span> <span class="required" aria-hidden="true">*</span></label>
-            <button class="checkout-input" id="date-trigger" type="button" aria-expanded="false" aria-controls="calendar" aria-labelledby="date-label date-value" aria-describedby="date-error">
-              <span id="date-value">Select a date</span>
+            <button class="checkout-input date-trigger" id="date-trigger" type="button" aria-expanded="false" aria-controls="calendar" aria-labelledby="date-label date-value" aria-describedby="date-error">
+              <span class="date-value" id="date-value">Select a date</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 15h1m3 0h1"/></svg>
             </button>
             <span class="field-error" id="date-error"></span>
-            <div id="calendar" role="group" aria-label="Available dates" hidden>
+            <div class="bakery-calendar" id="calendar" role="group" aria-label="Available dates" hidden>
               <div class="calendar-header">
                 <button type="button" id="previous-month" aria-label="Previous month">‹</button>
                 <strong id="month" aria-live="polite"></strong>
@@ -108,7 +108,7 @@
               <div class="weekdays" aria-hidden="true">
                 <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
               </div>
-              <div id="days"></div>
+              <div class="calendar-days" id="days"></div>
             </div>
           </div>
           <fieldset class="choices" id="delivery-address" hidden disabled>
