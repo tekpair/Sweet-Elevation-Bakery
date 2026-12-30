@@ -3,8 +3,7 @@
   const $ = selector => document.querySelector(selector);
   const params = new URLSearchParams(location.search);
   const { sessions, favorites, preview, gallery } = bakeryClasses;
-  const local = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-  const sample = local && params.get('preview') !== 'off' && preview && !sessions.length;
+  const sample = preview && !sessions.length;
   const classes = sample ? [preview] : sessions.filter(c => Number.isFinite(Date.parse(c.start)))
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
   const format = new Intl.DateTimeFormat('en-US', {
@@ -31,7 +30,7 @@
     const state = past(c) ? 'Ended' : started(c) ? 'In Progress' : c.spots <= 0 ? 'Sold Out' : c.spots <= 3 ? 'Almost Full' : 'Available';
     return `<span class="badge" data-state="${state}">${state}</span>`;
   };
-  const example = c => c === preview ? '<span class="sample">Class preview</span>' : '';
+  const example = c => c === preview ? '<span class="sample">Preview only</span>' : '';
   const icons = {
     calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
@@ -123,7 +122,11 @@
         $('#topic').showModal();
       };
     });
+    const single = favorites.length <= 1;
+    $('.slider .previous').hidden = $('.slider .next').hidden = single;
+    if (single) $('.slider').removeAttribute('aria-roledescription');
     function slide(direction) {
+      if (single) return;
       const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
       const max = track.scrollWidth - track.clientWidth;
       if (direction > 0 && track.scrollLeft >= max - 1) track.scrollLeft = 0;
@@ -149,7 +152,7 @@
       });
     } else {
       if (!gallery.length) {
-        history.innerHTML = '<p>Class photos coming soon!</p>';
+        history.innerHTML = '<div class="memory blank" aria-hidden="true"></div>'.repeat(3);
         return;
       }
       history.innerHTML = gallery.map((src, i) => `<button type="button" class="memory" aria-label="View Gallery, image ${i + 1}">${image(src)}</button>`).join('');

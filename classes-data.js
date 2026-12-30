@@ -7,11 +7,11 @@ const bakeryClasses = {
   location: "356 Troy Schenectady Rd, Latham, NY 12110",
   sessions: [],
 
-  // One local-only example. Set preview to null to remove it.
+  // Show one example on the site until there is a real session. Set preview to null to remove it.
   preview: {
     id: "floral-cookies",
     topic: "cookies",
-    title: "Floral Cookie Decorating",
+    title: "Cookie Decorating",
     start: null,
     minutes: 120,
     price: 55,
@@ -35,47 +35,12 @@ const bakeryClasses = {
     {
       id: "cookies",
       title: "Cookie Decorating",
-      image: "assets/classes/cookies.svg",
+      image: "assets/classes/icing.svg",
       intro: "Turn simple sugar cookies into tiny works of art with royal icing.",
       more: "Get a feel for icing consistency, practice smooth outlines and learn how to fill shapes and add fine details."
-    },
-    {
-      id: "vintage",
-      title: "Vintage Cake Decorating",
-      image: "assets/classes/vintage.svg",
-      intro: "Give your cake a vintage touch with swags, shells and ruffles.",
-      more: "Learn to space delicate garlands evenly, layer piped borders and finish your cake with a flourish."
-    },
-    {
-      id: "piping",
-      title: "Buttercream Piping",
-      image: "assets/products/mini-cakes.svg",
-      intro: "Practice the swirls and rosettes that make a cupcake stand out.",
-      more: "Try different tips and see how a small change in angle or pressure can turn a swirl into a flower."
-    },
-    {
-      id: "macarons",
-      title: "French Macaron Demonstrations",
-      image: "assets/products/macarons.svg",
-      intro: "See how delicate shells and creamy fillings come together.",
-      more: "Watch the process from whipping meringue to folding the batter. Learn the visual cues for piping, baking and pairing shells."
-    },
-    {
-      id: "seasonal",
-      title: "Seasonal & Holiday Classes",
-      image: "assets/landing/holiday-cookies.svg",
-      intro: "Celebrate the season with festive colors and playful designs.",
-      more: "Each seasonal class brings a fresh set of designs, with decorating ideas you can use for your own holiday table."
-    },
-    {
-      id: "beginner",
-      title: "Beginner Cake Decorating",
-      image: "assets/products/sugar-free.svg",
-      intro: "Start with the basics for smooth sides and a beautiful finish.",
-      more: "Learn how to stack layers, apply a crumb coat and make the first pass with a cake scraper."
     }
   ],
 
-  // Illustrated spaces for the gallery until the first real class has ended.
-  gallery: ["assets/about/family.svg", "assets/about/sweet-elevation.svg", "assets/about/cake-placid.svg"]
+  // Add photo paths here to replace the white spaces in A Look Back.
+  gallery: []
 };

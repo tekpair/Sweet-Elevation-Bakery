@@ -6,7 +6,8 @@
   text-align: center;
   color: var(--navy);
 }
-.classes [hidden], .classes :empty.class-grid { display: none; }
+.classes [hidden] { display: none !important; }
+.classes :empty.class-grid { display: none; }
 .classes :is(h1, h2, h3) {
   margin: 0;
   font: 400 clamp(32px, 3.2vw, 46px)/1.14 "Spicy Rice", Georgia, serif;
@@ -50,9 +51,8 @@
 .classes .wave { bottom: -1px; height: var(--wave); }
 .classes .wave-top { top: -1px; bottom: auto; scale: 1 -1; animation-direction: reverse; animation-duration: 63s; }
 .class-hero { margin: 0; padding: clamp(23px, 2.3vw, 38px) 5% calc(var(--wave) + 23px); }
-.class-hero img { width: min(93%, clamp(300px, 28vw, 420px)); }
-.accent, .availability, .sample { font-size: 13px; color: var(--violet); font-weight: 700; }
-.accent { display: block; margin: 17px auto 9px; letter-spacing: .16em; text-transform: uppercase; }
+.class-hero img { margin-bottom: 18px; width: min(93%, clamp(300px, 28vw, 420px)); }
+.availability, .sample { font-size: 13px; color: var(--violet); font-weight: 700; }
 .class-hero h1 { font-size: clamp(36px, 4.4vw, 68px); }
 .class-hero p { max-width: 44em; }
 .upcoming, .past { margin-block: calc(var(--space) * .68) var(--space); }
@@ -154,6 +154,13 @@
   padding: 5px 0;
 }
 .favorite { flex: 0 0 calc((100% - (var(--count) - 1) * var(--gap)) / var(--count)); scroll-snap-align: start; }
+.slider:has(.favorite:only-child) { display: block; max-width: 700px; }
+.favorite:only-child { flex-basis: 100%; }
+@media (min-width: 761px) {
+  .favorite:only-child { flex-direction: row-reverse; align-items: center; }
+  .favorite:only-child .art { width: 40%; height: 202px; }
+  .favorite:only-child .card-body { padding: 12px 24px; }
+}
 .favorite .art { height: clamp(155px, 14.5vw, 208px); }
 .favorite:nth-child(3n+1) .art, .thumbs .art:nth-child(2) { background-color: #ffd1bc; }
 .favorite:nth-child(3n) .art, .thumbs .art:nth-child(3) { background-color: #f6deab; }
@@ -161,12 +168,11 @@
 .availability { display: block; margin-bottom: 7px; }
 .card-body p { margin: 10px 0 22px; }
 .card-body > .pill { align-self: center; margin-top: auto; }
-#past article, .classes .memory, .classes .main-photo, .classes .thumbs button { cursor: zoom-in; }
+#past article, .classes button.memory, .classes .main-photo, .classes .thumbs button { cursor: zoom-in; }
+.memory.blank { background: #fff; }
 .browse-photos { grid-column: 1/-1; justify-self: center; }
 .classes .memory { position: relative; aspect-ratio: 1.42; overflow: hidden; border-radius: var(--round); }
-.private { margin-bottom: var(--space); border-top: 1px solid #dbb4ac; padding-top: var(--space); }
-.private .pill, #confirmation .pill, .missing .pill { margin-top: 24px; }
-.private small { display: block; margin-top: 9px; font-size: 14px; color: #504863; }
+#confirmation .pill, .missing .pill { margin-top: 24px; }
 
 /* Details and gallery */
 .detail-top { padding: 28px 0 calc(var(--wave) + 34px); text-align: left; }
@@ -244,7 +250,6 @@ body:has(.classes dialog[open]) { overflow: hidden; }
   .track { scroll-behavior: smooth; }
   .illustration::before, .illustration::after { animation: twinkle 3s ease-in-out infinite alternate; }
   .illustration::after { animation-delay: -2s; }
-  .class-hero img:hover { animation: pop .68s ease-in-out; }
   .classes dialog[open], #confirmation:not([hidden]) { animation: appear .2s ease-out; }
   @media (hover: hover) {
     .favorite:hover, .class-card:hover { transform: translateY(-3px); }
@@ -274,6 +279,7 @@ body:has(.classes dialog[open]) { overflow: hidden; }
   .class-card:only-child { display: flex; max-width: 455px; }
   .class-card:only-child .art { aspect-ratio: 1.6; min-height: 0; }
   .class-card:only-child .card-body { padding: 18px 9px 10px; }
+  .slider:has(.favorite:only-child) { max-width: 395px; }
   .slider { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
   .track { grid-area: 1/1/2/3; }
   .slider .previous { justify-self: end; }
@@ -290,9 +296,8 @@ body:has(.classes dialog[open]) { overflow: hidden; }
   .class-grid:not(:has(.class-card)) { gap: 19px 8px; }
   .classes .memory { aspect-ratio: .75; border-radius: 14px; }
   .track { --count: 1; }
-  .slider { max-width: 395px; }
+
   .favorite .art { height: 180px; }
-  .accent { font-size: 12px; letter-spacing: .12em; }
   .classes h2 { font-size: 30px; }
   .classes .class-hero h1 { font-size: clamp(32px, 8vw, 40px); }
   .class-hero img { max-width: 270px; }
