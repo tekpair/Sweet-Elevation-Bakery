@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class Details | Sweet Elevation Bakery</title>
+  <meta name="description" content="See class details, decorating techniques, included supplies and reservation information at Sweet Elevation Bakery.">
+  <meta name="theme-color" content="#b6afe0">
+  <link rel="preload" href="assets/landing/spicy-rice.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=forms2">
+  <link rel="stylesheet" href="classes.css?v=1">
+  <script src="cart.js?v=checkout2" defer></script>
+  <script src="classes-data.js" defer></script>
+  <script src="classes.js?v=1" defer></script>
+</head>
+<body>
+  <header class="catalog-header">
+    <a class="brand" href="index.html"><img src="assets/landing/logo.webp" width="485" height="184" alt="Sweet Elevation Bakery"></a>
+    <nav aria-label="Main">
+      <a href="get-a-quote.html">Get a Quote</a>
+      <a href="events.html">Events</a>
+      <a href="classes.html" aria-current="page">Classes</a>
+      <a href="https://sweetelevationbakery.com/wholesale/">Wholesale</a>
+      <a href="about-us.html">About Us</a>
+      <a href="https://www.facebook.com/sweetelevationbakery/photos_albums">Portfolio</a>
+      <a href="https://sweetelevationbakery.com/charcuterie/">Charcuterie</a>
+    </nav>
+    <div class="actions">
+      <a href="https://maps.google.com/?q=356+Troy+Schenectady+Rd+Latham+NY+12110" aria-label="Find our bakery in Latham" title="Get directions">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a8 8 0 0 0-8 8c0 5.4 8 14 8 14s8-8.6 8-14a8 8 0 0 0-8-8m0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg>
+      </a>
+      <button class="cart-open" type="button" aria-label="Open cart" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M1 3h3l3 13h13M5 6h17l-2.6 7H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M5 6h17l-2.6 7H6.5Z"/><circle cx="8" cy="20" r="2"/><circle cx="19" cy="20" r="2"/>
+        </svg>
+        <span class="cart-count" hidden></span>
+      </button>
+    </div>
+  </header>
+  <main class="classes">
+    <div class="detail-top wash">
+      <div class="wrap">
+        <a href="classes.html" class="back">← All Classes</a>
+        <div id="details"></div>
+      </div>
+      <svg class="wave" viewBox="0 0 2282 60" preserveAspectRatio="none" aria-hidden="true">
+        <path id="scallops" d="M0 32C30 32 72 -23 150 22S238 5 298 32S365 5 420 28S502 10 570 31S660 6 720 30S793 5 850 30S924 5 982 29S1056 -16 1112 23Q1128 32 1141 32V60H0Z"/>
+        <use href="#scallops" x="1141"/>
+      </svg>
+    </div>
+    <div class="wrap details-body">
+      <div id="class-info"></div>
+      <section id="reservation" class="panel" aria-labelledby="reserve-title" hidden>
+        <h2 id="reserve-title" tabindex="-1">Reserve Your Spot</h2>
+        <p>Preview only. Your information stays on this page. No seats will be booked and no payment will be taken.</p>
+        <form id="reservation-form" novalidate>
+          <div class="inputs">
+            <label>Full Name <span class="required">*</span>
+              <input class="checkout-input" type="text" name="fullName" autocomplete="name" required>
+            </label>
+            <label>Email Address <span class="required">*</span>
+              <input class="checkout-input" type="email" name="email" autocomplete="email" required>
+            </label>
+            <label>Phone Number <span class="required">*</span>
+              <input class="checkout-input" type="tel" name="phone" autocomplete="tel" required>
+            </label>
+            <label>Number of Participants <span class="required">*</span>
+              <input class="checkout-input" type="number" name="quantity" value="1" min="1" step="1" required>
+            </label>
+            <fieldset class="wide">
+              <legend>Participant Names <span class="required">*</span></legend>
+              <div class="names"></div>
+            </fieldset>
+            <label class="wide">Additional Information <span class="optional">(optional)</span>
+              <textarea class="checkout-input" name="notes" rows="3"></textarea>
+            </label>
+            <label class="wide acknowledgment">
+              <input type="checkbox" name="agreement" required>
+              <span>I have read and agree to the <a href="#policies">Class Policies</a>. <span class="required">*</span></span>
+            </label>
+          </div>
+          <aside class="summary">
+            <h3>Order Summary</h3>
+            <p id="selected-class"></p>
+            <dl aria-live="polite">
+              <div><dt>Participants</dt><dd id="headcount"></dd></div>
+              <div><dt>Price per person</dt><dd id="rate"></dd></div>
+              <div><dt>Total</dt><dd id="total"></dd></div>
+            </dl>
+            <button type="submit" class="pill">Preview Reservation</button>
+          </aside>
+        </form>
+      </section>
+      <section id="confirmation" class="panel" tabindex="-1" hidden>
+        <svg viewBox="0 0 48 48" width="52" aria-hidden="true"><circle fill="#e9e3fa" cx="24" cy="24" r="24"/><path d="m13 24 8 8 14-16" fill="none" stroke="#534b91" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2>Reservation Preview Complete</h2>
+        <p id="result"></p>
+        <p>No reservation was sent or saved, and no payment was taken.</p>
+        <a class="pill" href="classes.html">Back to Classes</a>
+      </section>
+    </div>
+    <dialog id="gallery" aria-labelledby="photo-title">
+      <button type="button" class="round close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      <h2 id="photo-title"></h2>
+      <div class="slides">
+        <button type="button" class="round previous" aria-label="Previous photo" aria-controls="large-photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="art"><img id="large-photo" alt=""></div>
+        <button type="button" class="round next" aria-label="Next photo" aria-controls="large-photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <span id="position" aria-live="polite"></span>
+    </dialog>
+  </main>
+  <footer>
+    <svg class="footer-wave" viewBox="0 0 1240 60" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="currentColor" d="M0 33C65 33 93 2 155 2S247 46 310 46S404 12 465 12S550 52 620 52S712 6 775 6S873 44 930 44S1023 2 1085 2S1176 36 1240 36V0H0Z"/>
+    </svg>
+    <div class="footer-inner">
+      <a class="footer-brand" href="index.html" aria-label="Sweet Elevation Bakery home">
+        <img src="assets/landing/logo.webp" width="485" height="184" alt="Sweet Elevation Bakery">
+      </a>
+      <p class="footer-credit">Website designed by <a href="https://www.tekpair.com/webdesign">Tekpair</a></p>
+      <div class="footer-main">
+        <div class="footer-links" role="navigation" aria-label="Footer">
+          <a href="get-a-quote.html">Get a Quote</a>
+          <a href="events.html">Events</a>
+          <a href="classes.html">Classes</a>
+          <a href="https://sweetelevationbakery.com/wholesale/">Wholesale</a>
+          <a href="about-us.html">About Us</a>
+          <a href="https://www.facebook.com/sweetelevationbakery/photos_albums">Portfolio</a>
+          <a href="https://sweetelevationbakery.com/charcuterie/">Charcuterie</a>
+          <a href="https://maps.google.com/?q=356+Troy+Schenectady+Rd+Latham+NY+12110">Directions</a>
+        </div>
+        <a class="footer-call" href="tel:+15188180010">
+          <span>Have something sweet in mind?</span>
+          Let’s talk
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-details">
+          <div class="policies">
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="https://sweetelevationbakery.com/privacy/">Privacy Policy</a>
+          </div>
+          <div class="contact">
+            <span>© 2026 Sweet Elevation Bakery</span>
+            <a href="https://maps.google.com/?q=356+Troy+Schenectady+Rd+Latham+NY+12110">356 Troy Schenectady Rd, Latham, NY</a>
+            <a href="tel:+15188180010">(518) 818-0010</a>
+          </div>
+        </div>
+        <div class="socials">
+          <a href="https://www.facebook.com/sweetelevationbakery" aria-label="Facebook">
+            <svg viewBox="0 0 500 500" fill="currentColor" aria-hidden="true">
+              <path d="m500,250C500,111.93,388.07,0,250,0S0,111.93,0,250c0,117.24,80.72,215.62,189.61,242.64v-166.24h-51.55v-76.4h51.55v-32.92c0-85.09,38.51-124.53,122.05-124.53,15.84,0,43.17,3.11,54.35,6.21v69.25c-5.9-.62-16.15-.93-28.88-.93-40.99,0-56.83,15.53-56.83,55.9v27.02h81.66l-14.03,76.4h-67.63v171.77c123.77-14.95,219.7-120.35,219.7-248.17Z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/sweetelevationbakery/" aria-label="Instagram">
+            <img src="assets/landing/instagram.webp" width="160" height="160" alt="">
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

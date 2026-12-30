@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 216" stroke-linecap="round" stroke-linejoin="round">
+  <title>Rose buttercream cake with piped garlands and cherries</title>
+  <defs>
+    <linearGradient id="pink"><stop stop-color="#d86877"/><stop offset=".26" stop-color="#ffc7bd"/><stop offset=".62" stop-color="#ffa699"/><stop offset="1" stop-color="#d55265"/></linearGradient>
+    <linearGradient id="stand"><stop stop-color="#554f99"/><stop offset=".39" stop-color="#b9aff1"/><stop offset="1" stop-color="#7769bb"/></linearGradient>
+    <radialGradient id="cherry" cx=".3" cy=".27" r=".81"><stop stop-color="#ffe3d5"/><stop stop-color="#fd4553" offset=".37"/><stop stop-color="#a11c39" offset="1"/></radialGradient>
+    <radialGradient id="cream" cx=".34" cy=".2" r=".83"><stop stop-color="#fff"/><stop stop-color="#fff8e9" offset=".65"/><stop stop-color="#efa17c" offset="1"/></radialGradient>
+    <g id="tuft">
+      <path d="M-10 1C-12-5-2-7-4-12C4-11 10-5 10 1Q9 9-1 9Q-10 9-10 1" fill="url(#cream)"/>
+      <path d="M-8 1Q-3 0 0-5M-5 6Q3 4 5-1" stroke="#f0b493" stroke-width="1.6" fill="none"/>
+    </g>
+    <g id="fruit">
+      <circle r="10" fill="url(#cherry)"/>
+      <path fill="none" stroke="#87394b" stroke-width="2.2" d="M0-7q1-11 10-17"/>
+      <ellipse cx="-4" cy="-4" rx="2.7" ry="1.8" fill="#fff"/>
+    </g>
+    <g id="trim"><use href="#tuft" x="67.0" y="0.0"/><use href="#tuft" x="68.1" y="3.8"/><use href="#tuft" x="71.6" y="7.4"/><use href="#tuft" x="77.1" y="10.9"/><use href="#tuft" x="84.8" y="14.1"/><use href="#tuft" x="94.2" y="17.0"/><use href="#tuft" x="105.3" y="19.4"/><use href="#tuft" x="117.8" y="21.4"/><use href="#tuft" x="131.3" y="22.8"/><use href="#tuft" x="145.5" y="23.7"/><use href="#tuft" x="160.0" y="24.0"/><use href="#tuft" x="174.5" y="23.7"/><use href="#tuft" x="188.7" y="22.8"/><use href="#tuft" x="202.2" y="21.4"/><use href="#tuft" x="214.7" y="19.4"/><use href="#tuft" x="225.8" y="17.0"/><use href="#tuft" x="235.2" y="14.1"/><use href="#tuft" x="242.9" y="10.9"/><use href="#tuft" x="248.4" y="7.4"/><use href="#tuft" x="251.9" y="3.8"/><use href="#tuft" x="253.0" y="0.0"/></g>
+    <g id="swag"><path d="M66 66C75 99 90 110 103 79Q126 125 160 84Q194 125 217 79C230 110 245 99 254 66" fill="none" /></g>
+  </defs>
+  <ellipse cx="160" cy="199" rx="94" ry="10" fill="#7763ac" opacity=".16"/>
+  <path fill="url(#stand)" d="M140 148H180Q172 181 210 188Q238 203 160 203T110 188Q148 181 140 148"/>
+  <path fill="url(#stand)" d="M40 134H280V143C277 177 43 177 40 143Z"/>
+  <ellipse cx="160" cy="134" rx="120" ry="28" fill="#c7bdf3"/>
+  <path fill="url(#pink)" d="M65 54H255V130C254 162 66 162 65 130Z"/>
+  <ellipse cx="160" cy="53" rx="96" ry="27" fill="#ffd4c8"/>
+  <use href="#swag" stroke="#be505b" opacity=".5" stroke-width="9" y="4"/>
+  <use href="#swag" stroke="#fff5dd" stroke-width="6"/>
+  <use href="#swag" stroke="#fff4d9" stroke-width="3" y="13"/>
+  <use href="#trim" y="130"/>
+  <use href="#trim" y="54"/>
+  <use href="#fruit" x="75" y="45"/><use href="#fruit" x="105" y="58"/><use href="#fruit" x="154" y="62"/><use href="#fruit" x="204" y="58"/><use href="#fruit" x="243" y="45"/>
+  <path d="M33 52q1 11 9 12q-8 2-9 12q-1-10-9-12q8-1 9-12M281 88q2 10 9 12q-7 2-9 12q-1-10-9-12q8-2 9-12" fill="white"/>
+</svg>
