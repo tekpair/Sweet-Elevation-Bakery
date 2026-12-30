@@ -148,7 +148,6 @@ const cakeCart = (() => {
     const { 'Cake Size': size, 'Total Servings': servings, ...fields } = item.fields;
     const description = size + ' · ' + servings + (servings === '1' ? ' serving' : ' servings');
     card.querySelector('p').textContent = description;
-    card.querySelector('details').open = container === summary || index === 0;
     const values = card.querySelector('dl');
     for (const [name, value] of Object.entries(fields)) {
       const label = document.createElement('dt');
