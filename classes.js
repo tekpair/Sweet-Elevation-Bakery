@@ -2,9 +2,8 @@
 (() => {
   const $ = selector => document.querySelector(selector);
   const params = new URLSearchParams(location.search);
-  const { sessions, favorites, preview, gallery } = bakeryClasses;
-  const sample = preview && !sessions.length;
-  const classes = sample ? [preview] : sessions.filter(c => Number.isFinite(Date.parse(c.start)))
+  const { sessions, favorites, gallery } = bakeryClasses;
+  const classes = sessions.filter(c => Number.isFinite(Date.parse(c.start)))
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
   const format = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric',
@@ -15,7 +14,7 @@
   const end = c => Date.parse(c.start) + c.minutes * 60000;
   const past = c => end(c) <= Date.now();
   const started = c => Date.parse(c.start) <= Date.now();
-  const date = c => c.start ? format.format(new Date(c.start)) : 'Date & time to be announced';
+  const date = c => format.format(new Date(c.start));
   function duration(c) {
     const hours = Math.floor(c.minutes / 60);
     const minutes = c.minutes % 60;
@@ -30,7 +29,6 @@
     const state = past(c) ? 'Ended' : started(c) ? 'In Progress' : c.spots <= 0 ? 'Sold Out' : c.spots <= 3 ? 'Almost Full' : 'Available';
     return `<span class="badge" data-state="${state}">${state}</span>`;
   };
-  const example = c => c === preview ? '<span class="sample">Preview only</span>' : '';
   const icons = {
     calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
@@ -80,7 +78,7 @@
     return `<article class="panel class-card">
       <div class="art">${image(photos(c)[0])}</div>
       <div class="card-body">
-        <div class="badges">${status(c)}${example(c)}</div>
+        <div class="badges">${status(c)}</div>
         <h3>${esc(c.title)}</h3>
         <ul class="facts">
           ${fact('calendar', date(c))}${fact('clock', duration(c))}${fact('people', spots(c))}
@@ -96,8 +94,10 @@
     const upcoming = classes.filter(c => !past(c));
     const previous = classes.filter(past).reverse();
     $('#upcoming').innerHTML = upcoming.map(upcomingCard).join('');
+    $('#upcoming').closest('section').hidden = upcoming.length === 0;
     $('#empty-calendar').hidden = upcoming.length > 0;
 
+    $('.favorites').hidden = favorites.length === 0;
     const track = $('#favorites');
     track.innerHTML = favorites.map(t => {
       const scheduled = upcoming.some(c => c.topic === t.id);
@@ -180,7 +180,7 @@
           `<button class="art" aria-label="Show image ${i+1}" aria-pressed="${!i}">${image(src)}</button>`).join('')}</div>
       </div>
       <div class="overview">
-        <div class="badges">${status(c)}${example(c)}</div>
+        <div class="badges">${status(c)}</div>
         <h1>${esc(c.title)}</h1><p>${esc(c.description)}</p>
         <ul class="facts">${fact('calendar', date(c))}${fact('clock', duration(c))}
           ${fact('pin', c.location || bakeryClasses.location)}

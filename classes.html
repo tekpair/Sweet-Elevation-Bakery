@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Baking &amp; Decorating Classes | Sweet Elevation Bakery</title>
+  <title>Decorating Classes | Sweet Elevation Bakery</title>
   <meta name="description" content="Explore hands-on cookie decorating classes at Sweet Elevation Bakery in Latham, NY.">
   <meta name="theme-color" content="#b6afe0">
   <link rel="preload" href="assets/landing/spicy-rice.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=forms2">
-  <link rel="stylesheet" href="classes.css?v=2">
+  <link rel="stylesheet" href="classes.css?v=3">
   <script src="cart.js?v=checkout2" defer></script>
-  <script src="classes-data.js?v=2" defer></script>
-  <script src="classes.js?v=2" defer></script>
+  <script src="classes-data.js?v=3" defer></script>
+  <script src="classes.js?v=3" defer></script>
 </head>
 <body>
   <header class="catalog-header">
@@ -41,7 +41,7 @@
   <main class="classes">
     <section class="class-hero wash cake-heading" aria-labelledby="classes-title">
       <img src="assets/classes/baking-tools.svg" width="548" height="280" alt="A whisk, rolling pin, mixing bowl, piping bag and freshly decorated treats">
-      <h1 id="classes-title">Baking &amp; Decorating Classes</h1>
+      <h1 id="classes-title">Decorating Classes</h1>
       <p>Whether you're a complete beginner or looking to sharpen your decorating skills, our hands-on classes are the perfect opportunity to learn something new, get creative, and leave with something delicious.</p>
       <svg class="wave" viewBox="0 0 2282 60" preserveAspectRatio="none" aria-hidden="true">
         <path id="scallops" d="M0 32C30 32 72 -23 150 22S238 5 298 32S365 5 420 28S502 10 570 31S660 6 720 30S793 5 850 30S924 5 982 29S1056 -16 1112 23Q1128 32 1141 32V60H0Z"/>
@@ -49,24 +49,26 @@
       </svg>
     </section>
 
-    <section class="upcoming wrap" aria-labelledby="upcoming-title">
-      <h2 id="upcoming-title">What's Coming Up?</h2>
-      <p>Grab your friends and reserve your spot for our next cookie decorating class!</p>
-      <div id="upcoming" class="class-grid"></div>
-      <div class="empty panel" id="empty-calendar">
+    <div class="schedule wrap">
+      <section hidden aria-labelledby="upcoming-title">
+        <h2 id="upcoming-title">What's Coming Up?</h2>
+        <p>Grab your friends and reserve your spot for our next cookie decorating class!</p>
+        <div id="upcoming" class="class-grid"></div>
+      </section>
+      <section class="empty panel" id="empty-calendar" aria-labelledby="calendar-title">
         <div class="illustration"><img src="assets/classes/icing.svg" alt="" width="296" height="204"></div>
         <div>
-          <h3>We're Cooking Up Something New!</h3>
+          <h2 id="calendar-title">We're Cooking Up Something New!</h2>
           <p>We're taking a little breather, but sweet things are in the works! Check back soon or follow us on social media for upcoming class dates.</p>
           <div class="follow">
             <a class="pill" href="https://www.facebook.com/sweetelevationbakery">Follow Us on Facebook</a>
             <a class="pill" href="https://www.instagram.com/sweetelevationbakery/">Follow Us on Instagram</a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <section class="wash favorites" aria-labelledby="favorites-title">
+    <section class="wash favorites" aria-labelledby="favorites-title" hidden>
       <svg class="wave wave-top" viewBox="0 0 2282 60" preserveAspectRatio="none" aria-hidden="true">
         <use href="#scallops"/>
         <use href="#scallops" x="1141"/>
@@ -85,7 +87,7 @@
 
     <section class="past wrap" aria-labelledby="past-title">
       <h2 id="past-title">A Look Back</h2>
-      <p>Take a look at some of the fun we've had decorating cookies in the bakery.</p>
+      <p>Take a look at some of the fun we've had decorating cookies.</p>
       <div id="past" class="class-grid"></div>
     </section>
 
