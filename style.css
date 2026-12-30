@@ -182,14 +182,14 @@ h1 {
   scrollbar-width: none;
 }
 #items::-webkit-scrollbar { display: none; }
-li {
+#items li {
   min-width: 0;
   flex: 0 0 calc(100% / var(--visible));
   scroll-snap-align: start;
   text-align: center;
   font: 400 clamp(16px, 1.72vw, 27px)/1.3 "Spicy Rice", Georgia, serif;
 }
-li img {
+#items li img {
   display: block;
   width: 80%;
   height: auto;
@@ -949,3 +949,26 @@ html:has(.cake-cart[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .method-cards label, .checkout-input, #submit-quote { transition: none; }
 }
+
+/* Terms & Conditions */
+.terms-page .cake-heading svg { display: block; margin: 8px auto 16px; }
+.terms-page h1 { text-wrap: balance; }
+.terms-content {
+  max-width: 70ch;
+  margin: auto;
+  padding-top: 24px;
+  border-top: 1px solid #ded6e7;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.terms-content h2 { font: 400 1.6em/1.25 "Spicy Rice", Georgia, serif; }
+.terms-content h3 { font-size: 1.15em; }
+.terms-content :is(h2, h3) { margin: 1.3em 0 .5em; }
+.terms-content :is(p, ul, ol) { margin: 0 0 1em; }
+.terms-content :is(ul, ol) { padding-left: 1.5em; }
+.terms-content li + li { margin-top: .4em; }
+.terms-content li::marker { color: #534b91; }
+.terms-content > :first-child { margin-top: 0; }
+.terms-content > :last-child { margin-bottom: 0; }
+.terms-placeholder { color: #625b78; text-align: center; }
