@@ -23,18 +23,19 @@
 }
 .about h2 em { display: inline-block; padding-right: .12em; color: var(--violet); }
 .peak-mark { display: block; }
-.about-hero, .story-end {
+.about-hero, .cream-band {
   position: relative;
   isolation: isolate;
   overflow: hidden;
 }
-.about .wave {
-  width: 100%;
-  bottom: -1px;
-  height: var(--wave-height);
-  animation: none;
+.about .wave { bottom: -1px; height: var(--wave-height); }
+.about .wave-top {
+  top: -1px;
+  bottom: auto;
+  scale: 1 -1;
+  animation-direction: reverse;
+  animation-duration: 64s;
 }
-.about-hero .wave { fill: var(--cream); }
 
 /* The mountain skyline and flowers stay in place when the portrait changes. */
 .about-hero {
@@ -130,15 +131,13 @@
 }
 
 /* Jennifer’s story */
-.story {
+.story { padding-block: var(--space); }
+.cream-band {
+  padding-block: calc(var(--wave-height) + var(--space) * .72);
   background: var(--cream);
-  padding-bottom: var(--space);
 }
-.story-end { padding-bottom: calc(var(--space) + var(--wave-height)); }
-.story + .story .story-row { border-top: 1px solid #eadfd7; }
 .story .snapshot { max-width: 410px; }
 .story-row {
-  padding-top: var(--space);
   width: min(86%, 1070px);
   margin: auto;
   display: grid;
