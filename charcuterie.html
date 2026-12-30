@@ -8,9 +8,8 @@
   <meta name="theme-color" content="#b6afe0">
   <link rel="preload" href="assets/landing/spicy-rice.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=forms2">
-  <link rel="stylesheet" href="charcuterie.css?v=1">
+  <link rel="stylesheet" href="charcuterie.css?v=2">
   <script src="cart.js?v=checkout2" defer></script>
-  <script src="charcuterie.js?v=1" defer></script>
 </head>
 <body>
   <header class="catalog-header">
@@ -40,30 +39,12 @@
   <main class="savory">
     <section class="savory-intro cake-heading" aria-labelledby="savory-title">
       <img src="assets/charcuterie/board.svg" width="1220" height="596" alt="A wooden board spilling over with cheeses, grapes, crackers, salami, figs, strawberries and honey">
-      <span>Cheese, Please!</span>
       <h1 id="savory-title">A Little Something <em>Savory.</em></h1>
       <p>We may be known for our sweets, but there's something savory happening inside our bakery, too! Meet Gouda Giggles Charcuterie, our in-house partner bringing beautifully handcrafted charcuterie creations to the Capital District.</p>
       <svg class="wave" viewBox="0 0 2282 60" preserveAspectRatio="none" aria-hidden="true">
         <path id="scallops" d="M0 32C30 32 72 -23 150 22S238 5 298 32S365 5 420 28S502 10 570 31S660 6 720 30S793 5 850 30S924 5 982 29S1056 -16 1112 23Q1128 32 1141 32V60H0Z"/>
         <use href="#scallops" x="1141"/>
       </svg>
-    </section>
-
-    <section class="partner" aria-labelledby="partner-title">
-      <!-- Upload partner files to assets/charcuterie/. Replace the entire src, including #...,
-           and add alt text. The first image is the photo, the second is the logo. -->
-      <div class="partner-images">
-        <img class="partner-photo" src="assets/charcuterie/board.svg#portrait" alt="">
-        <img class="partner-logo" src="assets/charcuterie/board.svg#badge" alt="">
-      </div>
-      <div>
-        <h2 id="partner-title">Meet <em>Gouda Giggles.</em></h2>
-        <p>Two small businesses, one delicious destination. Located right inside Sweet Elevation Bakery, Gouda Giggles Charcuterie specializes in beautifully curated boards, grazing tables, and interactive workshops. Whether you're planning an intimate gathering or a celebration for hundreds, they've got something gouda in store for you!</p>
-        <a class="visit" href="https://www.goudagiggles.com/" target="_blank" rel="noopener noreferrer">
-          Visit Gouda Giggles
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
-        </a>
-      </div>
     </section>
 
     <section class="offerings" aria-labelledby="offers-title">
@@ -94,30 +75,6 @@
         <use href="#scallops"/>
         <use href="#scallops" x="1141"/>
       </svg>
-    </section>
-
-    <section class="creations" aria-labelledby="gallery-title">
-      <h2 id="gallery-title">A Peek at Their Creations</h2>
-      <div class="carousel" aria-roledescription="carousel" role="group" aria-labelledby="gallery-title">
-        <button class="previous" type="button" aria-label="Previous photo" aria-controls="photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        <!-- Gallery. Replace the src and alt below. The lightbox uses these same files. -->
-        <div id="photos">
-          <button type="button" aria-label="Enlarge image 1" aria-haspopup="dialog"><img loading="lazy" src="assets/charcuterie/board.svg#photo-1" alt=""></button>
-          <button type="button" aria-label="Enlarge image 2" aria-haspopup="dialog"><img loading="lazy" src="assets/charcuterie/board.svg#photo-2" alt=""></button>
-          <button type="button" aria-label="Enlarge image 3" aria-haspopup="dialog"><img loading="lazy" src="assets/charcuterie/board.svg#photo-3" alt=""></button>
-          <button type="button" aria-label="Enlarge image 4" aria-haspopup="dialog"><img loading="lazy" src="assets/charcuterie/board.svg#photo-4" alt=""></button>
-          <button type="button" aria-label="Enlarge image 5" aria-haspopup="dialog"><img loading="lazy" src="assets/charcuterie/board.svg#photo-5" alt=""></button>
-          <button type="button" aria-label="Enlarge image 6" aria-haspopup="dialog"><img loading="lazy" src="assets/charcuterie/board.svg#photo-6" alt=""></button>
-        </div>
-        <button class="next" type="button" aria-label="Next photo" aria-controls="photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-      <dialog id="viewer" aria-label="Gouda Giggles gallery">
-        <button type="button" class="close" aria-label="Close gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
-        <button class="previous" type="button" aria-label="Previous photo" aria-controls="enlarged"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        <img id="enlarged" alt="">
-        <button class="next" type="button" aria-label="Next photo" aria-controls="enlarged"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        <span aria-live="polite"></span>
-      </dialog>
     </section>
 
     <section class="cheesy" aria-labelledby="cheesy-title">
