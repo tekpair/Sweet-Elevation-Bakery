@@ -452,6 +452,7 @@ footer :focus-visible { outline-color: var(--peach); }
   line-height: 1.45;
 }
 .text-field .field-help { flex: 1; }
+#allergen-notice { margin-top: 10px; font-size: 14px; }
 .choices { margin: 0; padding: 0; border: 0; min-width: 0; }
 .choices legend { padding: 0; }
 .option-grid:not([hidden]) {
@@ -905,8 +906,8 @@ html:has(.cake-cart[open]) { overflow: hidden; }
 .checkout-confirm { border-top: 1px solid #ded6e7; padding-top: 22px; }
 .terms { display: flex; gap: 10px; cursor: pointer; font-size: 15px; line-height: 1.5; }
 .terms input { margin: 3px 0 0; }
-.terms a { color: #534b91; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.terms a:hover { color: var(--navy); }
+.terms a, #allergen-notice a { color: #534b91; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.terms a:hover, #allergen-notice a:hover { color: var(--navy); }
 #submit-quote { margin: 22px 0 0; width: 100%; transition: background-color .2s; }
 #submit-quote:disabled { background: #e6e1ee; color: #625b78; cursor: not-allowed; }
 .checkout-page [aria-invalid="true"] { border-color: #9d3654; }

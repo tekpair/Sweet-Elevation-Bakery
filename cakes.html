@@ -7,7 +7,7 @@
   <meta name="description" content="Customize your Sweet Elevation cake with serving count, design details and inspiration photos.">
   <meta name="theme-color" content="#b6afe0">
   <link rel="preload" href="assets/landing/spicy-rice.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=terms1">
+  <link rel="stylesheet" href="style.css?v=allergy1">
   <script src="cart.js?v=checkout2" defer></script>
   <script src="cakes.js" defer></script>
 </head>
@@ -193,13 +193,14 @@
       <div class="text-field">
         <label for="dietary">Allergy &amp; Dietary <span class="required" aria-hidden="true">*</span></label>
         <p class="field-help" id="dietary-help">Select any applicable dietary preferences or accommodations.</p>
-        <select id="dietary" aria-describedby="dietary-help" name="Allergy &amp; Dietary" required>
+        <select id="dietary" aria-describedby="dietary-help allergen-notice" name="Allergy &amp; Dietary" required>
           <option value="">Select an option</option>
           <option>Not Applicable</option>
           <option>Gluten-Friendly</option>
           <option>Vegan-Friendly</option>
           <option>No-Egg Option</option>
         </select>
+        <p class="field-help" id="allergen-notice">Sweet Elevation Bakery is not an allergen-free facility. We take precautions, but cross-contamination can occur in our shared kitchen. <a href="terms.html#section-11" target="_blank" rel="noopener">Read our allergen policy here</a>.</p>
       </div>
       <div>
         <button class="add-cake" type="submit">
