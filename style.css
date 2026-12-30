@@ -953,6 +953,34 @@ html:has(.cake-cart[open]) { overflow: hidden; }
 /* Terms & Conditions */
 .terms-page .cake-heading svg { display: block; margin: 8px auto 16px; }
 .terms-page h1 { text-wrap: balance; }
+.terms-index { margin: 18px auto 0; text-align: left; max-width: 42rem; }
+.terms-index summary {
+  width: fit-content;
+  margin: auto;
+  padding: 10px 18px;
+  border-radius: 24px;
+  background: #eee9f9;
+  color: #534b91;
+  font-weight: 600;
+  cursor: pointer;
+}
+.terms-index summary:hover { color: var(--navy); }
+.terms-index div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.terms-index a {
+  display: flex;
+  gap: .5em;
+  padding: 9px 0;
+  border-bottom: 1px solid #ded6e7;
+}
+.terms-index a:first-child { grid-column: 1 / -1; font-weight: 600; }
+.terms-index a:hover { color: #534b91; text-decoration: underline; }
 .terms-content {
   max-width: 70ch;
   margin: auto;
@@ -962,13 +990,38 @@ html:has(.cake-cart[open]) { overflow: hidden; }
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
-.terms-content h2 { font: 400 1.6em/1.25 "Spicy Rice", Georgia, serif; }
-.terms-content h3 { font-size: 1.15em; }
-.terms-content :is(h2, h3) { margin: 1.3em 0 .5em; }
-.terms-content :is(p, ul, ol) { margin: 0 0 1em; }
-.terms-content :is(ul, ol) { padding-left: 1.5em; }
+.terms-content section { scroll-margin-top: 24px; margin-top: 2.25em; }
+.terms-content h2 {
+  margin: 0 0 .7em;
+  font: 400 1.45em/1.3 "Spicy Rice", Georgia, serif;
+  letter-spacing: .015em;
+  text-wrap: balance;
+}
+.terms-content h3 { font-size: 1.15em; margin: 1.3em 0 .5em; color: #534b91; }
+.terms-content :is(p, ul) { margin: 0 0 1em; }
+.terms-content ul { padding-left: 1.4em; }
 .terms-content li + li { margin-top: .4em; }
 .terms-content li::marker { color: #534b91; }
-.terms-content > :first-child { margin-top: 0; }
-.terms-content > :last-child { margin-bottom: 0; }
-.terms-placeholder { color: #625b78; text-align: center; }
+.terms-content section > :last-child { margin-bottom: 0; }
+.terms-content .payment-notice {
+  border-radius: 22px;
+  background: #eee9f9;
+  padding: clamp(16px, 2vw, 28px);
+}
+.terms-content .terms-signoff {
+  border-top: 1px solid #ded6e7;
+  margin: 2em 0 0;
+  padding-top: 1.25em;
+}
+@media (max-width: 700px) {
+  .terms-index div { grid-template-columns: minmax(0, 1fr); }
+  .terms-content h2 { font-size: 1.3em; }
+}
+@media print {
+  body:has(.terms-page), .terms-page { background: white; color: black; }
+  body:has(.terms-page) :is(header, footer, .terms-index, .cake-heading svg) { display: none; }
+  .terms-page { margin: 0; padding: 0; width: 100%; box-shadow: none; }
+  .terms-content { font-size: 11pt; max-width: none; line-height: 1.45; }
+  .terms-content :is(h2, h3) { break-after: avoid; }
+  .terms-content li, .terms-signoff { break-inside: avoid; }
+}
