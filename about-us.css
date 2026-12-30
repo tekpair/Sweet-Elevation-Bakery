@@ -7,7 +7,7 @@
 .about {
   --violet: #534b91;
   --wave-height: clamp(35px, 4.3vw, 70px);
-  --space: clamp(48px, 5.2vw, 86px);
+  --space: clamp(38px, 4.5vw, 72px);
   overflow: clip;
 }
 .about h1, .about h2 {
@@ -18,29 +18,23 @@
   text-wrap: balance;
 }
 .about h2 {
-  font-size: clamp(33px, 3.1vw, 46px);
+  font-size: clamp(31px, 2.9vw, 43px);
   line-height: 1.13;
 }
 .about h2 em { display: inline-block; padding-right: .12em; color: var(--violet); }
-.peak-mark {
-  display: block;
-  width: 90px;
-  color: var(--violet);
-  margin-bottom: 12px;
-}
-.about-hero, .cream-band {
+.peak-mark { display: block; }
+.about-hero, .story-end {
   position: relative;
   isolation: isolate;
   overflow: hidden;
 }
-.about .wave { bottom: -1px; height: var(--wave-height); }
-.about .wave-top {
-  top: -1px;
-  bottom: auto;
-  scale: 1 -1;
-  animation-direction: reverse;
-  animation-duration: 64s;
+.about .wave {
+  width: 100%;
+  bottom: -1px;
+  height: var(--wave-height);
+  animation: none;
 }
+.about-hero .wave { fill: var(--cream); }
 
 /* The mountain skyline and flowers stay in place when the portrait changes. */
 .about-hero {
@@ -95,28 +89,22 @@
   color: var(--cream);
 }
 .snapshot {
-  position: relative;
   width: 100%;
   min-width: 0;
-  transform: rotate(-2.2deg);
+  justify-self: center;
 }
 .portrait {
-  justify-self: center;
+  position: relative;
   width: 67%;
-  transform: rotate(2.4deg);
 }
 .photo-frame {
-  --rim: clamp(8px, .85vw, 13px);
-  position: relative;
   overflow: hidden;
-  border: var(--rim) solid #fffcf4;
-  border-radius: clamp(24px, 2.3vw, 38px);
-  background: #fffcf4;
-  box-shadow: 0 3px 1px #64341d10, 0 14px 31px #633f6b1c;
+  border-radius: 24px;
 }
 .portrait .photo-frame {
+  border: clamp(7px, .7vw, 11px) solid #fffcf4;
   border-radius: 50% 50% 17% 17% / 41% 41% 14% 14%;
-  box-shadow: 0 7px 0 #7562a14f, 0 20px 36px #45357628;
+  box-shadow: 0 12px 32px #45357621;
 }
 .photo-frame img {
   display: block;
@@ -133,32 +121,33 @@
 }
 .family .photo-frame img { aspect-ratio: 760 / 580; }
 .adirondacks .photo-frame img { aspect-ratio: 4 / 3; }
-.sparkles, .floating-heart, .flowers {
+.flowers {
   position: absolute;
   pointer-events: none;
-  user-select: none;
+  width: 48%;
+  right: -15%;
+  bottom: -5%;
 }
-.portrait .sparkles { width: 19%; top: 8%; right: -6%; }
-.heart-one { width: 20%; top: 19%; left: -15%; transform: rotate(-26deg); }
-.heart-two { width: 11%; top: 11%; left: 4%; transform: rotate(12deg); }
-.flowers { width: 61%; right: -22%; bottom: -6%; transform: rotate(-5deg); }
 
-/* Story photographs */
-.story { padding: var(--space) 0; }
-.cream-band {
-  padding-block: calc(var(--wave-height) + var(--space) * .72);
-  background-color: var(--cream);
+/* Jennifer’s story */
+.story {
+  background: var(--cream);
+  padding-bottom: var(--space);
 }
+.story-end { padding-bottom: calc(var(--space) + var(--wave-height)); }
+.story + .story .story-row { border-top: 1px solid #eadfd7; }
+.story .snapshot { max-width: 410px; }
 .story-row {
-  width: min(86%, 1120px);
+  padding-top: var(--space);
+  width: min(86%, 1070px);
   margin: auto;
   display: grid;
   grid-template-columns: minmax(0, 43fr) minmax(0, 52fr);
   align-items: center;
-  gap: clamp(44px, 6.3vw, 98px);
+  gap: clamp(42px, 5.4vw, 82px);
 }
 .reverse { grid-template-columns: minmax(0, 52fr) minmax(0, 43fr); }
-.reverse .snapshot { grid-column: 2; grid-row: 1; transform: rotate(2.2deg); }
+.reverse .snapshot { grid-column: 2; grid-row: 1; }
 .reverse .story-text { grid-column: 1; grid-row: 1; }
 .story-text p {
   color: #302b50;
@@ -176,21 +165,6 @@
   color: var(--violet);
 }
 .yay strong { font-weight: 400; }
-.story .snapshot::after {
-  content: "";
-  position: absolute;
-  height: clamp(26px, 2.6vw, 38px);
-  width: 29%;
-  top: 0;
-  left: 50%;
-  transform: translate(-50%, -45%) rotate(-6deg);
-  background: #a999d8d9;
-  clip-path: polygon(0 0,100% 0,98% 24%,100% 47%,98% 72%,100% 100%,0 100%,2% 77%,0 54%,2% 32%);
-}
-.reverse .snapshot::after { background: #ffb79cd9; transform: translate(-50%, -45%) rotate(5deg); }
-.little-heart { width: 15%; bottom: -6%; right: -5%; transform: rotate(18deg); }
-.cake-placid .sparkles { width: 21%; bottom: 5%; left: -12%; transform: rotate(-17deg); }
-.sweet-elevation .little-heart { left: -5%; right: auto; transform: rotate(-21deg); }
 .signature { margin: 28px 0 0 2px; color: var(--violet); }
 .signature em, .signature strong {
   display: block;
@@ -202,7 +176,7 @@
 .signature span { display: block; margin-top: 9px; font-size: 15px; font-weight: 600; color: var(--navy); }
 
 .about-cta { text-align: center; padding: var(--space) 5%; }
-.about-cta .peak-mark { margin: 0 auto 16px; width: 112px; }
+.about-cta .peak-mark { margin: 0 auto 12px; width: 90px; }
 .story-links {
   display: flex;
   flex-wrap: wrap;
@@ -231,22 +205,16 @@
   transform: rotate(45deg);
 }
 .story-links a:is(:hover,:focus-visible) { background: var(--violet); color: white; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .photo-frame img { transition: transform .55s ease; }
-  .snapshot:hover .photo-frame img { transform: scale(1.04); }
-  .story-links a { transition: transform .22s, color .22s, background-color .22s; }
-  .story-links a:hover { transform: translateY(-3px); }
-}
 @media (max-width: 1000px) {
   .story-row { width: 89%; gap: 5vw; }
   .meet { width: 88%; }
   .portrait { width: 72%; }
 }
 @media (max-width: 760px) {
-  .story-row, .reverse { width: min(86%, 530px); grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .story-row, .reverse { width: min(86%, 530px); grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .reverse .story-text, .reverse .snapshot { grid-area: auto; }
-  .story .snapshot { width: 91%; max-width: 390px; justify-self: center; }
-  .about h2 { font-size: clamp(30px, 6vw, 36px); }
+  .story .snapshot { width: 80%; max-width: 320px; }
+  .about h2 { font-size: clamp(28px, 6vw, 34px); }
   .story-links { flex-direction: column; align-items: center; gap: 12px; }
   .story-links a { width: min(100%, 260px); }
 }
