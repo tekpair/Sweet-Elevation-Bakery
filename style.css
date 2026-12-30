@@ -633,7 +633,7 @@ html:has(.cake-cart[open]) { overflow: hidden; }
 .cake-cart {
   --gutter: clamp(16px, 5vw, 26px);
   position: fixed;
-  inset: 0 auto 0 0;
+  inset: 0 0 0 auto;
   margin: 0;
   width: min(90vw, 464px);
   max-width: none;
@@ -641,13 +641,13 @@ html:has(.cake-cart[open]) { overflow: hidden; }
   height: 100dvh;
   max-height: none;
   border: 0;
-  border-radius: 0 26px 26px 0;
+  border-radius: 26px 0 0 26px;
   padding: 0;
   overflow: hidden;
   background: var(--cream);
   color: var(--navy);
-  box-shadow: 8px 0 36px #0d0b421a;
-  transform: translateX(-105%);
+  box-shadow: -8px 0 36px #0d0b421a;
+  transform: translateX(105%);
   transition: transform .27s cubic-bezier(.4, 0, .6, 1);
 }
 .cake-cart[open] { display: flex; flex-direction: column; }
@@ -658,7 +658,7 @@ html:has(.cake-cart[open]) { overflow: hidden; }
 .cake-cart::backdrop { background: transparent; transition: background-color .27s ease; }
 .cake-cart.is-open::backdrop { background: #0d0b4259; }
 @starting-style {
-  .cake-cart.is-open { transform: translateX(-105%); }
+  .cake-cart.is-open { transform: translateX(105%); }
   .cake-cart.is-open::backdrop { background: transparent; }
 }
 .cake-cart svg {
@@ -761,17 +761,8 @@ html:has(.cake-cart[open]) { overflow: hidden; }
   box-shadow: 0 -4px 20px #45285809;
   border-top: 1px solid #e7dfea;
 }
-#checkout-note {
-  margin: 0 0 14px;
-  font-size: 13px;
-  line-height: 1.4;
-  color: #625b78;
-  text-align: center;
-  text-wrap: balance;
-}
 .cart-checkout { width: 100%; margin: 0; transition: background-color .18s; }
 .cart-checkout:not([href]) { background: #e6e1ee; color: #6a6277; cursor: default; }
-.cart-bottom:not(:has([href])) p { display: none; }
 @media (max-width: 420px) {
   .cart-item { padding: 13px; }
   .cart-product { gap: 9px; }
@@ -783,7 +774,6 @@ html:has(.cake-cart[open]) { overflow: hidden; }
   .cart-heading, .cart-bottom, .cart-body { padding-block: 10px; }
   .cake-cart h2 { font-size: 28px; }
   .cart-checkout { padding: 10px; }
-  #checkout-note { margin-bottom: 6px; }
   .cart-empty { padding-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

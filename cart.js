@@ -22,8 +22,7 @@ const cakeCart = (() => {
       <div class="cart-items"></div>
     </div>
     <div class="cart-bottom">
-      <p id="checkout-note">Checkout opens My Custom Bakes in a new tab. You’ll need to re-enter your details and upload photos there.</p>
-      <a class="cart-checkout" role="link" aria-disabled="true" target="_blank" rel="noopener" aria-describedby="checkout-note">
+      <a class="cart-checkout" role="link" aria-disabled="true" target="_blank" rel="noopener">
         Checkout
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </a>
