@@ -23,7 +23,7 @@ const cakeCart = (() => {
     </div>
     <div class="cart-bottom">
       <a class="cart-checkout" role="link" aria-disabled="true">
-        Checkout
+        <span>Checkout</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </a>
     </div>`;
@@ -34,7 +34,14 @@ const cakeCart = (() => {
   const empty = dialog.querySelector('.cart-empty');
   const message = dialog.querySelector('.cart-message');
   const checkout = dialog.querySelector('.cart-checkout');
+  const sampleLink = document.createElement('a');
+  sampleLink.href = 'checkout.html?order=sample';
+  sampleLink.className = 'cart-checkout';
   const summary = document.querySelector('#order-items');
+  const sampleCheckout = !!summary && new URLSearchParams(location.search).get('order') === 'sample';
+  const isSample = item => item.product === 'wholesale-sample';
+  const samplePrice = 25;
+  const sampleTotal = count => '$' + (count * samplePrice).toFixed(2);
 
   const database = new Promise((resolve, reject) => {
     const request = indexedDB.open('sweet-elevation-cart', 1);
@@ -76,16 +83,26 @@ const cakeCart = (() => {
 
   function display(items) {
     countItems(items.length);
+    const samples = items.filter(isSample);
+    const quotes = items.filter(item => !isSample(item));
     if (dialog.open) {
       renderItems(list, items);
       empty.hidden = items.length > 0;
       checkout.setAttribute('aria-disabled', String(!items.length));
-      if (items.length) checkout.href = 'checkout.html';
+      checkout.hidden = !!samples.length && !quotes.length;
+      checkout.querySelector('span').textContent = samples.length ? 'Quote Checkout' : 'Checkout';
+      if (samples.length) checkout.after(sampleLink);
+      else sampleLink.remove();
+      sampleLink.textContent = 'Sample Box Checkout · ' + sampleTotal(samples.length);
+      if (quotes.length) checkout.href = 'checkout.html';
       else checkout.removeAttribute('href');
     }
     if (summary) {
-      renderItems(summary, items);
-      summary.dispatchEvent(new CustomEvent('cartchange', { detail: items.length }));
+      const reviewed = sampleCheckout ? samples : quotes;
+      renderItems(summary, reviewed);
+      summary.dispatchEvent(new CustomEvent('cartchange', {
+        detail: { count: reviewed.length, other: items.length - reviewed.length }
+      }));
     }
   }
 
@@ -99,17 +116,17 @@ const cakeCart = (() => {
     const ids = Array.from(summary.children, card => Number(card.dataset.id)).reverse();
     let cleared = false;
     await run('readwrite', store => {
-      const keys = store.getAllKeys();
-      keys.onsuccess = () => {
-        if (ids.length && ids.length === keys.result.length && ids.every((id, i) => id === keys.result[i])) {
-          store.clear();
+      const request = store.getAll();
+      request.onsuccess = () => {
+        const matching = request.result.filter(item => isSample(item) === sampleCheckout);
+        if (ids.length && ids.length === matching.length && ids.every((id, i) => id === matching[i].id)) {
+          ids.forEach(id => store.delete(id));
           cleared = true;
         }
       };
-      return keys;
+      return request;
     });
-    if (cleared) display([]);
-    else await refresh();
+    await refresh();
     return cleared;
   }
 
@@ -125,9 +142,11 @@ const cakeCart = (() => {
 
   function renderItem(container, item, index) {
     const cupcakes = item.product === 'cupcakes';
-    const productName = cupcakes ? 'Custom Cupcakes' : 'Custom Cake';
+    const sample = isSample(item);
+    const productName = sample ? 'Wholesale Sample Box' : cupcakes ? 'Custom Cupcakes' : 'Custom Cake';
+    const image = sample ? 'wholesale/treats.svg#sample' : 'products/' + (cupcakes ? 'cupcakes' : 'cakes') + '.svg';
     const { 'Cake Size': size, 'Total Servings': servings, Quantity: dozens, ...fields } = item.fields;
-    const description = cupcakes
+    const description = sample ? sampleTotal(1) + ' fixed price · Pickup only' : cupcakes
       ? dozens + ' dozen'
       : size + ' · ' + servings + (servings === '1' ? ' serving' : ' servings');
     const card = document.createElement('article');
@@ -135,7 +154,7 @@ const cakeCart = (() => {
     card.dataset.id = item.id;
     card.innerHTML = `
       <div class="cart-product">
-        <img src="assets/products/${cupcakes ? 'cupcakes' : 'cakes'}.svg" width="76" height="76" alt="">
+        <img src="assets/${image}" width="76" height="76" alt="">
         <div>
           <h3>${productName}</h3>
           <p></p>
@@ -173,6 +192,7 @@ const cakeCart = (() => {
       img.alt = photo.name;
       photos.append(img);
     }
+    if (sample) card.querySelector('details').remove();
     const remove = card.querySelector('button');
     remove.setAttribute('aria-label', 'Remove ' + productName.toLowerCase() + ', ' + description);
     remove.onclick = async () => {
@@ -183,7 +203,7 @@ const cakeCart = (() => {
         await refresh();
         const next = container.children[index] || container.lastElementChild;
         const fallback = container === list ? closeButton : document.querySelector('#order-empty a');
-        (next?.querySelector('summary') || fallback).focus();
+        (next?.querySelector('summary') || next?.querySelector('button') || fallback).focus();
       } catch {
         remove.disabled = false;
         const status = container === list ? message : document.querySelector('#order-status');
@@ -219,10 +239,11 @@ const cakeCart = (() => {
     empty.hidden = true;
     message.textContent = '';
     checkout.removeAttribute('href');
+    sampleLink.remove();
   }
 
   if (summary) {
-    checkout.onclick = event => {
+    (sampleCheckout ? sampleLink : checkout).onclick = event => {
       event.preventDefault();
       closeCart();
     };
@@ -249,6 +270,8 @@ const cakeCart = (() => {
   return {
     add: item => run('readwrite', store => store.add(item)),
     show,
+    sampleCheckout,
+    sampleTotal,
     clearReviewed
   };
 })();

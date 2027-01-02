@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Checkout | Sweet Elevation Bakery</title>
-  <meta name="description" content="Review your custom treats and choose local pickup or delivery at Sweet Elevation Bakery.">
+  <meta name="description" content="Review your custom quote or wholesale sample box at Sweet Elevation Bakery.">
   <meta name="theme-color" content="#b6afe0">
   <link rel="preload" href="assets/landing/spicy-rice.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=tabs4">
+  <link rel="stylesheet" href="style.css?v=wholesale1">
   <script defer src="mobile-nav.js?v=5"></script>
-  <script src="cart.js?v=cupcakes2" defer></script>
+  <script src="cart.js?v=wholesale1" defer></script>
   <script src="fulfillment-calendar.js?v=forms2" defer></script>
-  <script src="checkout.js?v=forms2" defer></script>
+  <script src="checkout.js?v=wholesale1" defer></script>
 </head>
 <body>
   <header class="catalog-header">
@@ -20,7 +20,7 @@
       <a href="get-a-quote.html">Get a Quote</a>
       <a href="events.html">Events</a>
       <a href="classes.html">Classes</a>
-      <a href="https://sweetelevationbakery.com/wholesale/">Wholesale</a>
+      <a href="wholesale.html">Wholesale</a>
       <a href="about-us.html">About Us</a>
       <a href="https://www.facebook.com/sweetelevationbakery/photos_albums">Portfolio</a>
       <a href="charcuterie.html">Charcuterie</a>
@@ -41,12 +41,18 @@
   <main class="cake-page checkout-page">
     <div class="cake-heading">
       <h1>Checkout</h1>
+      <p id="sample-notice" hidden>Pickup only at 356 Troy Schenectady Rd, Latham, NY. This is a preview. No order will be placed or payment taken.</p>
       <p><span class="required" aria-hidden="true">*</span> Required fields</p>
     </div>
     <form id="checkout-form" method="post" novalidate>
       <div class="checkout-fields">
         <section class="checkout-grid" aria-labelledby="contact-title">
           <h2 class="full-width" id="contact-title">Contact Information</h2>
+          <div class="checkout-field full-width" id="business-field" hidden>
+            <label for="business-name">Business Name <span class="required" aria-hidden="true">*</span></label>
+            <input class="checkout-input" type="text" id="business-name" name="business-name" autocomplete="organization" disabled required aria-describedby="business-name-error">
+            <span class="field-error" id="business-name-error"></span>
+          </div>
           <div class="checkout-field full-width">
             <label for="full-name">Full Name <span class="required" aria-hidden="true">*</span></label>
             <input class="checkout-input" type="text" id="full-name" name="full-name" autocomplete="name" required aria-describedby="full-name-error">
@@ -153,6 +159,7 @@
         <h2 id="summary-title">Order Summary <span id="order-count" hidden></span></h2>
         <p class="cart-message" id="order-status" role="status">Loading your cart…</p>
         <div id="order-items" class="cart-items"></div>
+        <p id="sample-total" hidden></p>
         <div class="cart-empty" id="order-empty" hidden>
           <img src="assets/products/cupcakes.svg" width="108" height="108" alt="">
           <p>Your cart is empty.</p>
@@ -173,7 +180,7 @@
     <div class="cart-empty" id="preview-complete" tabindex="-1" hidden>
       <img src="assets/products/cupcakes.svg" width="108" height="108" alt="">
       <p>Preview complete</p>
-      <div>Your cart has been cleared. No quote was sent.</div>
+      <div id="completion-message">Your cart has been cleared. No quote was sent.</div>
       <a href="get-a-quote.html">Browse treats →</a>
     </div>
   </main>
@@ -191,7 +198,7 @@
           <a href="get-a-quote.html">Get a Quote</a>
           <a href="events.html">Events</a>
           <a href="classes.html">Classes</a>
-          <a href="https://sweetelevationbakery.com/wholesale/">Wholesale</a>
+          <a href="wholesale.html">Wholesale</a>
           <a href="about-us.html">About Us</a>
           <a href="https://www.facebook.com/sweetelevationbakery/photos_albums">Portfolio</a>
           <a href="charcuterie.html">Charcuterie</a>

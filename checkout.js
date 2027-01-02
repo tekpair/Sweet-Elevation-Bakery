@@ -8,9 +8,38 @@ const address = byId('delivery-address');
 const trigger = byId('date-trigger');
 const datePicker = setupBakeryCalendar(trigger, () => showError(trigger, ''));
 let saving = false;
+const sample = cakeCart.sampleCheckout;
+const empty = byId('order-empty');
+const complete = byId('preview-complete');
+
+if (sample) {
+  document.querySelector('.checkout-page').classList.add('sample-checkout');
+  document.querySelector('.cake-heading h1').textContent = 'Sample Box Checkout';
+  byId('sample-notice').hidden = false;
+  byId('business-field').hidden = byId('business-name').disabled = false;
+  methods[1].closest('label').hidden = methods[1].disabled = true;
+  empty.querySelector('img').src = complete.querySelector('img').src = 'assets/wholesale/treats.svg#sample';
+}
 
 summary.addEventListener('cartchange', event => {
-  const count = event.detail;
+  const { count, other } = event.detail;
+  const price = cakeCart.sampleTotal(count);
+  if (sample) {
+    byId('sample-total').hidden = !count;
+    byId('sample-total').textContent = 'Total · ' + price;
+    submit.textContent = count ? 'Preview Purchase · ' + price : 'Preview Purchase';
+  }
+  const otherLink = sample ? 'checkout.html' : 'checkout.html?order=sample';
+  const otherLabel = sample ? 'Review custom quote →' : 'Review sample box →';
+  empty.querySelector('p').textContent = other || sample
+    ? (sample ? 'No sample boxes to review.' : 'No custom items to review.') : 'Your cart is empty.';
+  for (const link of [empty.querySelector('a'), complete.querySelector('a')]) {
+    link.href = other ? otherLink : sample ? 'wholesale.html#sample-box' : 'get-a-quote.html';
+    link.textContent = other ? otherLabel : sample ? 'Back to wholesale →' : 'Browse treats →';
+  }
+  byId('completion-message').textContent = sample
+    ? 'No order was placed or payment taken.' + (other ? ' Your custom items are still in the cart.' : '')
+    : other ? 'No quote was sent. Your sample box is still in the cart.' : 'Your cart has been cleared. No quote was sent.';
   byId('order-count').hidden = !count;
   byId('order-count').textContent = count;
   byId('order-empty').hidden = !!count;
@@ -20,7 +49,7 @@ summary.addEventListener('cartchange', event => {
     form.hidden = false;
     byId('preview-complete').hidden = true;
   }
-  statusMessage.textContent = count ? '' : 'Add an item to your cart before submitting a quote.';
+  statusMessage.textContent = count || other || sample ? '' : 'Add an item to your cart before submitting a quote.';
 });
 
 function showError(control, text) {
@@ -33,7 +62,8 @@ function showError(control, text) {
 }
 
 function syncMethod() {
-  const delivery = methods.value === 'delivery';
+  if (sample) methods.value = 'pickup';
+  const delivery = !sample && methods.value === 'delivery';
   byId('method-fields').hidden = !methods.value;
   address.disabled = address.hidden = !delivery;
   byId('date-label').textContent = delivery ? 'Delivery Date' : 'Pickup Date';
@@ -57,6 +87,7 @@ form.addEventListener('change', event => {
 });
 
 const missing = {
+  'business-name': 'Enter your business name.',
   'full-name': 'Enter your full name.',
   email: 'Enter your email address.',
   phone: 'Enter your phone number.',
@@ -92,6 +123,7 @@ form.addEventListener('input', event => {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (saving || !summary.childElementCount) return;
+  if (sample && methods.value !== 'pickup') syncMethod();
   datePicker.close();
   form.querySelectorAll('input:enabled:required:not([type="radio"])').forEach(validateField);
   showError(methods[0], methods.value ? '' : 'Choose local pickup or local delivery.');

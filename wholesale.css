@@ -1,0 +1,280 @@
+@font-face {
+  font-family: Allura;
+  src: url("assets/about/allura.woff2") format("woff2");
+  font-display: swap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+.wholesale {
+  --section-space: clamp(34px, 4vw, 60px);
+  --purple: #534b91;
+  --line: #ddd4e4;
+}
+.wholesale h1 { text-align: inherit; word-spacing: normal; }
+.wholesale .event-intro {
+  background: radial-gradient(ellipse 40% 75% at 72% 52%, #ffe7dc, transparent),
+              linear-gradient(125deg, #d9d2f2, #b6afe0);
+}
+.split {
+  width: min(100%, 1140px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 4%;
+  text-align: left;
+}
+.split .step-count { margin-bottom: 13px; letter-spacing: .12em; }
+.split p, .portal p { text-wrap: pretty; margin-inline: 0; }
+.split .treat-box {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: auto;
+}
+.wholesale-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.wholesale-actions a, #add-sample {
+  width: fit-content;
+  margin: 0;
+  padding: 15px 24px;
+  font-size: 16px;
+}
+.wholesale-actions .secondary { color: var(--navy); background: var(--cream); }
+.wholesale-actions .secondary:hover { background: white; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .treat-box:hover { animation: pop .68s ease-in-out; }
+  .wholesale .add-cake { transition: background-color .2s, transform .2s; }
+  .wholesale .add-cake:hover { transform: translateY(-2px); }
+}
+
+.wholesale .service-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(14px, 1.6vw, 24px); }
+.wholesale .service-icon, .shop-icon {
+  width: 60px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.wholesale .service h3, .wholesale-info h3, #sample-box h3 { font-size: clamp(21px, 1.65vw, 24px); }
+.collection .service { display: flex; flex-direction: column; padding-top: 16px; }
+.collection img { margin: 0 auto 14px; width: min(80%, 154px); }
+.collection p { margin-bottom: 17px; }
+@media (min-width: 1001px) {
+  .collection h3 { min-height: 2.3em; display: grid; align-items: center; }
+}
+.packaging { display: grid; gap: 5px; margin-top: auto; color: var(--purple); }
+.packaging small { font-size: 13px; font-weight: 600; }
+.packaging small::before { content: "✓ "; }
+
+#sample-box .split { grid-template-columns: 1fr 1.2fr; }
+.sample-art { position: relative; margin: auto; width: min(94%,460px); }
+.sample-art img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 32px; }
+.sample-art strong {
+  position: absolute;
+  top: -5%;
+  right: 1%;
+  display: grid;
+  place-items: center;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--cream);
+  background: var(--purple);
+  box-shadow: 0 0 0 5px var(--cream);
+  transform: rotate(8deg);
+  font: 400 clamp(18px, 2vw, 27px) "Spicy Rice", Georgia, serif;
+}
+#sample-box h3 { margin-top: 18px; }
+.box-contents {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 24px;
+  margin: 10px 0 20px;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+.box-contents li::before { content: "♡"; color: var(--purple); margin-right: 6px; }
+.credit { background: var(--cream); padding: 16px 20px; border-radius: 18px; }
+#sample-box .credit h3 { color: var(--purple); margin: 0; }
+.credit p, .portal p { font-size: 16px; margin-top: 6px; }
+#add-sample { margin-block: 20px 12px; }
+#sample-status { color: #832749; }
+.fine-print { color: #3a3258; font-size: 14px; line-height: 1.5; }
+
+.business-types, .process {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: 20px;
+  margin: 28px auto 0;
+  padding: 0;
+  list-style: none;
+}
+.business-types { background: var(--cream); border-radius: 28px; padding: 26px; }
+.business-types li { font-weight: 600; font-size: 15px; text-wrap: balance; }
+.shop-icon { display: block; width: 29px; margin: 0 auto 8px; color: var(--purple); }
+.process { grid-template-columns: repeat(6,minmax(0,1fr)); counter-reset: step; gap: 16px; }
+.process li { position: relative; counter-increment: step; }
+.process li::before {
+  display: grid;
+  place-items: center;
+  content: counter(step, decimal-leading-zero);
+  margin: 0 auto 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: white;
+  font: 400 21px "Spicy Rice", Georgia, serif;
+}
+.process li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + 32px);
+  top: 23px;
+  width: calc(100% - 48px);
+  border-top: 2px dashed #9988bc;
+}
+.process h3 { font-size: 20px; }
+.process p, .wholesale-info p { font-size: 15px; line-height: 1.45; text-wrap: pretty; margin: 8px 0 0; }
+.wholesale-info { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; text-align: left; }
+.wholesale-info section { min-width: 0; }
+.wholesale-info h2 { margin-bottom: 22px; font-size: clamp(30px,3vw,40px); }
+.wholesale-info h3 { margin: 20px 0 12px; }
+.wholesale-info table {
+  width: 100%;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--cream);
+  font-size: 15px;
+}
+.wholesale-info th { font-weight: 600; }
+.wholesale-info :is(th,td) { padding: 8px 16px; }
+.wholesale-info thead { background: var(--purple); color: white; }
+.wholesale-info tbody tr + tr > * { border-top: 1px solid #efdfd4; }
+.faqs details { padding: 0 18px; background: var(--cream); border-radius: 17px; }
+.faqs details + details { margin-top: 9px; }
+.faqs summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block: 15px;
+  font-weight: 600;
+}
+.faqs summary::-webkit-details-marker { display: none; }
+.faqs summary::after { content: "+"; color: var(--purple); font-size: 23px; line-height: 1; }
+.faqs summary:hover, .faqs details[open] summary { color: var(--purple); }
+.faqs details[open] summary::after { transform: rotate(45deg); }
+.faqs p { margin: 0; padding-bottom: 18px; }
+@media (prefers-reduced-motion: no-preference) {
+  .faqs summary::after { transition: transform .22s; }
+  .faqs details[open] p { animation: inquiry-reveal .24s; }
+  @supports (interpolate-size: allow-keywords) {
+    .faqs details::details-content {
+      interpolate-size: allow-keywords;
+      height: 0;
+      overflow: hidden;
+      transition: height .25s, content-visibility .25s allow-discrete;
+    }
+    .faqs details[open]::details-content { height: auto; }
+  }
+}
+
+#application { scroll-margin-top: 20px; }
+#application:has(#inquiry-preview:not([hidden])) > :is(h2,p) { display: none; }
+#inquiry-preview { margin-top: 0; overflow-wrap: anywhere; }
+#inquiry-preview :is(.inquiry-note, a) { margin-top: 20px; }
+#application .inquiry-note p { margin: 0; font-size: 16px; text-wrap: pretty; max-width: none; }
+#application .inquiry-note p + p { margin-top: 12px; }
+#application input[readonly] { background: #f3eff6; border-color: var(--line); }
+#application #signature { font: 400 34px/1.2 Allura, cursive; }
+#signature::placeholder { font: 16px "Segoe UI", Arial, sans-serif; }
+#application #product-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#product-options img { object-fit: contain; }
+#application .checkout-field { min-width: 0; }
+#application .checkout-field label { display: block; }
+.portal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  padding: clamp(20px, 3vw, 44px);
+  border-radius: 28px;
+  gap: 24px;
+  background: #e4def4;
+}
+.portal h2 { font-size: 30px; }
+.portal button {
+  border: none;
+  border-radius: 40px;
+  padding: 14px 24px;
+  font: 600 16px "Segoe UI", Arial, sans-serif;
+  color: #524c72;
+  background: #f7f3ff;
+}
+
+@media (max-width: 1000px) {
+  .wholesale .service-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .business-types { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .process { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px 16px; }
+  .process li:nth-child(3)::after { display: none; }
+  .wholesale-actions a { font-size: 15px; padding: 14px 17px; }
+  .box-contents { grid-template-columns: 1fr; }
+  .wholesale-info { grid-template-columns: minmax(0,1fr); gap: 36px; }
+  .wholesale-info p { max-width: none; }
+}
+@media (max-width: 800px) {
+  .split, #sample-box .split { grid-template-columns: minmax(0,1fr); gap: 18px; text-align: center; }
+  .event-intro .treat-box { grid-row: 1; width: min(76%,290px); }
+  .split p, #add-sample { margin-inline: auto; }
+  .wholesale-actions { justify-content: center; }
+  .sample-art { width: min(70%,315px); }
+  .sample-art strong { width: 70px; right: -4%; top: -7%; }
+  .box-contents { width: fit-content; text-align: left; margin-inline: auto; }
+  .portal { flex-direction: column; text-align: center; }
+  #application #product-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #application #product-options label { grid-column: auto; }
+}
+@media (max-width: 600px) {
+  .wholesale .service { padding: 18px 10px; }
+  .wholesale .service h3 { font-size: 19px; }
+  .wholesale .service p { font-size: 14px; }
+  .wholesale .service-icon { width: 46px; }
+  .business-types { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 20px 12px; gap: 22px 10px; }
+  .business-types li { font-size: 14px; overflow-wrap: anywhere; }
+  .process { grid-template-columns: 1fr; gap: 18px; text-align: left; }
+  .process li { padding-left: 64px; }
+  .process li::before { position: absolute; left: 0; }
+  .process li:nth-child(n):not(:last-child)::after {
+    display: block;
+    top: 54px;
+    left: 23px;
+    height: calc(100% - 42px);
+    width: 0;
+    border: 0;
+    border-left: 2px dashed #9988bc;
+  }
+  .process p { margin-top: 4px; }
+  .wholesale-info table { font-size: 14px; }
+  .wholesale-info :is(th, td) { padding: 9px; }
+  .wholesale-info h2 { text-align: center; }
+  #application form:has(.inquiry-step:last-of-type:not([hidden])) .inquiry-actions {
+    flex-direction: column-reverse;
+  }
+  #application .inquiry-actions button { width: 100%; }
+  #application .inquiry-actions { align-items: stretch; }
+  #application #inquiry-back { width: auto; }
+
+}
+@media (max-width: 360px) {
+  .wholesale .service-grid { grid-template-columns: 1fr; }
+  .wholesale .service { padding-inline: 18px; }
+  #application { padding-inline: 16px; }
+  .wholesale-actions a { width: 100%; }
+}

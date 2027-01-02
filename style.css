@@ -871,6 +871,10 @@ html:has(.cake-cart[open]) { overflow: hidden; }
   border-top: 1px solid #e7dfea;
 }
 .cart-checkout { width: 100%; margin: 0; transition: background-color .18s; }
+.cart-checkout[hidden], .method-cards label[hidden] { display: none; }
+.cart-checkout + .cart-checkout { margin-top: 10px; }
+.cart-checkout + .cart-checkout[href] { background: #534b91; }
+.cart-checkout + .cart-checkout[href]:hover { background: var(--navy); }
 .cart-checkout:not([href]) { background: #e6e1ee; color: #6a6277; cursor: default; }
 @media (max-width: 420px) {
   .cart-item { padding: 13px; }
@@ -907,6 +911,10 @@ html:has(.cake-cart[open]) { overflow: hidden; }
   font: 400 clamp(24px, 2vw, 29px)/1.2 "Spicy Rice", Georgia, serif;
 }
 .checkout-page legend .required { font: 600 17px "Segoe UI", sans-serif; vertical-align: top; }
+.sample-checkout .method-cards { grid-template-columns: 1fr; }
+.sample-checkout .method-cards label { cursor: default; }
+#sample-notice { margin: 12px auto; max-width: 38em; line-height: 1.5; }
+#sample-total { font-weight: 600; text-align: right; margin-bottom: 0; }
 .checkout-fields { padding-top: 6px; }
 .checkout-grid { display: grid; align-items: start; gap: 16px 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .full-width { grid-column: 1 / -1; }
