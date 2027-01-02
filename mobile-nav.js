@@ -5,6 +5,7 @@
   const small = matchMedia('(max-width: 840px), (max-width: 960px) and (max-height: 500px) and (pointer: coarse) and (hover: none)');
   const viewport = window.visualViewport;
   let tabs;
+  let scrollAnchor = 0;
 
   function buildTabs() {
     const bar = desktop.cloneNode(true);
@@ -27,9 +28,39 @@
     for (const link of bar.children) {
       const label = link.textContent.trim();
       link.setAttribute('aria-label', label);
-      link.innerHTML = '<svg aria-hidden="true" viewBox="0 0 28 28">' + icons[label] + '</svg>';
+      link.innerHTML = '<span aria-hidden="true"><svg viewBox="-2 -2 32 32">' + icons[label] + '</svg></span>';
     }
     return bar;
+  }
+
+  // Ignore elastic overscroll and tiny reversals as a swipe slows down.
+  function scrollPosition() {
+    const root = document.documentElement;
+    return Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
+  }
+
+  function revealTabs() {
+    tabs.classList.remove('is-away');
+    scrollAnchor = scrollPosition();
+  }
+
+  function followScroll() {
+    const y = scrollPosition();
+    if (tabs.hidden || tabs.matches(':focus-within') || y <= 12) {
+      revealTabs();
+      return;
+    }
+
+    if (tabs.classList.contains('is-away')) {
+      scrollAnchor = Math.max(scrollAnchor, y);
+      if (scrollAnchor - y >= 6) revealTabs();
+    } else {
+      scrollAnchor = Math.min(scrollAnchor, y);
+      if (y - scrollAnchor >= 16) {
+        tabs.classList.add('is-away');
+        scrollAnchor = y;
+      }
+    }
   }
 
   function syncKeyboard() {
@@ -42,11 +73,18 @@
     if (small.matches) {
       tabs ??= buildTabs();
       desktop.replaceWith(tabs);
+      revealTabs();
+      window.addEventListener('scroll', followScroll, { passive: true });
+      window.addEventListener('pageshow', revealTabs);
+      tabs.addEventListener('focusin', revealTabs);
       syncKeyboard();
       viewport?.addEventListener('resize', syncKeyboard);
       document.addEventListener('focusin', syncKeyboard);
     } else if (tabs) {
       tabs.replaceWith(desktop);
+      window.removeEventListener('scroll', followScroll);
+      window.removeEventListener('pageshow', revealTabs);
+      tabs.removeEventListener('focusin', revealTabs);
       viewport?.removeEventListener('resize', syncKeyboard);
       document.removeEventListener('focusin', syncKeyboard);
     }
