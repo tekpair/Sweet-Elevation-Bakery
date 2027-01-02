@@ -24,6 +24,7 @@ if (sample) {
   empty.querySelector('img').src = complete.querySelector('img').src = 'assets/wholesale/treats.svg#sample';
 }
 
+let overLimit = false;
 summary.addEventListener('cartchange', event => {
   const { count, other } = event.detail;
   if (sample) {
@@ -44,8 +45,9 @@ summary.addEventListener('cartchange', event => {
   byId('order-count').hidden = !count;
   byId('order-count').textContent = count;
   byId('order-empty').hidden = !!count;
-  byId('order-status').textContent = '';
-  submit.disabled = saving || !count;
+  overLimit = sample && count > cakeCart.sampleLimit;
+  byId('order-status').textContent = overLimit ? `Reduce your order to ${cakeCart.sampleLimit} sample boxes or fewer.` : '';
+  submit.disabled = saving || overLimit || !count;
   if (count) {
     form.hidden = false;
     byId('preview-complete').hidden = true;
@@ -140,7 +142,7 @@ form.addEventListener('input', event => {
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (saving || !summary.childElementCount) return;
+  if (saving || overLimit || !summary.childElementCount) return;
   if (sample && methods.value !== 'pickup') syncMethod();
   datePicker.close();
   form.querySelectorAll('input:enabled:required:not([type="radio"]), select:enabled:required').forEach(validateField);
@@ -169,6 +171,6 @@ form.addEventListener('submit', async event => {
     statusMessage.textContent = 'Could not clear your cart. Please try again.';
   } finally {
     saving = false;
-    submit.disabled = !summary.childElementCount;
+    submit.disabled = overLimit || !summary.childElementCount;
   }
 });

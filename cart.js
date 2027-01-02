@@ -41,6 +41,7 @@ const cakeCart = (() => {
   const summary = document.querySelector('#order-items');
   const sampleCheckout = !!summary && new URLSearchParams(location.search).get('order') === 'sample';
   const isSample = item => item.product === 'wholesale-sample';
+  const sampleLimit = 5;
   const samplePrice = 25;
   const sampleTotal = count => '$' + (count * samplePrice).toFixed(2);
 
@@ -61,6 +62,20 @@ const cakeCart = (() => {
       tx.oncomplete = () => resolve(request.result);
       tx.onabort = () => reject(tx.error);
     });
+  }
+
+  // Check and insert in one transaction so simultaneous tabs share the limit.
+  async function add(item) {
+    if (!isSample(item)) return run('readwrite', store => store.add(item));
+    let insert;
+    await run('readwrite', store => {
+      const request = store.getAll();
+      request.onsuccess = () => {
+        if (request.result.filter(isSample).length < sampleLimit) insert = store.add(item);
+      };
+      return request;
+    });
+    return insert?.result;
   }
 
   // The Add to Cart button is at the bottom of a long form.
@@ -164,6 +179,7 @@ const cakeCart = (() => {
     }
     const [minus, plus] = row.querySelectorAll('button');
     minus.disabled = boxes.length === 1;
+    plus.disabled = boxes.length >= sampleLimit;
     const status = container === list ? message : document.querySelector('#order-status');
 
     async function change(increase) {
@@ -171,18 +187,17 @@ const cakeCart = (() => {
       minus.disabled = plus.disabled = true;
       status.textContent = '';
       try {
-        await run('readwrite', store => increase
-          ? store.add({ product: 'wholesale-sample', fields: {}, photos: [] })
-          : store.delete(boxes[0].id));
+        if (increase) await add({ product: 'wholesale-sample', fields: {}, photos: [] });
+        else await run('readwrite', store => store.delete(boxes[0].id));
         await refresh();
         if (restoreFocus) {
           const buttons = container.querySelectorAll('.box-quantity button');
-          const target = increase || buttons[0]?.disabled ? buttons[1] : buttons[0];
+          const target = (increase && !buttons[1]?.disabled) || buttons[0]?.disabled ? buttons[1] : buttons[0];
           target?.focus({ preventScroll: true });
         }
       } catch {
         minus.disabled = boxes.length === 1;
-        plus.disabled = false;
+        plus.disabled = boxes.length >= sampleLimit;
         status.textContent = 'Could not update the quantity. Please try again.';
       }
     }
@@ -335,7 +350,8 @@ const cakeCart = (() => {
     }
   });
   return {
-    add: item => run('readwrite', store => store.add(item)),
+    add,
+    sampleLimit,
     show,
     sampleCheckout,
     sampleTotal,

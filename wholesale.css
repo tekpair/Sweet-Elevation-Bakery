@@ -148,6 +148,8 @@
 #application .inquiry-note p { margin: 0; font-size: 16px; text-wrap: pretty; max-width: none; }
 #application .inquiry-note p + p { margin-top: 12px; }
 #application input[readonly] { background: #f3eff6; border-color: var(--line); }
+#agreement-error:empty { display: none; }
+.acknowledgment:has(#agreement-error:empty) label { padding-bottom: 1em; }
 #application #signature { font: 400 34px/1.2 Allura, cursive; }
 #signature::placeholder { font: 16px "Segoe UI", Arial, sans-serif; }
 #application #product-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }

@@ -10,6 +10,10 @@
     status.textContent = '';
     try {
       const id = await cakeCart.add({ product: 'wholesale-sample', fields: {}, photos: [] });
+      if (id == null) {
+        status.textContent = `You can have up to ${cakeCart.sampleLimit} sample boxes in your cart.`;
+        return;
+      }
       await cakeCart.show(id);
     } catch {
       status.textContent = 'Could not add your sample box. Please allow site storage and try again.';
@@ -17,6 +21,8 @@
       add.disabled = false;
     }
   };
+
+  document.querySelector('.cart-open').addEventListener('click', () => { status.textContent = ''; });
 
   // Use the catalog names and illustrations for the application.
   for (const product of document.querySelectorAll('.collection article')) {
