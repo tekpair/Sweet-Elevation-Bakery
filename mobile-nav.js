@@ -36,17 +36,18 @@
   // Ignore elastic overscroll and tiny reversals as a swipe slows down.
   function scrollPosition() {
     const root = document.documentElement;
-    return Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
+    const maxY = root.scrollHeight - root.clientHeight;
+    return { y: Math.max(0, Math.min(window.scrollY, maxY)), maxY };
   }
 
   function revealTabs() {
     tabs.classList.remove('is-away');
-    scrollAnchor = scrollPosition();
+    scrollAnchor = scrollPosition().y;
   }
 
   function followScroll() {
-    const y = scrollPosition();
-    if (tabs.hidden || tabs.matches(':focus-within') || y <= 12) {
+    const { y, maxY } = scrollPosition();
+    if (tabs.hidden || tabs.matches(':focus-within') || y <= 12 || maxY - y <= 2) {
       revealTabs();
       return;
     }
