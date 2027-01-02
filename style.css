@@ -295,8 +295,9 @@ footer :focus-visible { outline-color: var(--peach); }
   :root {
     --header: calc(64px + env(safe-area-inset-top, 0px));
     --tab-height: 56px;
+    --quote-lift: 10px;
     --tab-bottom: max(12px, env(safe-area-inset-bottom, 0px));
-    --tab-space: calc(var(--tab-height) + var(--tab-bottom) + 8px);
+    --tab-space: calc(var(--tab-height) + var(--tab-bottom) + var(--quote-lift) + 8px);
     scroll-padding-bottom: var(--tab-space);
   }
   header {
@@ -313,7 +314,7 @@ footer :focus-visible { outline-color: var(--peach); }
     margin-inline: auto;
     z-index: 2;
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(44px, 1fr)) minmax(0, 62px) repeat(3, minmax(44px, 1fr));
     padding: 0;
     border-radius: 999px;
     background: var(--cream);
@@ -325,42 +326,53 @@ footer :focus-visible { outline-color: var(--peach); }
   header nav a {
     display: grid;
     place-items: center;
+    grid-template-columns: minmax(0, 1fr);
     height: var(--tab-height);
     padding: 0;
-    color: #534c6a;
+    color: #464061;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
   header nav a:focus-visible { outline-offset: -3px; }
   header nav svg {
-    width: 38px;
-    height: 38px;
-    padding: 7px;
+    width: 40px;
+    height: 40px;
+    padding: 6px;
     border-radius: 50%;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.8;
+    stroke-width: 2;
+    shape-rendering: geometricPrecision;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
   header nav [aria-current] svg {
     background: #e6e0fa;
     color: #534b91;
-    stroke-width: 2;
+  }
+  header nav .quote-tab {
+    position: relative;
+    height: calc(var(--tab-height) + var(--quote-lift));
+    margin-top: calc(-1 * var(--quote-lift));
+    padding-bottom: var(--quote-lift);
   }
   header nav .quote-tab svg {
-    width: min(100%, 48px);
-    height: auto;
-    aspect-ratio: 1;
-    padding: 9px;
+    width: 56px;
+    height: 56px;
+    padding: 14px;
     color: var(--cream);
     background: #534b91;
-    box-shadow: 0 3px 7px #25195838;
-    stroke-width: 2.2;
+    box-shadow: 0 0 0 3px var(--cream), 0 5px 10px #2519583d;
   }
   header nav .quote-tab[aria-current] svg {
     background: var(--navy);
-    box-shadow: 0 0 0 3px #ffc6a4, 0 3px 7px #25195833;
+    box-shadow: 0 0 0 3px #ffc6a4, 0 5px 10px #2519583d;
+  }
+  @media (max-width: 359px) {
+    header nav a:not(.quote-tab) svg { width: 34px; height: 34px; padding: 3px; }
+    header nav a:nth-child(3) svg { margin-right: 8px; }
+    header nav a:nth-child(5) svg { margin-left: 8px; }
+    header nav .quote-tab svg { width: 52px; height: 52px; padding: 12px; }
   }
   @media (prefers-reduced-motion: no-preference) {
     header nav svg { transition: transform .16s ease; }
