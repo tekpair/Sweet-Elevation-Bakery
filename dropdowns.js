@@ -1,3 +1,56 @@
+// Use the top layer so even menus inside clipped form panels can extend past them.
+function floatingPicker(trigger, panel, close) {
+  if (panel.showPopover) panel.popover = 'manual';
+  const viewport = window.visualViewport;
+
+  function position() {
+    const rect = trigger.getBoundingClientRect();
+    const top = (viewport?.offsetTop || 0) + 10;
+    const tabs = document.querySelector('.mobile-tabs:not([hidden])');
+    const bottom = Math.min(top + (viewport?.height || innerHeight) - 20,
+      tabs ? tabs.getBoundingClientRect().top - 20 : Infinity);
+    if (!rect.width || rect.bottom < top || rect.top > bottom) return close();
+
+    const above = rect.top - top - 6;
+    const below = bottom - rect.bottom - 6;
+    const calendar = panel.classList.contains('bakery-calendar');
+    const width = Math.min(Math.max(rect.width, calendar ? 300 : 0), innerWidth - 20);
+    panel.style.width = width + 'px';
+    panel.style.left = Math.max(10, Math.min(rect.left, innerWidth - width - 10)) + 'px';
+    const height = Math.min(panel.scrollHeight + 2, calendar ? 400 : 270);
+    const up = below < height && above > below;
+    panel.style.maxHeight = Math.max(80, Math.min(height, up ? above : below)) + 'px';
+    panel.style.top = (up ? rect.top - panel.offsetHeight - 6 : rect.bottom + 6) + 'px';
+  }
+
+  function dismiss(event) {
+    if (!trigger.contains(event.target) && !panel.contains(event.target)) close();
+  }
+
+  return {
+    position,
+    open() {
+      panel.hidden = false;
+      panel.showPopover?.();
+      window.addEventListener('scroll', position, { passive: true });
+      window.addEventListener('resize', position);
+      viewport?.addEventListener('resize', position);
+      document.addEventListener('pointerdown', dismiss, true);
+      document.addEventListener('focusin', dismiss);
+      position();
+    },
+    hide() {
+      window.removeEventListener('scroll', position);
+      window.removeEventListener('resize', position);
+      viewport?.removeEventListener('resize', position);
+      document.removeEventListener('pointerdown', dismiss, true);
+      document.removeEventListener('focusin', dismiss);
+      panel.hidePopover?.();
+      panel.hidden = true;
+    }
+  };
+}
+
 // Keep the select as the form value and event source for each existing form.
 (() => {
   for (const select of document.querySelectorAll('select:not([multiple])')) {
@@ -25,6 +78,7 @@
     select.setAttribute('aria-hidden', 'true');
     select.addEventListener('focus', () => button.focus());
 
+    const popup = floatingPicker(button, list, close);
     let active;
     let search = '';
     let timer;
@@ -38,7 +92,8 @@
     }
 
     function close() {
-      list.hidden = true;
+      if (list.hidden) return;
+      popup.hide();
       button.setAttribute('aria-expanded', 'false');
       button.removeAttribute('aria-activedescendant');
       search = '';
@@ -50,7 +105,12 @@
       active = row;
       row.classList.add('active');
       button.setAttribute('aria-activedescendant', row.id);
-      if (scroll) row.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      if (scroll) {
+        if (row.offsetTop < list.scrollTop) list.scrollTop = row.offsetTop;
+        else if (row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight) {
+          list.scrollTop = row.offsetTop + row.offsetHeight - list.clientHeight;
+        }
+      }
     }
 
     function choose(row) {
@@ -76,8 +136,7 @@
         list.append(row);
       }
       button.setAttribute('aria-expanded', 'true');
-      list.hidden = false;
-      wrapper.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      popup.open();
       highlight(list.querySelector('[aria-selected="true"]') || list.firstElementChild);
     }
 
@@ -107,9 +166,6 @@
       highlight([...list.children].find(row => row.textContent.toLowerCase().startsWith(search)));
     };
     list.onmousedown = event => event.preventDefault();
-    document.addEventListener('click', event => {
-      if (!list.hidden && !wrapper.contains(event.target)) close();
-    }, true);
     select.addEventListener('change', sync);
     select.form.addEventListener('reset', () => { close(); setTimeout(sync); });
     window.addEventListener('pageshow', sync);

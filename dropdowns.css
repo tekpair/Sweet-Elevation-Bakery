@@ -32,16 +32,12 @@
 .choice-trigger.is-empty { color: #706982; }
 .choice-trigger:disabled { cursor: default; background: #f6f3f9; color: #706982; }
 .choice-list {
-  margin-top: 8px;
   padding: 6px;
   border: 1px solid #cbc4df;
   background: white;
   border-radius: 18px;
   box-shadow: 0 5px 16px #43316b0e;
-  max-height: min(270px, 40vh);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scroll-margin-block: 14px;
+
 }
 .choice-list [role="option"] {
   display: flex;
@@ -73,3 +69,17 @@
   .choice-list:not([hidden]) { animation: choice-open .16s ease-out; }
   @keyframes choice-open { from { opacity: 0; transform: translateY(-4px); } }
 }
+
+/* Keep pickers outside the form grid, including in collapsible event panels. */
+.choice-list, .bakery-calendar {
+  position: fixed;
+  inset: auto;
+  z-index: 30;
+  margin: 0;
+  height: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--navy);
+  box-shadow: 0 8px 24px #35235321;
+}
+.date-field:has(.bakery-calendar:not([hidden])) .field-error { margin-bottom: -12px; }

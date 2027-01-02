@@ -8,6 +8,7 @@ function bakeryToday() {
 function setupBakeryCalendar(trigger, onSelect, { eventDate = false } = {}) {
   const field = trigger.closest('.date-field');
   const calendar = field.querySelector('.bakery-calendar');
+  const popup = floatingPicker(trigger, calendar, closeCalendar);
   const previous = calendar.querySelector('.calendar-header button:first-child');
   const next = calendar.querySelector('.calendar-header button:last-child');
   const days = calendar.querySelector('.calendar-days');
@@ -30,7 +31,8 @@ function setupBakeryCalendar(trigger, onSelect, { eventDate = false } = {}) {
   }
 
   function closeCalendar() {
-    calendar.hidden = true;
+    if (calendar.hidden) return;
+    popup.hide();
     trigger.setAttribute('aria-expanded', 'false');
   }
 
@@ -61,6 +63,7 @@ function setupBakeryCalendar(trigger, onSelect, { eventDate = false } = {}) {
       };
       days.append(button);
     }
+    if (!calendar.hidden) popup.position();
   }
 
   trigger.onclick = () => {
@@ -70,7 +73,7 @@ function setupBakeryCalendar(trigger, onSelect, { eventDate = false } = {}) {
     const start = available(chosen, current) ? chosen : current;
     month = new Date(start.getFullYear(), start.getMonth(), 1);
     renderCalendar();
-    calendar.hidden = false;
+    popup.open();
     trigger.setAttribute('aria-expanded', 'true');
   };
   previous.onclick = () => {
@@ -81,12 +84,6 @@ function setupBakeryCalendar(trigger, onSelect, { eventDate = false } = {}) {
     month.setMonth(month.getMonth() + 1);
     renderCalendar();
   };
-  document.addEventListener('click', event => {
-    if (!field.contains(event.target)) closeCalendar();
-  });
-  field.addEventListener('focusout', event => {
-    if (event.relatedTarget && !field.contains(event.relatedTarget)) closeCalendar();
-  });
   field.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !calendar.hidden) {
       closeCalendar();

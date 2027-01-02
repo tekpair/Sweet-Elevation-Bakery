@@ -121,7 +121,7 @@ h1 {
 .stage {
   position: relative;
   isolation: isolate;
-  width: 42%;
+  width: 37%;
   margin: 1.55vw auto 0;
   padding-bottom: 3vw;
 }
@@ -132,21 +132,24 @@ h1 {
   border-radius: 50%;
 }
 .stage::before {
-  inset: auto 6% 1.3vw;
-  height: 22%;
+  inset: auto 11% 1.3vw;
+  height: 18%;
   background: #827db8;
   box-shadow: 0 .7vw #666297;
 }
 .stage::after {
-  inset: auto 16% 3vw;
-  height: 13%;
+  inset: auto 24% 3vw;
+  height: 10%;
   background: #321b3cb3;
   filter: blur(.55vw);
 }
 .cake {
   display: block;
-  width: 67%;
+  width: 60%;
+  height: auto;
   margin: auto;
+  /* Mask the stray background just left of the monogram. */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 23%, 42.5% 23%, 42.5% 5.8%, 0 5.8%);
   transform-origin: center bottom;
 }
 @media (hover: hover) {
