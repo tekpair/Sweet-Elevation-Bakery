@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="style.css?v=boxes1">
   <script defer src="mobile-nav.js?v=5"></script>
   <script src="cart.js?v=boxes1" defer></script>
-  <script src="fulfillment-calendar.js?v=forms2" defer></script>
-  <script src="checkout.js?v=wholesale2" defer></script>
+  <script src="fulfillment-calendar.js?v=pickup1" defer></script>
+  <script src="checkout.js?v=pickup1" defer></script>
 </head>
 <body>
   <header class="catalog-header">
@@ -116,6 +116,17 @@
               </div>
               <div class="calendar-days" id="days"></div>
             </div>
+          </div>
+          <div class="date-field" id="pickup-time-field" hidden>
+            <label for="pickup-time">Requested Pickup Time <span class="required" aria-hidden="true">*</span></label>
+            <select class="checkout-input" id="pickup-time" name="pickup-time" required disabled aria-describedby="pickup-time-error">
+              <option value="">Select a pickup date first</option>
+              <option>8 AM – 10 AM</option>
+              <option>10 AM – 2 PM</option>
+              <option>12 PM – 2 PM</option>
+              <option id="last-pickup">2 PM – 6 PM</option>
+            </select>
+            <span class="field-error" id="pickup-time-error"></span>
           </div>
           <fieldset class="choices" id="delivery-address" hidden disabled>
             <legend>Delivery Address</legend>

@@ -6,7 +6,11 @@ const statusMessage = byId('checkout-status');
 const methods = form.elements.fulfillment;
 const address = byId('delivery-address');
 const trigger = byId('date-trigger');
-const datePicker = setupBakeryCalendar(trigger, () => showError(trigger, ''));
+const pickupTime = byId('pickup-time');
+const datePicker = setupBakeryCalendar(trigger, () => {
+  showError(trigger, '');
+  syncPickupTime();
+});
 let saving = false;
 const sample = cakeCart.sampleCheckout;
 const empty = byId('order-empty');
@@ -14,7 +18,6 @@ const complete = byId('preview-complete');
 
 if (sample) {
   document.querySelector('.checkout-page').classList.add('sample-checkout');
-  document.querySelector('.cake-heading h1').textContent = 'Sample Box Checkout';
   submit.textContent = 'Place Order';
   byId('business-field').hidden = byId('business-name').disabled = false;
   methods[1].closest('label').hidden = methods[1].disabled = true;
@@ -59,6 +62,21 @@ function showError(control, text) {
   byId(control.getAttribute('aria-describedby')).textContent = text;
 }
 
+function syncPickupTime() {
+  const pickup = methods.value === 'pickup';
+  byId('pickup-time-field').hidden = !pickup;
+  pickupTime.disabled = !pickup || !datePicker.valid();
+  showError(pickupTime, '');
+  if (!pickup) return;
+
+  pickupTime.options[0].text = pickupTime.disabled ? 'Select a pickup date first' : 'Select a pickup time';
+  const last = byId('last-pickup');
+  const windowLabel = datePicker.weekday() === 6 ? '2 PM – 5 PM' : '2 PM – 6 PM';
+  // Ask again if changing the date would change the requested hours.
+  if (last.selected && last.text !== windowLabel) pickupTime.value = '';
+  last.text = windowLabel;
+}
+
 function syncMethod() {
   if (sample) methods.value = 'pickup';
   const delivery = !sample && methods.value === 'delivery';
@@ -66,6 +84,7 @@ function syncMethod() {
   address.disabled = address.hidden = !delivery;
   byId('date-label').textContent = delivery ? 'Delivery Date' : 'Pickup Date';
   datePicker.useMethod(methods.value);
+  syncPickupTime();
   showError(trigger, '');
   if (!delivery) {
     address.querySelectorAll('[aria-invalid]').forEach(field => showError(field, ''));
@@ -85,6 +104,7 @@ form.addEventListener('change', event => {
 });
 
 const missing = {
+  'pickup-time': 'Select a pickup time.',
   'business-name': 'Enter your business name.',
   'full-name': 'Enter your full name.',
   email: 'Enter your email address.',
@@ -115,7 +135,7 @@ function validateField(field) {
 }
 
 form.addEventListener('input', event => {
-  if (event.target.matches('input[aria-invalid]:not([type="radio"])')) validateField(event.target);
+  if (event.target.matches('input[aria-invalid]:not([type="radio"]), select[aria-invalid]')) validateField(event.target);
 });
 
 form.addEventListener('submit', async event => {
@@ -123,7 +143,7 @@ form.addEventListener('submit', async event => {
   if (saving || !summary.childElementCount) return;
   if (sample && methods.value !== 'pickup') syncMethod();
   datePicker.close();
-  form.querySelectorAll('input:enabled:required:not([type="radio"])').forEach(validateField);
+  form.querySelectorAll('input:enabled:required:not([type="radio"]), select:enabled:required').forEach(validateField);
   showError(methods[0], methods.value ? '' : 'Choose local pickup or local delivery.');
   if (methods.value && !datePicker.valid()) {
     showError(trigger, 'Select an available ' + methods.value + ' date.');

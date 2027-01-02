@@ -96,6 +96,7 @@ function setupBakeryCalendar(trigger, onSelect, { eventDate = false } = {}) {
 
   return {
     close: closeCalendar,
+    weekday: () => selected.get(key)?.getDay(),
     valid: () => available(selected.get(key), bakeryToday()),
     useMethod(method) {
       closeCalendar();
