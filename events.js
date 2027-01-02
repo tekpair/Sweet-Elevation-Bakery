@@ -13,7 +13,7 @@
     panel.inert = !open;
     fields.disabled = !open;
     if (!open) {
-      fields.querySelectorAll('[aria-invalid]').forEach(control => showError(control, ''));
+      fields.querySelectorAll('[aria-invalid][name]').forEach(control => showError(control, ''));
     }
   }
 

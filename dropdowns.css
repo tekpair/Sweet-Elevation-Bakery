@@ -1,0 +1,75 @@
+.bakery-choice { min-width: 0; position: relative; }
+.bakery-choice > select {
+  position: absolute;
+  inset: 0 auto auto 0;
+  opacity: 0;
+  pointer-events: none;
+  max-width: 1px;
+  max-height: 1px;
+}
+.bakery-choice .choice-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 12px;
+  min-height: 52px;
+  cursor: pointer;
+}
+.choice-trigger span { overflow-wrap: anywhere; }
+.choice-trigger::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: solid #534b91;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  margin-inline: 4px;
+}
+.choice-trigger[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+.choice-trigger[aria-expanded="true"], .choice-trigger:enabled:hover { border-color: #827db8; }
+.choice-trigger.is-empty { color: #706982; }
+.choice-trigger:disabled { cursor: default; background: #f6f3f9; color: #706982; }
+.choice-list {
+  margin-top: 8px;
+  padding: 6px;
+  border: 1px solid #cbc4df;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 5px 16px #43316b0e;
+  max-height: min(270px, 40vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-margin-block: 14px;
+}
+.choice-list [role="option"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  min-height: 44px;
+  border-radius: 12px;
+  color: var(--navy);
+  font: 400 16px/1.4 "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.choice-list [aria-selected="true"] { font-weight: 600; color: #534b91; }
+.choice-list [aria-selected="true"]::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 12px;
+  margin-right: 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translateY(-2px);
+}
+.choice-list .active { background: #eee9f9; }
+@media (prefers-reduced-motion: no-preference) {
+  .choice-trigger::after { transition: transform .18s; }
+  .choice-list:not([hidden]) { animation: choice-open .16s ease-out; }
+  @keyframes choice-open { from { opacity: 0; transform: translateY(-4px); } }
+}
