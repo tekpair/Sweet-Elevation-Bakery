@@ -18,12 +18,7 @@
     }
   };
 
-  // Use the same products and business categories as the public collection.
-  const types = byId('business-type');
-  for (const item of document.querySelectorAll('.business-types li')) {
-    const name = item.textContent.trim();
-    types.add(new Option(name, name));
-  }
+  // Use the catalog names and illustrations for the application.
   for (const product of document.querySelectorAll('.collection article')) {
     const label = document.createElement('label');
     const name = product.querySelector('h3').textContent;

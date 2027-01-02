@@ -913,8 +913,22 @@ html:has(.cake-cart[open]) { overflow: hidden; }
 .checkout-page legend .required { font: 600 17px "Segoe UI", sans-serif; vertical-align: top; }
 .sample-checkout .method-cards { grid-template-columns: 1fr; }
 .sample-checkout .method-cards label { cursor: default; }
-#sample-notice { margin: 12px auto; max-width: 38em; line-height: 1.5; }
-#sample-total { font-weight: 600; text-align: right; margin-bottom: 0; }
+.sample-item .cart-product { margin-bottom: 0; }
+.sample-item .cart-product p { margin-top: 6px; font-size: 15px; }
+.sample-item .cart-product strong { margin-left: 2px; color: #534b91; }
+#sample-total {
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #d5cde8;
+  text-align: left;
+  font: 400 23px/1.25 "Spicy Rice", Georgia, serif;
+}
+#sample-total strong {
+  margin-left: 8px;
+  color: #534b91;
+  font: 700 21px "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
 .checkout-fields { padding-top: 6px; }
 .checkout-grid { display: grid; align-items: start; gap: 16px 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .full-width { grid-column: 1 / -1; }

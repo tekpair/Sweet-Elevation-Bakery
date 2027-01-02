@@ -15,7 +15,7 @@ const complete = byId('preview-complete');
 if (sample) {
   document.querySelector('.checkout-page').classList.add('sample-checkout');
   document.querySelector('.cake-heading h1').textContent = 'Sample Box Checkout';
-  byId('sample-notice').hidden = false;
+  submit.textContent = 'Place Order';
   byId('business-field').hidden = byId('business-name').disabled = false;
   methods[1].closest('label').hidden = methods[1].disabled = true;
   empty.querySelector('img').src = complete.querySelector('img').src = 'assets/wholesale/treats.svg#sample';
@@ -23,11 +23,9 @@ if (sample) {
 
 summary.addEventListener('cartchange', event => {
   const { count, other } = event.detail;
-  const price = cakeCart.sampleTotal(count);
   if (sample) {
     byId('sample-total').hidden = !count;
-    byId('sample-total').textContent = 'Total · ' + price;
-    submit.textContent = count ? 'Preview Purchase · ' + price : 'Preview Purchase';
+    byId('sample-total').querySelector('strong').textContent = cakeCart.sampleTotal(count);
   }
   const otherLink = sample ? 'checkout.html' : 'checkout.html?order=sample';
   const otherLabel = sample ? 'Review custom quote →' : 'Review sample box →';

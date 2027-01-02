@@ -34,9 +34,10 @@ const cakeCart = (() => {
   const empty = dialog.querySelector('.cart-empty');
   const message = dialog.querySelector('.cart-message');
   const checkout = dialog.querySelector('.cart-checkout');
-  const sampleLink = document.createElement('a');
+  const sampleLink = checkout.cloneNode(true);
+  sampleLink.removeAttribute('aria-disabled');
+  sampleLink.querySelector('span').textContent = 'Buy Sample Box';
   sampleLink.href = 'checkout.html?order=sample';
-  sampleLink.className = 'cart-checkout';
   const summary = document.querySelector('#order-items');
   const sampleCheckout = !!summary && new URLSearchParams(location.search).get('order') === 'sample';
   const isSample = item => item.product === 'wholesale-sample';
@@ -93,7 +94,6 @@ const cakeCart = (() => {
       checkout.querySelector('span').textContent = samples.length ? 'Quote Checkout' : 'Checkout';
       if (samples.length) checkout.after(sampleLink);
       else sampleLink.remove();
-      sampleLink.textContent = 'Sample Box Checkout · ' + sampleTotal(samples.length);
       if (quotes.length) checkout.href = 'checkout.html';
       else checkout.removeAttribute('href');
     }
@@ -146,7 +146,7 @@ const cakeCart = (() => {
     const productName = sample ? 'Wholesale Sample Box' : cupcakes ? 'Custom Cupcakes' : 'Custom Cake';
     const image = sample ? 'wholesale/treats.svg#sample' : 'products/' + (cupcakes ? 'cupcakes' : 'cakes') + '.svg';
     const { 'Cake Size': size, 'Total Servings': servings, Quantity: dozens, ...fields } = item.fields;
-    const description = sample ? sampleTotal(1) + ' fixed price · Pickup only' : cupcakes
+    const description = sample ? 'Price: ' + sampleTotal(1) : cupcakes
       ? dozens + ' dozen'
       : size + ' · ' + servings + (servings === '1' ? ' serving' : ' servings');
     const card = document.createElement('article');
@@ -170,7 +170,15 @@ const cakeCart = (() => {
         <dl></dl>
         <div class="photo-list"></div>
       </details>`;
-    card.querySelector('p').textContent = description;
+    const caption = card.querySelector('p');
+    if (sample) {
+      card.classList.add('sample-item');
+      const price = document.createElement('strong');
+      price.textContent = sampleTotal(1);
+      caption.append('Price: ', price);
+    } else {
+      caption.textContent = description;
+    }
     const values = card.querySelector('dl');
     for (const [name, value] of Object.entries(fields)) {
       const label = document.createElement('dt');

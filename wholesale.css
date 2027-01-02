@@ -25,7 +25,6 @@
   gap: 4%;
   text-align: left;
 }
-.split .step-count { margin-bottom: 13px; letter-spacing: .12em; }
 .split p, .portal p { text-wrap: pretty; margin-inline: 0; }
 .split .treat-box {
   display: block;
@@ -43,13 +42,12 @@
 .wholesale-actions .secondary { color: var(--navy); background: var(--cream); }
 .wholesale-actions .secondary:hover { background: white; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .treat-box:hover { animation: pop .68s ease-in-out; }
   .wholesale .add-cake { transition: background-color .2s, transform .2s; }
   .wholesale .add-cake:hover { transform: translateY(-2px); }
 }
 
 .wholesale .service-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(14px, 1.6vw, 24px); }
-.wholesale .service-icon, .shop-icon {
+.wholesale .service-icon {
   width: 60px;
   fill: none;
   stroke: currentColor;
@@ -57,7 +55,7 @@
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-.wholesale .service h3, .wholesale-info h3, #sample-box h3 { font-size: clamp(21px, 1.65vw, 24px); }
+.wholesale .service h3, #sample-box h3 { font-size: clamp(21px, 1.65vw, 24px); }
 .collection .service { display: flex; flex-direction: column; padding-top: 16px; }
 .collection img { margin: 0 auto 14px; width: min(80%, 154px); }
 .collection p { margin-bottom: 17px; }
@@ -100,62 +98,12 @@
 .credit { background: var(--cream); padding: 16px 20px; border-radius: 18px; }
 #sample-box .credit h3 { color: var(--purple); margin: 0; }
 .credit p, .portal p { font-size: 16px; margin-top: 6px; }
-#add-sample { margin-block: 20px 12px; }
+#add-sample { margin-top: 20px; }
 #sample-status { color: #832749; }
-.fine-print { color: #3a3258; font-size: 14px; line-height: 1.5; }
 
-.business-types, .process {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0,1fr));
-  gap: 20px;
-  margin: 28px auto 0;
-  padding: 0;
-  list-style: none;
-}
-.business-types { background: var(--cream); border-radius: 28px; padding: 26px; }
-.business-types li { font-weight: 600; font-size: 15px; text-wrap: balance; }
-.shop-icon { display: block; width: 29px; margin: 0 auto 8px; color: var(--purple); }
-.process { grid-template-columns: repeat(6,minmax(0,1fr)); counter-reset: step; gap: 16px; }
-.process li { position: relative; counter-increment: step; }
-.process li::before {
-  display: grid;
-  place-items: center;
-  content: counter(step, decimal-leading-zero);
-  margin: 0 auto 16px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--purple);
-  color: white;
-  font: 400 21px "Spicy Rice", Georgia, serif;
-}
-.process li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: calc(50% + 32px);
-  top: 23px;
-  width: calc(100% - 48px);
-  border-top: 2px dashed #9988bc;
-}
-.process h3 { font-size: 20px; }
-.process p, .wholesale-info p { font-size: 15px; line-height: 1.45; text-wrap: pretty; margin: 8px 0 0; }
-.wholesale-info { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; text-align: left; }
-.wholesale-info section { min-width: 0; }
-.wholesale-info h2 { margin-bottom: 22px; font-size: clamp(30px,3vw,40px); }
-.wholesale-info h3 { margin: 20px 0 12px; }
-.wholesale-info table {
-  width: 100%;
-  border-spacing: 0;
-  overflow: hidden;
-  border-radius: 18px;
-  background: var(--cream);
-  font-size: 15px;
-}
-.wholesale-info th { font-weight: 600; }
-.wholesale-info :is(th,td) { padding: 8px 16px; }
-.wholesale-info thead { background: var(--purple); color: white; }
-.wholesale-info tbody tr + tr > * { border-top: 1px solid #efdfd4; }
-.faqs details { padding: 0 18px; background: var(--cream); border-radius: 17px; }
+.faqs { max-width: 890px; }
+.faqs h2 { margin-bottom: 22px; }
+.faqs details { text-align: left; padding: 0 18px; background: var(--cream); border-radius: 17px; }
 .faqs details + details { margin-top: 9px; }
 .faqs summary {
   list-style: none;
@@ -171,7 +119,14 @@
 .faqs summary::after { content: "+"; color: var(--purple); font-size: 23px; line-height: 1; }
 .faqs summary:hover, .faqs details[open] summary { color: var(--purple); }
 .faqs details[open] summary::after { transform: rotate(45deg); }
-.faqs p { margin: 0; padding-bottom: 18px; }
+.faqs p {
+  max-width: none;
+  margin: 0;
+  padding-bottom: 18px;
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
 @media (prefers-reduced-motion: no-preference) {
   .faqs summary::after { transition: transform .22s; }
   .faqs details[open] p { animation: inquiry-reveal .24s; }
@@ -189,7 +144,7 @@
 #application { scroll-margin-top: 20px; }
 #application:has(#inquiry-preview:not([hidden])) > :is(h2,p) { display: none; }
 #inquiry-preview { margin-top: 0; overflow-wrap: anywhere; }
-#inquiry-preview :is(.inquiry-note, a) { margin-top: 20px; }
+#inquiry-preview a { margin-top: 20px; }
 #application .inquiry-note p { margin: 0; font-size: 16px; text-wrap: pretty; max-width: none; }
 #application .inquiry-note p + p { margin-top: 12px; }
 #application input[readonly] { background: #f3eff6; border-color: var(--line); }
@@ -221,13 +176,8 @@
 
 @media (max-width: 1000px) {
   .wholesale .service-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .business-types { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .process { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px 16px; }
-  .process li:nth-child(3)::after { display: none; }
   .wholesale-actions a { font-size: 15px; padding: 14px 17px; }
   .box-contents { grid-template-columns: 1fr; }
-  .wholesale-info { grid-template-columns: minmax(0,1fr); gap: 36px; }
-  .wholesale-info p { max-width: none; }
 }
 @media (max-width: 800px) {
   .split, #sample-box .split { grid-template-columns: minmax(0,1fr); gap: 18px; text-align: center; }
@@ -246,24 +196,6 @@
   .wholesale .service h3 { font-size: 19px; }
   .wholesale .service p { font-size: 14px; }
   .wholesale .service-icon { width: 46px; }
-  .business-types { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 20px 12px; gap: 22px 10px; }
-  .business-types li { font-size: 14px; overflow-wrap: anywhere; }
-  .process { grid-template-columns: 1fr; gap: 18px; text-align: left; }
-  .process li { padding-left: 64px; }
-  .process li::before { position: absolute; left: 0; }
-  .process li:nth-child(n):not(:last-child)::after {
-    display: block;
-    top: 54px;
-    left: 23px;
-    height: calc(100% - 42px);
-    width: 0;
-    border: 0;
-    border-left: 2px dashed #9988bc;
-  }
-  .process p { margin-top: 4px; }
-  .wholesale-info table { font-size: 14px; }
-  .wholesale-info :is(th, td) { padding: 9px; }
-  .wholesale-info h2 { text-align: center; }
   #application form:has(.inquiry-step:last-of-type:not([hidden])) .inquiry-actions {
     flex-direction: column-reverse;
   }
