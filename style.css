@@ -916,6 +916,37 @@ html:has(.cake-cart[open]) { overflow: hidden; }
 .sample-item .cart-product { margin-bottom: 0; }
 .sample-item .cart-product p { margin-top: 6px; font-size: 15px; }
 .sample-item .cart-product strong { margin-left: 2px; color: #534b91; }
+.box-quantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.box-quantity [role="group"] {
+  display: inline-flex;
+  align-items: center;
+  background: #f3effb;
+  border-radius: 24px;
+}
+.box-quantity button {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #534b91;
+  border-radius: 50%;
+  font: 600 21px/1 "Segoe UI", sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .18s;
+}
+.box-quantity button:enabled:is(:hover, :active) { background: #ded7f5; }
+.box-quantity button:disabled { opacity: .4; cursor: default; }
+.box-quantity output { min-width: 32px; text-align: center; font-weight: 600; }
+.box-quantity strong { font-size: 17px; color: #534b91; }
 #sample-total {
   margin: 18px 0 0;
   padding-top: 16px;

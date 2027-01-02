@@ -82,6 +82,8 @@ const cakeCart = (() => {
     openButton.setAttribute('aria-label', 'Open cart, ' + count + (count === 1 ? ' item' : ' items'));
   }
 
+  let reviewedIds = [];
+
   function display(items) {
     countItems(items.length);
     const samples = items.filter(isSample);
@@ -99,6 +101,7 @@ const cakeCart = (() => {
     }
     if (summary) {
       const reviewed = sampleCheckout ? samples : quotes;
+      reviewedIds = reviewed.map(item => item.id).reverse();
       renderItems(summary, reviewed);
       summary.dispatchEvent(new CustomEvent('cartchange', {
         detail: { count: reviewed.length, other: items.length - reviewed.length }
@@ -113,7 +116,7 @@ const cakeCart = (() => {
 
   // Clear only the items reviewed on this page, even if another tab changed the cart.
   async function clearReviewed() {
-    const ids = Array.from(summary.children, card => Number(card.dataset.id)).reverse();
+    const ids = reviewedIds;
     let cleared = false;
     await run('readwrite', store => {
       const request = store.getAll();
@@ -137,10 +140,58 @@ const cakeCart = (() => {
   function renderItems(container, items) {
     releasePhotos(container);
     container.replaceChildren();
-    items.forEach((item, index) => renderItem(container, item, index));
+    // Keep existing per-box records so old carts and reviewed-item checks still work.
+    const boxes = items.filter(isSample);
+    for (const item of items) {
+      if (isSample(item) && item !== boxes[0]) continue;
+      renderItem(container, item, container.childElementCount, boxes);
+    }
   }
 
-  function renderItem(container, item, index) {
+  function renderQuantity(container, card, boxes) {
+    const row = document.createElement('div');
+    row.className = 'box-quantity';
+    row.innerHTML = `
+      <div role="group" aria-label="Sample box quantity">
+        <button type="button" aria-label="Decrease sample box quantity">−</button>
+        <output aria-label="Quantity">${boxes.length}</output>
+        <button type="button" aria-label="Increase sample box quantity">+</button>
+      </div>`;
+    if (container === list) {
+      const total = document.createElement('strong');
+      total.textContent = 'Total ' + sampleTotal(boxes.length);
+      row.append(total);
+    }
+    const [minus, plus] = row.querySelectorAll('button');
+    minus.disabled = boxes.length === 1;
+    const status = container === list ? message : document.querySelector('#order-status');
+
+    async function change(increase) {
+      const restoreFocus = row.contains(document.activeElement);
+      minus.disabled = plus.disabled = true;
+      status.textContent = '';
+      try {
+        await run('readwrite', store => increase
+          ? store.add({ product: 'wholesale-sample', fields: {}, photos: [] })
+          : store.delete(boxes[0].id));
+        await refresh();
+        if (restoreFocus) {
+          const buttons = container.querySelectorAll('.box-quantity button');
+          const target = increase || buttons[0]?.disabled ? buttons[1] : buttons[0];
+          target?.focus({ preventScroll: true });
+        }
+      } catch {
+        minus.disabled = boxes.length === 1;
+        plus.disabled = false;
+        status.textContent = 'Could not update the quantity. Please try again.';
+      }
+    }
+    minus.onclick = () => change(false);
+    plus.onclick = () => change(true);
+    card.append(row);
+  }
+
+  function renderItem(container, item, index, boxes) {
     const cupcakes = item.product === 'cupcakes';
     const sample = isSample(item);
     const productName = sample ? 'Wholesale Sample Box' : cupcakes ? 'Custom Cupcakes' : 'Custom Cake';
@@ -200,13 +251,21 @@ const cakeCart = (() => {
       img.alt = photo.name;
       photos.append(img);
     }
-    if (sample) card.querySelector('details').remove();
+    if (sample) {
+      card.querySelector('details').remove();
+      renderQuantity(container, card, boxes);
+    }
     const remove = card.querySelector('button');
-    remove.setAttribute('aria-label', 'Remove ' + productName.toLowerCase() + ', ' + description);
+    remove.setAttribute('aria-label', sample ? 'Remove all sample boxes' : 'Remove ' + productName.toLowerCase() + ', ' + description);
     remove.onclick = async () => {
       remove.disabled = true;
       try {
-        await run('readwrite', store => store.delete(item.id));
+        await run('readwrite', store => {
+          if (sample) {
+            for (const box of boxes.slice(1)) store.delete(box.id);
+          }
+          return store.delete(item.id);
+        });
         badgePop.disconnect();
         await refresh();
         const next = container.children[index] || container.lastElementChild;
