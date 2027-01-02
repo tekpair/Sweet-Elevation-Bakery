@@ -25,10 +25,8 @@
     };
     for (const link of bar.children) {
       const label = link.textContent.trim();
-      const caption = document.createElement('span');
-      caption.textContent = label;
-      link.replaceChildren(caption);
-      link.insertAdjacentHTML('afterbegin', '<svg aria-hidden="true" viewBox="0 0 24 24">' + icons[label] + '</svg>');
+      link.setAttribute('aria-label', label);
+      link.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24">' + icons[label] + '</svg>';
     }
     return bar;
   }
